@@ -20,7 +20,9 @@
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",
     "migrate:create": "cross-env NODE_OPTIONS=--no-deprecation payload migrate:create",
     "migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate",
-    "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/seed.ts"
+    "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/seed.ts",
+    "seed:demo": "cross-env NODE_OPTIONS=--no-deprecation payload run src/scripts/seed-demo.ts",
+    "seed:demo:limpar": "cross-env DEMO_ACTION=limpar NODE_OPTIONS=--no-deprecation payload run src/scripts/seed-demo.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.94.2",

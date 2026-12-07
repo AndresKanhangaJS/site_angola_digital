@@ -99,7 +99,18 @@ export const getPostBySlug = cached(
       depth: 1,
       overrideAccess: false,
     })
-    return res.docs[0] ?? null
+    const post = res.docs[0]
+    if (!post) return null
+    // Os utilizadores são privados. Do autor, o público só vê o nome.
+    const authorId = typeof post.author === 'object' ? post.author?.id : post.author
+    let authorName: string | null = null
+    if (authorId) {
+      const user = await payload
+        .findByID({ collection: 'users', id: authorId, depth: 0, select: { name: true }, overrideAccess: true })
+        .catch(() => null)
+      authorName = user?.name ?? null
+    }
+    return { ...post, author: undefined, authorName }
   },
   'post-by-slug',
   ['posts'],

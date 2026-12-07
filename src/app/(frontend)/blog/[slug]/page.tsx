@@ -40,7 +40,6 @@ export default async function PostPage({ params }: Props) {
   if (!post) notFound()
 
   const cover = asMedia(post.coverImage)
-  const author = post.author && typeof post.author === 'object' ? post.author : null
   const categories = (post.categories ?? []).filter((c) => typeof c === 'object')
   const SITE = process.env.NEXT_PUBLIC_SERVER_URL || ''
 
@@ -51,7 +50,7 @@ export default async function PostPage({ params }: Props) {
     description: post.excerpt,
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
-    author: author ? { '@type': 'Person', name: author.name } : undefined,
+    author: post.authorName ? { '@type': 'Person', name: post.authorName } : undefined,
     image: cover ? mediaUrl(cover, 'large') : undefined,
     mainEntityOfPage: `${SITE}/blog/${post.slug}`,
     publisher: { '@type': 'Organization', name: 'Angola Digital' },
@@ -64,7 +63,7 @@ export default async function PostPage({ params }: Props) {
         <div className="lg:ml-[calc(var(--axis)-var(--margin))]">
           <p className="t-small text-muted">
             {post.publishedAt && `Publicado a ${formatDate(post.publishedAt)}`}
-            {author?.name && ` por ${author.name}`}. Leitura de {readingMinutes(post.content)} min.
+            {post.authorName && ` por ${post.authorName}`}. Leitura de {readingMinutes(post.content)} min.
           </p>
           <h1 className="mt-4 max-w-[20ch] text-[clamp(2.4rem,1.2rem+3.6vw,4.5rem)] leading-[0.98] tracking-[-0.03em]">{post.title}</h1>
           <p className="t-lead mt-6 max-w-[44ch] text-muted">{post.excerpt}</p>

@@ -125,3 +125,17 @@ docker compose -f docker-compose.prod.yml --env-file .env.production up -d --bui
 - [ ] Chaves reais do Turnstile, SMTP (Resend) e bucket R2
 - [ ] Revisão jurídica da página de privacidade
 - [ ] Cloudflare Access em `/admin`
+
+## Dados de demonstração
+
+Para ver o site com conteúdo durante o desenvolvimento (artigos, eventos com galeria, equipa,
+parceiros, sugestões e candidaturas, tudo fictício):
+
+```bash
+docker compose exec app pnpm seed:demo          # carrega (apaga e recria a demonstração anterior)
+docker compose exec app pnpm seed:demo:limpar   # remove só o que a demonstração criou
+```
+
+Logins de teste no `/admin`: `marta@demo.angoladigital.local` (editora) e
+`nelson@demo.angoladigital.local` (autor), palavra-passe `demo-angola-2026`
+(ou o valor de `DEMO_PASSWORD`). O script recusa correr com `NODE_ENV=production`.
