@@ -1,0 +1,352 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Angola Digital — tokens
+   Direcção: "o relatório impresso". Fundo grafite do logótipo, tinta clara,
+   blocos de cor sólida tirados das cores da marca. Gradiente só no logótipo.
+   --------------------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'Gambarino';
+  src: url('/fonts/Gambarino-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'General Sans';
+  src: url('/fonts/GeneralSans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'General Sans';
+  src: url('/fonts/GeneralSans-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+
+@theme {
+  --font-display: 'Gambarino', 'Times New Roman', serif;
+  --font-sans: 'General Sans', ui-sans-serif, system-ui, sans-serif;
+
+  /* chão, tinta e superfícies (tons, nunca linhas ou sombras) */
+  --color-ground: #121212;
+  --color-raise: #1c1c1c;
+  --color-raise-2: #262626;
+  --color-ink: #f2f2ef;
+  --color-muted: #b9b4aa;
+
+  /* cores da marca, usadas como blocos sólidos */
+  --color-sun: #ffc23d; /* acento: acções */
+  --color-ember: #f2762e;
+  --color-flame: #e5432f;
+  --color-teal: #17b3a3;
+  --color-deep-teal: #0f4c4f;
+  --color-volt: #6b5cff;
+
+  /* tinta sobre blocos claros */
+  --color-on-sun: #121212;
+}
+
+@layer base {
+  :root {
+    --axis: 42vw; /* o eixo vertical do layout */
+    --margin: clamp(20px, 3.3vw, 48px);
+    --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+    --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+    --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+    --step-head: clamp(2rem, 1.3rem + 3.2vw, 4rem);
+    --step-display: clamp(3.25rem, 1.2rem + 6.6vw, 6.5rem);
+    color-scheme: dark;
+  }
+
+  html {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-size: var(--step-body);
+    line-height: 1.5;
+    min-height: 100svh;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-sun);
+    color: var(--color-on-sun);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-sun);
+    outline-offset: 3px;
+  }
+  a {
+    text-underline-offset: 0.18em;
+    text-decoration-thickness: 1px;
+  }
+}
+
+@layer components {
+  .frame {
+    padding-inline: var(--margin);
+  }
+  /* conteúdo que pendura do eixo a 42% (em ecrãs largos) */
+  .on-axis {
+    margin-left: 0;
+  }
+  .axis-grid {
+    display: flex;
+    flex-direction: column;
+  }
+  @media (min-width: 1024px) {
+    .on-axis {
+      margin-left: calc(var(--axis) - var(--margin));
+    }
+    .axis-grid {
+      display: grid;
+      grid-template-columns: calc(var(--axis) - var(--margin)) 1fr;
+    }
+  }
+
+  .t-display {
+    font-family: var(--font-display);
+    font-size: var(--step-display);
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+  }
+  .t-head {
+    font-family: var(--font-display);
+    font-size: var(--step-head);
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+  }
+  .t-lead {
+    font-size: var(--step-lead);
+    line-height: 1.35;
+  }
+  .t-small {
+    font-size: var(--step-small);
+    line-height: 1.45;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    min-height: 52px;
+    padding: 0 1.5rem;
+    background: var(--color-sun);
+    color: var(--color-on-sun);
+    font-weight: 500;
+    border-radius: 0;
+    transition:
+      transform 160ms ease,
+      background-color 160ms ease;
+  }
+  .btn:hover {
+    background: #ffd36e;
+  }
+  .btn:active {
+    transform: translateY(1px) scale(0.99);
+  }
+  .btn-ghost {
+    background: var(--color-raise-2);
+    color: var(--color-ink);
+  }
+  .btn-ghost:hover {
+    background: #333;
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    transition: text-decoration-color 160ms ease;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* formulários */
+  .field label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+  }
+  .field input,
+  .field textarea,
+  .field select {
+    width: 100%;
+    min-height: 52px;
+    padding: 0.8rem 1rem;
+    background: var(--color-raise);
+    color: var(--color-ink);
+    border: 1px solid #3a3a3a;
+    border-radius: 0;
+    font-size: 1.0625rem;
+    transition: border-color 160ms ease;
+  }
+  .field textarea {
+    min-height: 9rem;
+    resize: vertical;
+  }
+  .field input:hover,
+  .field textarea:hover,
+  .field select:hover {
+    border-color: #5a5a5a;
+  }
+  .field input:focus-visible,
+  .field textarea:focus-visible,
+  .field select:focus-visible {
+    border-color: var(--color-sun);
+    outline-offset: 0;
+  }
+  .field [aria-invalid='true'] {
+    border-color: var(--color-flame);
+  }
+  .field .hint {
+    color: var(--color-muted);
+    font-size: var(--step-small);
+    margin-top: 0.35rem;
+  }
+  .field .error {
+    color: #ff8a75;
+    font-size: var(--step-small);
+    margin-top: 0.35rem;
+  }
+
+  /* texto rico (artigos / notas) */
+  .prose-ad {
+    max-width: 40rem;
+  }
+  .prose-ad > * + * {
+    margin-top: 1.1em;
+  }
+  .prose-ad h2 {
+    font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+    margin-top: 1.8em;
+  }
+  .prose-ad h3 {
+    font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem);
+    margin-top: 1.5em;
+  }
+  .prose-ad a {
+    color: var(--color-sun);
+    text-decoration: underline;
+  }
+  .prose-ad ul {
+    list-style: disc;
+    padding-left: 1.3em;
+  }
+  .prose-ad ol {
+    list-style: decimal;
+    padding-left: 1.3em;
+  }
+  .prose-ad blockquote {
+    font-family: var(--font-display);
+    font-size: var(--step-lead);
+    padding-left: 1em;
+    border-left: 4px solid var(--color-teal);
+  }
+  .prose-ad img {
+    width: 100%;
+    height: auto;
+  }
+  .prose-ad pre,
+  .prose-ad code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.92em;
+    background: var(--color-raise);
+  }
+  .prose-ad pre {
+    padding: 1rem;
+    overflow-x: auto;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Movimento: só transform/opacity; desligado com prefers-reduced-motion.
+   O conteúdo nunca fica escondido sem JavaScript (classe .js no <html>).
+   -------------------------------------------------------------------------- */
+@layer utilities {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+  .js .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+  .mask-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+  }
+  .mask-line > span {
+    display: block;
+    animation: rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i, 0) * 110ms + 80ms);
+  }
+  .fade-up {
+    animation: fadeUp 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: 420ms;
+  }
+  .drift {
+    transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .group:hover .drift {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

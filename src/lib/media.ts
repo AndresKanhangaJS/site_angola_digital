@@ -1,0 +1,35 @@
+import type { Media } from '@/payload-types'
+
+export function youtubeThumb(id: string, quality: 'hq' | 'max' = 'hq') {
+  return `https://i.ytimg.com/vi/${id}/${quality === 'max' ? 'maxresdefault' : 'hqdefault'}.jpg`
+}
+
+/** Devolve o objecto Media se a relação vier populada (depth ≥ 1). */
+export function asMedia(value: unknown): Media | null {
+  return value && typeof value === 'object' && 'url' in value ? (value as Media) : null
+}
+
+export function mediaUrl(media: Media | null, size?: 'thumb' | 'card' | 'large'): string | null {
+  if (!media) return null
+  return (size && media.sizes?.[size]?.url) || media.url || null
+}
+
+const dateFmt = new Intl.DateTimeFormat('pt-AO', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'Africa/Luanda',
+})
+const dateTimeFmt = new Intl.DateTimeFormat('pt-AO', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+  timeZone: 'Africa/Luanda',
+})
+export const formatDate = (d?: string | null) => (d ? dateFmt.format(new Date(d)) : '')
+export const formatDateTime = (d?: string | null) => (d ? dateTimeFmt.format(new Date(d)) : '')
+
+/** true se a data ainda não passou (avaliado no servidor, por pedido). */
+export const isFuture = (d: string) => new Date(d).getTime() > Date.now()

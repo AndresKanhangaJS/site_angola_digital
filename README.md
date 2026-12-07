@@ -1,1 +1,127 @@
-# site_angola_digital
+# Angola Digital — website e CMS
+
+Site público e painel de administração do podcast **Angola Digital**: episódios (sincronizados do
+YouTube), blog, eventos com galeria, equipa, parceiros e formulários de sugestão de temas e de
+candidatura a convidado.
+
+| Camada | Tecnologia |
+| --- | --- |
+| App | Next.js 16 (App Router) + TypeScript estrito |
+| CMS / Admin | Payload CMS 3 (corre dentro do Next.js, em `/admin`) |
+| Base de dados | PostgreSQL 17 |
+| Estilos | Tailwind CSS 4 + tokens próprios (`src/app/(frontend)/globals.css`) |
+| Ficheiros | Disco local em dev; Cloudflare R2 / S3 em produção |
+| Email | SMTP (Mailpit em dev; Resend em produção) |
+| Anti-spam | Cloudflare Turnstile + honeypot + rate limit |
+
+---
+
+## Arrancar em desenvolvimento (Docker)
+
+Pré-requisito: Docker com Compose v2. Não é preciso Node instalado na máquina.
+
+```bash
+cp .env.example .env
+# gere os segredos:
+sed -i "s/^PAYLOAD_SECRET=.*/PAYLOAD_SECRET=$(openssl rand -hex 32)/" .env
+sed -i "s/^REVALIDATE_SECRET=.*/REVALIDATE_SECRET=$(openssl rand -hex 32)/" .env
+
+docker compose up -d          # app + postgres + mailpit
+docker compose logs -f app    # primeira vez demora (instala dependências)
+```
+
+| Endereço | O quê |
+| --- | --- |
+| http://localhost:3000 | Site |
+| http://localhost:3000/admin | Painel. O **primeiro utilizador criado fica administrador** |
+| http://localhost:8025 | Mailpit: todos os emails enviados em dev aparecem aqui |
+
+Carregar conteúdo inicial (episódios reais do canal + categorias):
+
+```bash
+docker compose exec app pnpm seed
+```
+
+### Comandos úteis (sempre dentro do contentor)
+
+```bash
+docker compose exec app pnpm typecheck        # TypeScript
+docker compose exec app pnpm lint             # ESLint
+docker compose exec app pnpm test             # testes unitários (Vitest)
+docker compose exec app pnpm generate:types   # depois de mudar colecções
+docker compose exec app pnpm migrate:create nome-da-mudanca   # migração para produção
+```
+
+---
+
+## Estrutura
+
+```
+src/
+  access/            regras de permissão (admin / editor / autor)
+  collections/       modelo de dados do CMS (Posts, Episodes, Events, TeamMembers, Partners,
+                     TopicSuggestions, GuestApplications, Media, Categories, Users)
+  globals/           definições do site (redes sociais, textos)
+  fields/ hooks/     campos e hooks partilhados (slug, SEO, invalidação de cache)
+  lib/
+    actions/forms.ts server actions dos formulários (validação, anti-spam, emails)
+    formSchemas.ts   validação Zod (partilhada servidor/cliente)
+    queries.ts       TODAS as leituras públicas (com cache e regras de acesso)
+    youtube.ts       leitura do feed RSS do canal
+  app/(frontend)/    site público
+  app/(payload)/     painel e API do Payload (gerado)
+  migrations/        migrações da base de dados (produção)
+  scripts/seed.ts
+tests/               testes unitários
+```
+
+## Decisões de arquitectura
+
+- **Monólito modular.** Next.js e Payload numa só aplicação e num só contentor. É simples de operar e
+  barato, e chega para a escala do projecto. Não aplicamos microserviços.
+- **Leituras com cache por tags.** As páginas são renderizadas por pedido, mas os dados vêm da cache
+  do Next (`unstable_cache`). Ao publicar no painel, os hooks invalidam só as tags afectadas, e o
+  conteúdo novo aparece no pedido seguinte. O build não precisa de base de dados.
+  Scripts que mudam dados fora do Next chamam `POST /next/revalidate` (protegido por `REVALIDATE_SECRET`).
+- **Episódios vêm do YouTube.** Uma tarefa agendada do Payload lê de hora a hora o feed RSS público
+  do canal (sem chave de API) e cria os vídeos novos como **rascunhos**. A equipa completa o resumo,
+  os convidados e os temas, e depois publica. Também há o botão/endpoint `POST /api/episodes/sync-youtube`.
+- **Leitor de vídeo leve.** Só carrega o iframe do YouTube (~1 MB) quando o visitante carrega em "Ver".
+  Até lá mostra a miniatura (~30 KB). Usa `youtube-nocookie.com`.
+
+## Segurança
+
+- **Perfis:** admin (tudo), editor (publica e trata submissões), autor (rascunhos de artigos, não publica).
+  Não há registo público de contas. Ninguém consegue alterar os próprios perfis.
+- **Login:** bloqueio de 15 min após 5 tentativas falhadas, sessão de 8 h e cookies `HttpOnly`/`Secure`/`SameSite`.
+  **Recomendado em produção:** proteger `/admin` também com Cloudflare Access.
+- **Formulários:**
+  - Nunca criam dados pela API REST pública (`create: nobody`). Passam por server actions que fazem,
+    por esta ordem: honeypot, limite de tentativas, validação Zod, Turnstile (o token é de uso único, por
+    isso só é gasto em envios válidos), limite de envios gravados e só então gravam.
+  - O conteúdo do utilizador é escapado nos emails.
+- **XSS:** o texto rico é JSON (Lexical) convertido em React, sem HTML cru. Uploads SVG estão bloqueados.
+  O `sharp` re-codifica as imagens e remove os metadados EXIF/GPS.
+- **Cabeçalhos:** CSP, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, HSTS (produção).
+- **Superfície de ataque reduzida:** GraphQL desligado; CORS e CSRF limitados ao domínio do site.
+- **Dados pessoais:** consentimento registado (`consentAt`) e página de privacidade (Lei n.º 22/11).
+
+## Produção
+
+```bash
+cp .env.example .env.production   # preencher TODOS os valores (S3/R2, SMTP, Turnstile reais, URLs)
+docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
+```
+
+- A imagem `runner` corre como utilizador sem privilégios, com sistema de ficheiros só de leitura e healthcheck em `/healthz`.
+- As migrações correm automaticamente no arranque (`prodMigrations`).
+- Coloque o Cloudflare à frente (DNS com proxy), com o modo SSL "Full (strict)".
+- Cópias de segurança: `pg_dump` diário cifrado para o R2 (a configurar no servidor). Teste o restauro.
+
+## Antes do lançamento
+
+- [ ] Logótipo original em SVG (o actual foi redesenhado a partir da imagem) e fotografias da equipa
+- [ ] Resumos de cada episódio no painel (as descrições do YouTube são genéricas)
+- [ ] Chaves reais do Turnstile, SMTP (Resend) e bucket R2
+- [ ] Revisão jurídica da página de privacidade
+- [ ] Cloudflare Access em `/admin`

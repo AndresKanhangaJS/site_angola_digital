@@ -1,0 +1,57 @@
+# Ambiente de DESENVOLVIMENTO
+#   docker compose up            -> app em http://localhost:3000, admin em /admin
+#   Mailpit (emails de teste)    -> http://localhost:8025
+name: angola-digital
+
+services:
+  app:
+    build:
+      context: .
+      target: dev
+    ports:
+      - '3000:3000'
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://angola:angola@db:5432/angola_digital
+      SMTP_HOST: mailpit
+      SMTP_PORT: '1025'
+      WATCHPACK_POLLING: 'true' # hot reload fiável em WSL2 / volumes montados
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+      - next_cache:/app/.next
+      - pnpm_store:/pnpm
+    depends_on:
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: angola
+      POSTGRES_PASSWORD: angola
+      POSTGRES_DB: angola_digital
+    ports:
+      - '127.0.0.1:5432:5432' # só acessível a partir da máquina local
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U angola -d angola_digital']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - '127.0.0.1:8025:8025' # interface web
+    logging:
+      driver: none
+
+volumes:
+  node_modules:
+  next_cache:
+  pnpm_store:
+  pgdata:
