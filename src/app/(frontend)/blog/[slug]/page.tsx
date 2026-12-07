@@ -72,7 +72,7 @@ export default async function PostPage({ params }: Props) {
 
       {cover && (
         <div className="frame">
-          <div className="relative aspect-[16/9] overflow-hidden bg-raise">
+          <div className="relative aspect-[16/9] max-h-[30rem] w-full overflow-hidden bg-raise lg:aspect-[21/9]">
             <Image src={mediaUrl(cover, 'large') || ''} alt={cover.alt} fill priority sizes="100vw" className="object-cover" />
           </div>
           {cover.credit && <p className="t-small mt-2 text-muted">{cover.credit}</p>}

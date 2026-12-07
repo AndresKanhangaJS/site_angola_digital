@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { Arrow } from '@/components/Arrow'
 import { EmptyState } from '@/components/EmptyState'
 import { PageHeader } from '@/components/PageHeader'
 import { asMedia, formatDate, formatDateTime, mediaUrl } from '@/lib/media'
@@ -62,7 +63,7 @@ export default async function EventsPage() {
           <h2 id="h-passados" className="t-head">
             Já aconteceu
           </h2>
-          <ul className="mt-12 grid gap-x-6 gap-y-16 md:grid-cols-2">
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {past.map((e, i) => (
               <PastEvent key={e.id} event={e} i={i} />
             ))}
@@ -77,21 +78,31 @@ function PastEvent({ event, i }: { event: Event; i: number }) {
   const cover = asMedia(event.coverImage) || asMedia(event.gallery?.[0])
   const photos = event.gallery?.length ?? 0
   return (
-    <li className="reveal group" style={{ '--i': i % 2 } as React.CSSProperties}>
-      <Link href={`/eventos/${event.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-raise">
-        {cover && (
-          <Image src={mediaUrl(cover, 'card') || ''} alt={cover.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="drift object-cover" />
-        )}
-      </Link>
-      <p className="mt-4 t-small text-muted">
-        {formatDate(event.startsAt)}
-        {photos > 0 && `, com ${photos} fotografias`}
-      </p>
-      <h3 className="mt-2 text-[1.8rem] leading-[1.05]">
-        <Link href={`/eventos/${event.slug}`} className="hover:underline">
-          {event.title}
-        </Link>
-      </h3>
+    <li className="reveal" style={{ '--i': i % 3 } as React.CSSProperties}>
+      <article className="lift group relative flex h-full flex-col overflow-hidden bg-raise ring-1 ring-white/5 hover:ring-white/15 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-sun">
+        <div className="relative aspect-[16/10] overflow-hidden">
+          {cover && (
+            <Image src={mediaUrl(cover, 'card') || ''} alt={cover.alt} fill sizes="(min-width:1024px) 30vw, (min-width:640px) 50vw, 100vw" className="drift object-cover" />
+          )}
+          {photos > 0 && (
+            <span className="absolute bottom-3 left-3 bg-sun px-2.5 py-1 text-sm font-medium text-on-sun">{photos} fotografias</span>
+          )}
+        </div>
+        <div className="flex flex-1 flex-col p-6">
+          <p className="t-small text-muted">
+            {formatDate(event.startsAt)}
+            {event.location && !event.isOnline ? `, em ${event.location}` : ''}
+          </p>
+          <h3 className="mt-2 text-[clamp(1.45rem,1.25rem+0.6vw,1.8rem)] leading-[1.05]">
+            <Link href={`/eventos/${event.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none">
+              {event.title}
+            </Link>
+          </h3>
+          <span className="mt-auto flex items-center gap-2 pt-6 font-medium text-sun">
+            Ver galeria <Arrow />
+          </span>
+        </div>
+      </article>
     </li>
   )
 }

@@ -70,7 +70,7 @@ export default async function EventPage({ params }: Props) {
 
       {cover && (
         <div className="frame">
-          <div className="relative aspect-[21/9] overflow-hidden bg-raise">
+          <div className="relative aspect-[16/9] max-h-[30rem] w-full overflow-hidden bg-raise lg:aspect-[21/9]">
             <Image src={mediaUrl(cover, 'large') || ''} alt={cover.alt} fill priority sizes="100vw" className="object-cover" />
           </div>
         </div>

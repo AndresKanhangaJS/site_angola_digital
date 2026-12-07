@@ -1,10 +1,9 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
 
 import { EmptyState } from '@/components/EmptyState'
+import { PostCard } from '@/components/PostCard'
 import { PageHeader } from '@/components/PageHeader'
-import { asMedia, formatDate, mediaUrl } from '@/lib/media'
 import { getCategories, getPosts } from '@/lib/queries'
 
 export const dynamic = 'force-dynamic'
@@ -67,30 +66,12 @@ export default async function BlogPage({ searchParams }: Props) {
         />
       ) : (
         <div className="frame pb-28 md:pb-40">
-          <ul className="grid gap-x-6 gap-y-16 md:grid-cols-2">
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {posts.docs.map((p, i) => {
-              const cover = asMedia(p.coverImage)
+              const featured = i === 0 && page === 1
               return (
-                <li key={p.id} className={`reveal group ${i === 0 && page === 1 ? 'md:col-span-2' : ''}`}>
-                  {cover && (
-                    <Link href={`/blog/${p.slug}`} className="relative mb-6 block aspect-[16/9] overflow-hidden bg-raise">
-                      <Image
-                        src={mediaUrl(cover, i === 0 ? 'large' : 'card') || ''}
-                        alt={cover.alt}
-                        fill
-                        sizes={i === 0 ? '100vw' : '(min-width:768px) 50vw, 100vw'}
-                        className="drift object-cover"
-                        priority={i === 0}
-                      />
-                    </Link>
-                  )}
-                  <p className="t-small text-muted">{formatDate(p.publishedAt)}</p>
-                  <h2 className={`mt-2 leading-[1.02] ${i === 0 && page === 1 ? 'text-[clamp(2.2rem,1.4rem+2.4vw,3.6rem)]' : 'text-[clamp(1.7rem,1.4rem+1vw,2.2rem)]'}`}>
-                    <Link href={`/blog/${p.slug}`} className="hover:underline">
-                      {p.title}
-                    </Link>
-                  </h2>
-                  <p className="mt-4 max-w-[60ch]">{p.excerpt}</p>
+                <li key={p.id} className={`reveal ${featured ? 'sm:col-span-2 lg:col-span-3' : ''}`} style={{ '--i': i % 3 } as React.CSSProperties}>
+                  <PostCard post={p} featured={featured} priority={featured} />
                 </li>
               )
             })}
