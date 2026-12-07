@@ -44,10 +44,11 @@ export function HeroRing() {
         <rect className="pill-in" x="76" y="45" width="22" height="10" rx="5" fill="url(#hr-pill)" />
       </svg>
 
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-        <span className="text-[clamp(0.95rem,0.8rem+0.5vw,1.15rem)] text-muted">Hoje falamos de</span>
-        <span className="relative mt-1 block h-[1.1em] w-full overflow-hidden font-display text-[clamp(2.2rem,1.4rem+3vw,3.6rem)] leading-[1.1]">
-          <span key={i} className="word-swap absolute inset-x-0 text-sun">
+      {/* o texto vive dentro da abertura do anel e mede-se por ela, por isso nunca sai do círculo */}
+      <div className="absolute inset-x-[21%] inset-y-[24%] flex flex-col items-center justify-center text-center [container-type:inline-size]">
+        <span className="text-[max(0.9rem,7.5cqw)] leading-tight text-muted">Hoje falamos de</span>
+        <span className="mt-[2cqw] flex min-h-[2.1em] w-full items-center justify-center overflow-hidden font-display text-[15cqw] leading-[1.02]">
+          <span key={i} className="word-swap block text-balance text-sun">
             {words[i]}
           </span>
         </span>
