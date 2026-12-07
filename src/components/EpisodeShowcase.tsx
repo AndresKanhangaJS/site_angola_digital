@@ -98,13 +98,10 @@ export function EpisodeShowcase({ episodes }: { episodes: ShowcaseEpisode[] }) {
   )
 }
 
-/** A imagem do episódio vista através do anel do logótipo. */
+/** O anel do logótipo por trás, a capa do episódio inteira (16:9) à frente. */
 function RingFrame({ id }: { id: string }) {
   return (
     <div className="absolute inset-0 animate-[fadeUp_600ms_cubic-bezier(0.16,1,0.3,1)_both]">
-      <div className="absolute inset-[16%] overflow-hidden rounded-full">
-        <Image src={youtubeThumb(id, 'max')} alt="" fill sizes="(min-width:1024px) 40vw, 80vw" className="object-cover" />
-      </div>
       <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" aria-hidden="true">
         <defs>
           <linearGradient id="rf-warm" x1="10" y1="0" x2="90" y2="0" gradientUnits="userSpaceOnUse">
@@ -125,6 +122,9 @@ function RingFrame({ id }: { id: string }) {
         <path d="M19.8 71.2 A37 37 0 0 0 68.5 82" fill="none" stroke="url(#rf-teal)" strokeWidth="6" strokeLinecap="round" />
         <rect x="78" y="46.5" width="18" height="7" rx="3.5" fill="url(#rf-pill)" />
       </svg>
+      <div className="absolute top-1/2 left-1/2 aspect-video w-[80%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-md shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] ring-1 ring-white/10">
+        <Image src={youtubeThumb(id, 'max')} alt="" fill sizes="(min-width:1024px) 36vw, 80vw" className="object-cover" />
+      </div>
     </div>
   )
 }
