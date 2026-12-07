@@ -20,7 +20,7 @@ import {
   DEMO_TEAM,
   DEMO_TOPICS,
   DEMO_USERS,
-  PHOTO_IDS,
+  PHOTOS,
 } from './demo-content'
 
 if (process.env.NODE_ENV === 'production') {
@@ -29,6 +29,8 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 const DRAFT_SLUG = 'rascunho-proxima-temporada'
+/** Sufixo por execução: nomes de ficheiro novos evitam a cache de imagens do Next. */
+const RUN = Date.now().toString(36)
 
 const payload = await getPayload({ config })
 const context = { disableRevalidate: true }
@@ -93,14 +95,25 @@ async function clean(p: Payload) {
 // ---------------------------------------------------------------------------
 // Imagens
 // ---------------------------------------------------------------------------
-async function uploadPhoto(p: Payload, picsumId: number, alt: string, i: number) {
-  const res = await fetch(`https://picsum.photos/id/${picsumId}/1600/1067`, { signal: AbortSignal.timeout(20_000) })
-  if (!res.ok) throw new Error(`picsum ${picsumId}: ${res.status}`)
-  const data = Buffer.from(await res.arrayBuffer())
+async function uploadPhoto(p: Payload, photo: { url: string; credit: string }, alt: string, i: number) {
+  let data: Buffer | null = null
+  for (let attempt = 1; !data; attempt++) {
+    try {
+      const res = await fetch(photo.url, {
+        headers: { 'user-agent': 'AngolaDigitalDemoSeed/1.0 (seed de desenvolvimento)' },
+        signal: AbortSignal.timeout(30_000),
+      })
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      data = Buffer.from(await res.arrayBuffer())
+    } catch (e) {
+      if (attempt >= 4) throw e
+      await new Promise((r) => setTimeout(r, attempt * 3000)) // o Wikimedia limita pedidos seguidos
+    }
+  }
   const doc = await p.create({
     collection: 'media',
-    data: { alt, credit: 'Unsplash (via picsum.photos), imagem de exemplo' },
-    file: { data, mimetype: 'image/jpeg', name: `demo-foto-${i}.jpg`, size: data.length },
+    data: { alt, credit: photo.credit },
+    file: { data, mimetype: 'image/jpeg', name: `demo-foto-${i}-${RUN}.jpg`, size: data.length },
     context,
   })
   return doc.id
@@ -121,7 +134,7 @@ async function uploadLogo(p: Payload, name: string, color: string, shape: string
   const doc = await p.create({
     collection: 'media',
     data: { alt: `Logótipo ${name}` },
-    file: { data, mimetype: 'image/png', name: `demo-logo-${i}.png`, size: data.length },
+    file: { data, mimetype: 'image/png', name: `demo-logo-${i}-${RUN}.png`, size: data.length },
     context,
   })
   return doc.id
@@ -159,16 +172,16 @@ async function load(p: Payload) {
 
   // Fotografias (descarregadas em paralelo, em pequenos lotes)
   const photoIds: (number | null)[] = []
-  for (let i = 0; i < PHOTO_IDS.length; i += 6) {
-    const batch = PHOTO_IDS.slice(i, i + 6).map((pid, k) =>
-      uploadPhoto(p, pid, 'Fotografia de exemplo', i + k).catch((e) => {
-        payload.logger.warn(`Foto ${pid} ignorada: ${(e as Error).message}`)
+  for (let i = 0; i < PHOTOS.length; i += 2) {
+    const batch = PHOTOS.slice(i, i + 2).map((photo, k) =>
+      uploadPhoto(p, photo, 'Fotografia de exemplo', i + k).catch((e) => {
+        payload.logger.warn(`Foto ${i + k} ignorada: ${(e as Error).message}`)
         return null
       }),
     )
     photoIds.push(...(await Promise.all(batch)))
   }
-  log(`Fotografias: ${photoIds.filter(Boolean).length}/${PHOTO_IDS.length}`)
+  log(`Fotografias: ${photoIds.filter(Boolean).length}/${PHOTOS.length}`)
 
   // Categorias e episódios existentes
   const cats = await p.find({ collection: 'categories', limit: 100 })

@@ -20,6 +20,13 @@ function shortDate(iso: string) {
   return `${d.getDate()} ${MONTHS[d.getMonth()]}`
 }
 
+/** Posição de cada tema na grelha de 3 colunas (computador). */
+const TOPIC_SPANS: Record<number, string> = {
+  0: 'sm:col-span-2',
+  1: 'lg:row-span-2',
+  5: 'lg:row-span-2',
+}
+
 const TOPIC_TONES = [
   'bg-sun text-on-sun',
   'bg-teal text-ground',
@@ -267,18 +274,23 @@ export default async function HomePage() {
             se disse.
           </p>
         </div>
-        <ul className="grid grid-flow-dense gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {/* ritmo sem repetição: largo + alto, dois normais, alto ao centro com normais dos lados */}
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {TOPICS.map((t, i) => (
             <li
               key={t.slug}
-              className={`reveal ${i === 0 || i === 5 || i === 7 ? 'lg:col-span-2' : ''}`}
+              className={`reveal ${TOPIC_SPANS[i] ?? ''}`}
               style={{ '--i': i % 3 } as React.CSSProperties}
             >
               <Link
                 href={`/blog?categoria=${t.slug}`}
                 className={`lift group flex h-full min-h-[220px] flex-col justify-between p-7 ${TOPIC_TONES[i % TOPIC_TONES.length]}`}
               >
-                <span className="font-display text-[clamp(1.8rem,1.4rem+1.2vw,2.4rem)] leading-[1]">{t.title}</span>
+                <span
+                  className={`font-display leading-[1] ${TOPIC_SPANS[i]?.includes('row-span') ? 'text-[clamp(2.2rem,1.6rem+1.8vw,3.4rem)]' : 'text-[clamp(1.8rem,1.4rem+1.2vw,2.4rem)]'}`}
+                >
+                  {t.title}
+                </span>
                 <span className="mt-6 flex items-end justify-between gap-6">
                   <span className="max-w-[36ch]">{t.text}</span>
                   <Arrow className="mb-1 h-6 w-6" />

@@ -310,10 +310,122 @@ export const DEMO_APPLICATIONS = [
   { fullName: 'Teresa Lukau', jobTitle: 'Professora de informática', organization: 'Escola secundária (exemplo)', expertiseArea: 'education', proposedTopic: 'Ensinar programação com poucos computadores', pitch: 'Dou aulas a turmas de quarenta alunos com dez computadores. Desenvolvemos métodos para que todos pratiquem e gostava de os partilhar.', status: 'rejected' },
 ] as const
 
-/** Fotografias de exemplo (Unsplash via picsum.photos, licença livre). Só para demonstração. */
-export const PHOTO_IDS = [
-  0, 1, 2, 3, 4, 5, 6, 7, 8, // capas dos artigos
-  1059, 1060, 1062, 1067, 1068, 1069, 1070, 1071, // evento 1
-  180, 201, 225, 250, 252, 274, // evento 2
-  326, 334, 342, 349, 357, // evento 3
+/**
+ * Fotografias reais de tecnologia, com licença livre (CC0, domínio público, CC BY, CC BY-SA),
+ * escolhidas no Wikimedia Commons. O crédito de cada uma vai para o campo "crédito" da imagem.
+ * Ordem: 9 capas dos artigos, depois as galerias dos eventos (8, 6 e 5 fotos).
+ */
+export const PHOTOS: { url: string; credit: string }[] = [
+  {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Code_on_computer_monitor_%28Unsplash%29.jpg/1920px-Code_on_computer_monitor_%28Unsplash%29.jpg",
+    "credit": "\"Code on computer monitor (Unsplash)\" by Markus Spiske markusspiske, CC0, via Wikimedia Commons"
+  },
+  {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Data_Center_c%E1%BB%A7a_CMC_Telecom_%282%29.jpg/1920px-Data_Center_c%E1%BB%A7a_CMC_Telecom_%282%29.jpg",
+    "credit": "\"Data Center của CMC Telecom (2)\" by Daoducquan, CC BY-SA 4.0, via Wikimedia Commons"
+  },
+  {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Locked_computer_laptop.jpg/1920px-Locked_computer_laptop.jpg",
+    "credit": "\"Locked computer laptop\" by Santeri Viinamäki, CC BY-SA 4.0, via Wikimedia Commons"
+  },
+  {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Cell_Tower_in_Stykkish%C3%B3lmur.jpg/1920px-Cell_Tower_in_Stykkish%C3%B3lmur.jpg",
+    "credit": "\"Cell Tower in Stykkishólmur\" by Kevin Kandlbinder, CC BY 4.0, via Wikimedia Commons"
+  },
+  {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Re-publica_23_-_Tag_2_%2852955296405%29.jpg/1920px-Re-publica_23_-_Tag_2_%2852955296405%29.jpg",
+    "credit": "\"Re-publica 23 - Tag 2 (52955296405)\" by Stefanie Loos / re:publica, CC BY-SA 2.0, via Wikimedia Commons"
+  },
+  {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Toong_Coworking_Space_in_Hanoi.jpg/1920px-Toong_Coworking_Space_in_Hanoi.jpg",
+    "credit": "\"Toong Coworking Space in Hanoi\" by Ann0611, CC BY-SA 4.0, via Wikimedia Commons"
+  },
+  {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Artificial_Intelligence_%28AI%29_and_Robotics_exhibition_at_the_Heinz_Nixdorf_MuseumsForum.jpg/1920px-Artificial_Intelligence_%28AI%29_and_Robotics_exhibition_at_the_Heinz_Nixdorf_MuseumsForum.jpg",
+    "credit": "\"Artificial Intelligence (AI) and Robotics exhibition at the Heinz Nixdorf MuseumsForum\" by Sergei Magel/HNF, CC BY-SA 4.0, via Wikimedia Commons"
+  },
+  {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Virginia_Tech_-_data_center.jpg/1920px-Virginia_Tech_-_data_center.jpg",
+    "credit": "\"Virginia Tech - data center\" by Christopher Bowns, CC BY-SA 2.0, via Wikimedia Commons"
+  },
+  {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/National_Information_Technology_Agency_NITA.jpg/1920px-National_Information_Technology_Agency_NITA.jpg",
+    "credit": "\"National Information Technology Agency NITA\" by Amuzujoe, CC BY-SA 4.0, via Wikimedia Commons"
+  },
+  {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Audience_-_Panel_Discussion_On_AI_Open_Knowledge_Platforms_And_Technology_-_WikiConference_India_2026_-_Kochi_2026-09-05_04068.jpg/1920px-Audience_-_Panel_Discussion_On_AI_Open_Knowledge_Platforms_And_Technology_-_WikiConference_India_2026_-_Kochi_2026-09-05_04068.jpg",
+    "credit": "\"Audience - Panel Discussion On AI Open Knowledge Platforms And Technology - WikiConferenc…\" by Gangulybiswarup, CC BY 4.0, via Wikimedia Commons"
+  },
+  {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/TSC_Conference_Room%2C_PSTU_%28from_the_audience_side%29.jpg/1920px-TSC_Conference_Room%2C_PSTU_%28from_the_audience_side%29.jpg",
+    "credit": "\"TSC Conference Room, PSTU (from the audience side)\" by Jaad io, CC BY-SA 4.0, via Wikimedia Commons"
+  },
+  {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/CTBTO_Science_and_Technology_conference_-_Flickr_-_The_Official_CTBTO_Photostream_%28178%29.jpg/1920px-CTBTO_Science_and_Technology_conference_-_Flickr_-_The_Official_CTBTO_Photostream_%28178%29.jpg",
+    "credit": "\"CTBTO Science and Technology conference - Flickr - The Official CTBTO Photostream (178)\" by The Official CTBTO Photostream, CC BY 2.0, via Wikimedia Commons"
+  },
+  {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Audience-Participants_-_Closing_Ceremony_-_WikiConference_India_2026_-_Kochi_2026-09-06_05119.jpg/1920px-Audience-Participants_-_Closing_Ceremony_-_WikiConference_India_2026_-_Kochi_2026-09-06_05119.jpg",
+    "credit": "\"Audience-Participants - Closing Ceremony - WikiConference India 2026 - Kochi 2026-09-06 0…\" by Gangulybiswarup, CC BY 4.0, via Wikimedia Commons"
+  },
+  {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Audience-Participants_-_Closing_Ceremony_-_WikiConference_India_2026_-_Kochi_2026-09-06_05123.jpg/1920px-Audience-Participants_-_Closing_Ceremony_-_WikiConference_India_2026_-_Kochi_2026-09-06_05123.jpg",
+    "credit": "\"Audience-Participants - Closing Ceremony - WikiConference India 2026 - Kochi 2026-09-06 0…\" by Gangulybiswarup, CC BY 4.0, via Wikimedia Commons"
+  },
+  {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Audience_Of_Sudeshna_Mukherjee%27s_Talk_On_Gender_Equality_Digital_Rights_And_AI_Ethics_-_WikiConference_India_2026_-_Kochi_2026-09-05_04077.jpg/1920px-Audience_Of_Sudeshna_Mukherjee%27s_Talk_On_Gender_Equality_Digital_Rights_And_AI_Ethics_-_WikiConference_India_2026_-_Kochi_2026-09-05_04077.jpg",
+    "credit": "\"Audience Of Sudeshna Mukherjee's Talk On Gender Equality Digital Rights And AI Ethics - W…\" by Gangulybiswarup, CC BY 4.0, via Wikimedia Commons"
+  },
+  {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Brain_Bar_2023_audience_1.jpg/1920px-Brain_Bar_2023_audience_1.jpg",
+    "credit": "\"Brain Bar 2023 audience 1\" by Brain Bar Budapest, CC BY-SA 4.0, via Wikimedia Commons"
+  },
+  {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/The_Podcave_%2876894378%29.jpg/1920px-The_Podcave_%2876894378%29.jpg",
+    "credit": "\"The Podcave (76894378)\" by Tim Wilson from Blaine, MN, USA, CC BY 2.0, via Wikimedia Commons"
+  },
+  {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/WTS_HACKATHON_2024.jpg/1920px-WTS_HACKATHON_2024.jpg",
+    "credit": "\"WTS HACKATHON 2024\" by Moniruj, CC0, via Wikimedia Commons"
+  },
+  {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/HackTX_2012_More_Participants.jpg/1920px-HackTX_2012_More_Participants.jpg",
+    "credit": "\"HackTX 2012 More Participants\" by Randymcking, CC BY-SA 3.0, via Wikimedia Commons"
+  },
+  {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Junction_2015.jpg/1920px-Junction_2015.jpg",
+    "credit": "\"Junction 2015\" by Vmuru, CC BY-SA 4.0, via Wikimedia Commons"
+  },
+  {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Hackathon_participants_at_Wikimania_2024.jpg/1920px-Hackathon_participants_at_Wikimania_2024.jpg",
+    "credit": "\"Hackathon participants at Wikimania 2024\" by Tulipasylvestris, CC BY 4.0, via Wikimedia Commons"
+  },
+  {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Hackathon_participants_at_Wikimania_2024_day_4.jpg/1920px-Hackathon_participants_at_Wikimania_2024_day_4.jpg",
+    "credit": "\"Hackathon participants at Wikimania 2024 day 4\" by Tulipasylvestris, CC BY 4.0, via Wikimedia Commons"
+  },
+  {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Openspace_wao_coworking.jpg/1920px-Openspace_wao_coworking.jpg",
+    "credit": "\"Openspace wao coworking\" by WAO Coworking, CC BY-SA 4.0, via Wikimedia Commons"
+  },
+  {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/SWiP_workshop_at_Durban_University_of_Technology%2C_Indumiso_Campus.jpg/1920px-SWiP_workshop_at_Durban_University_of_Technology%2C_Indumiso_Campus.jpg",
+    "credit": "\"SWiP workshop at Durban University of Technology, Indumiso Campus\" by Slippery slope302, CC BY 4.0, via Wikimedia Commons"
+  },
+  {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/VignanDegreeCollegeComputerLab.jpg/1920px-VignanDegreeCollegeComputerLab.jpg",
+    "credit": "\"VignanDegreeCollegeComputerLab\" by Arjuna Rao Chavala, CC BY-SA 4.0, via Wikimedia Commons"
+  },
+  {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Prasenjit_Mandal_Editing_Wikipedia_-_Bangla_Wikipedia_National_Workshop_-_Vidyasagar_University_-_West_Midnapore_-_2015-02-25_6378.JPG/1920px-Prasenjit_Mandal_Editing_Wikipedia_-_Bangla_Wikipedia_National_Workshop_-_Vidyasagar_University_-_West_Midnapore_-_2015-02-25_6378.JPG",
+    "credit": "\"Prasenjit Mandal Editing Wikipedia - Bangla Wikipedia National Workshop - Vidyasagar Univ…\" by Biswarup Ganguly, CC BY 3.0, via Wikimedia Commons"
+  },
+  {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Wikimedians_and_Co-passengers_-_Bangla_Wikipedia_National_Workshop_Preparation_-_Aranyak_Express_-_Howrah_-_2015-02-25_6080.JPG/1920px-Wikimedians_and_Co-passengers_-_Bangla_Wikipedia_National_Workshop_Preparation_-_Aranyak_Express_-_Howrah_-_2015-02-25_6080.JPG",
+    "credit": "\"Wikimedians and Co-passengers - Bangla Wikipedia National Workshop Preparation - Aranyak…\" by Biswarup Ganguly, CC BY 3.0, via Wikimedia Commons"
+  },
+  {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Sumantro_Mukherjee_Assisting_Sumitra_Pal_Editing_Wikipedia_-_Bangla_Wikipedia_National_Workshop_-_Vidyasagar_University_-_West_Midnapore_-_2015-02-25_6401.JPG/1920px-Sumantro_Mukherjee_Assisting_Sumitra_Pal_Editing_Wikipedia_-_Bangla_Wikipedia_National_Workshop_-_Vidyasagar_University_-_West_Midnapore_-_2015-02-25_6401.JPG",
+    "credit": "\"Sumantro Mukherjee Assisting Sumitra Pal Editing Wikipedia - Bangla Wikipedia National Wo…\" by Biswarup Ganguly, CC BY 3.0, via Wikimedia Commons"
+  }
 ]
