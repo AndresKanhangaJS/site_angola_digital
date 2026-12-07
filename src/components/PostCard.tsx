@@ -15,7 +15,7 @@ const TONES = [
   { tag: 'bg-flame text-ink', bar: 'bg-flame' },
 ] as const
 
-function toneFor(slug = '') {
+export function toneFor(slug = '') {
   let h = 0
   for (const c of slug) h = (h * 31 + c.charCodeAt(0)) >>> 0
   return TONES[h % TONES.length]!

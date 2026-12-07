@@ -121,20 +121,31 @@ export default async function HomePage() {
             <EpisodeShowcase episodes={showcase} />
           </div>
 
-          {/* mosaico sem calhas: todos os episódios, lado a lado */}
-          <ul className="mt-20 grid grid-cols-2 md:mt-28 lg:grid-cols-4" aria-label="Todos os episódios">
+          {/* todos os episódios, em cartões separados */}
+          <ul className="mt-20 grid gap-5 sm:grid-cols-2 md:mt-28 lg:grid-cols-4" aria-label="Todos os episódios">
             {episodes.docs.slice(0, 8).map((e, i) =>
               e.youtubeId ? (
                 <li key={e.id} className="reveal" style={{ '--i': i % 4 } as React.CSSProperties}>
-                  <Link href={`/episodios/${e.slug}`} className="group relative block aspect-video overflow-hidden bg-raise">
-                    <Image
-                      src={youtubeThumb(e.youtubeId, 'hq')}
-                      alt={e.title}
-                      fill
-                      sizes="(min-width:1024px) 25vw, 50vw"
-                      className="drift object-cover"
-                    />
-                  </Link>
+                  <article className="lift group relative flex h-full flex-col overflow-hidden bg-raise ring-1 ring-white/5 hover:ring-white/15 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-sun">
+                    <div className="relative aspect-video overflow-hidden">
+                      <Image
+                        src={youtubeThumb(e.youtubeId, 'hq')}
+                        alt=""
+                        fill
+                        sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw"
+                        className="drift object-cover"
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col p-5">
+                      {e.episodeNumber ? <span className="t-small text-sun">Episódio {e.episodeNumber}</span> : null}
+                      <h3 className="mt-1 line-clamp-2 text-lg font-medium leading-snug">
+                        <Link href={`/episodios/${e.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none">
+                          {e.title}
+                        </Link>
+                      </h3>
+                      <span className="mt-auto pt-3 t-small text-muted">{formatDate(e.publishedAt)}</span>
+                    </div>
+                  </article>
                 </li>
               ) : null,
             )}

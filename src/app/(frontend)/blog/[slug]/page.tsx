@@ -3,9 +3,12 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
+import { Arrow } from '@/components/Arrow'
+import { toneFor } from '@/components/PostCard'
 import { RichText } from '@/components/RichText'
 import { asMedia, formatDate, mediaUrl } from '@/lib/media'
 import { getPostBySlug } from '@/lib/queries'
+import type { Category } from '@/payload-types'
 
 export const dynamic = 'force-dynamic'
 
@@ -40,7 +43,16 @@ export default async function PostPage({ params }: Props) {
   if (!post) notFound()
 
   const cover = asMedia(post.coverImage)
-  const categories = (post.categories ?? []).filter((c) => typeof c === 'object')
+  const categories = (post.categories ?? []).filter((c): c is Category => typeof c === 'object' && c !== null)
+  const episode = post.relatedEpisode && typeof post.relatedEpisode === 'object' ? post.relatedEpisode : null
+  const SITE_URL = process.env.NEXT_PUBLIC_SERVER_URL || ''
+  const url = encodeURIComponent(`${SITE_URL}/blog/${post.slug}`)
+  const text = encodeURIComponent(post.title)
+  const share = [
+    { label: 'WhatsApp', href: `https://wa.me/?text=${text}%20${url}` },
+    { label: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${url}` },
+    { label: 'X', href: `https://x.com/intent/post?text=${text}&url=${url}` },
+  ]
   const SITE = process.env.NEXT_PUBLIC_SERVER_URL || ''
 
   const jsonLd = {
@@ -59,13 +71,60 @@ export default async function PostPage({ params }: Props) {
   return (
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
-      <header className="frame pt-14 pb-12 md:pt-24">
-        <div className="lg:ml-[calc(var(--axis)-var(--margin))]">
-          <p className="t-small text-muted">
-            {post.publishedAt && `Publicado a ${formatDate(post.publishedAt)}`}
-            {post.authorName && ` por ${post.authorName}`}. Leitura de {readingMinutes(post.content)} min.
-          </p>
-          <h1 className="mt-4 max-w-[20ch] text-[clamp(2.4rem,1.2rem+3.6vw,4.5rem)] leading-[0.98] tracking-[-0.03em]">{post.title}</h1>
+      <header className="frame axis-grid gap-10 pt-10 pb-12 md:pt-16">
+        {/* ficha do artigo: ocupa a coluna da esquerda no computador e fica por cima do título no telemóvel */}
+        <div className="flex flex-col gap-8 lg:pr-10">
+          <Link href="/blog" className="group inline-flex w-fit items-center gap-2 text-muted hover:text-ink">
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[1.1em] w-[1.1em] transition-transform duration-300 group-hover:-translate-x-1">
+              <path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Todos os artigos
+          </Link>
+
+          {categories.length > 0 && (
+            <ul className="flex flex-wrap gap-2">
+              {categories.map((c) => (
+                <li key={c.id}>
+                  <Link
+                    href={`/blog?categoria=${encodeURIComponent(c.slug)}`}
+                    className={`inline-block px-3 py-1.5 text-sm font-medium transition-opacity hover:opacity-85 ${toneFor(c.slug).tag}`}
+                  >
+                    {c.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <dl className="grid grid-cols-3 gap-4 border-t border-white/10 pt-6 lg:grid-cols-1 lg:gap-5">
+            {post.authorName && (
+              <div className="flex items-center gap-3 max-lg:col-span-3">
+                <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-sun font-display text-xl text-on-sun">
+                  {post.authorName.trim().charAt(0)}
+                </span>
+                <div>
+                  <dt className="t-small text-muted">Escrito por</dt>
+                  <dd className="font-medium">{post.authorName}</dd>
+                </div>
+              </div>
+            )}
+            {post.publishedAt && (
+              <div>
+                <dt className="t-small text-muted">Publicado</dt>
+                <dd>
+                  <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+                </dd>
+              </div>
+            )}
+            <div>
+              <dt className="t-small text-muted">Leitura</dt>
+              <dd>{readingMinutes(post.content)} min</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div className="lg:pt-10">
+          <h1 className="max-w-[20ch] text-[clamp(2.4rem,1.2rem+3.6vw,4.5rem)] leading-[0.98] tracking-[-0.03em]">{post.title}</h1>
           <p className="t-lead mt-6 max-w-[44ch] text-muted">{post.excerpt}</p>
         </div>
       </header>
@@ -81,19 +140,29 @@ export default async function PostPage({ params }: Props) {
 
       <div className="frame axis-grid gap-10 py-16 md:py-24">
         <aside className="lg:pr-10">
-          {categories.length > 0 && (
-            <ul className="flex flex-wrap gap-2 md:flex-col md:items-start">
-              {categories.map((c) =>
-                typeof c === 'object' ? (
-                  <li key={c.id}>
-                    <Link className="link" href={`/blog?categoria=${encodeURIComponent(c.slug)}`}>
-                      {c.title}
-                    </Link>
+          <div className="space-y-8 lg:sticky lg:top-28">
+            <div>
+              <h2 className="font-sans text-base font-medium">Partilhar</h2>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {share.map((s) => (
+                  <li key={s.label}>
+                    <a className="btn btn-ghost py-2" href={s.href} target="_blank" rel="noopener noreferrer">
+                      {s.label}
+                    </a>
                   </li>
-                ) : null,
-              )}
-            </ul>
-          )}
+                ))}
+              </ul>
+            </div>
+            {episode && (
+              <Link href={`/episodios/${episode.slug}`} className="lift group block bg-teal p-5 text-ground">
+                <span className="t-small block">Ouça também</span>
+                <span className="mt-1 block font-display text-xl leading-tight">{episode.title}</span>
+                <span className="mt-3 flex items-center gap-2 font-medium">
+                  Ver episódio <Arrow />
+                </span>
+              </Link>
+            )}
+          </div>
         </aside>
         <RichText data={post.content} />
       </div>
