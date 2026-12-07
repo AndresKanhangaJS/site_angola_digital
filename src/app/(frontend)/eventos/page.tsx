@@ -85,7 +85,7 @@ function PastEvent({ event, i }: { event: Event; i: number }) {
       </Link>
       <p className="mt-4 t-small text-muted">
         {formatDate(event.startsAt)}
-        {photos > 0 && ` · ${photos} fotografias`}
+        {photos > 0 && `, com ${photos} fotografias`}
       </p>
       <h3 className="mt-2 text-[1.8rem] leading-[1.05]">
         <Link href={`/eventos/${event.slug}`} className="hover:underline">

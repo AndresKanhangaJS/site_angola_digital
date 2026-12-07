@@ -95,7 +95,7 @@ export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
               </button>
               <p className="t-small hidden text-center text-muted sm:block">
                 {current.alt}
-                {current.credit && ` · ${current.credit}`}
+                {current.credit && `. Foto de ${current.credit}`}
               </p>
               <button type="button" onClick={() => step(1)} className="btn btn-ghost min-h-11">
                 Seguinte

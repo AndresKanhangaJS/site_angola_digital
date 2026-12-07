@@ -8,7 +8,7 @@ export const EXPERTISE_AREAS = [
   { value: 'product', label: 'Produto, design e UX' },
   { value: 'fintech', label: 'Fintech e pagamentos' },
   { value: 'startups', label: 'Startups e empreendedorismo' },
-  { value: 'gov', label: 'Governo digital e políticas públicas' },
+  { value: 'gov', label: 'Governança digital e políticas públicas' },
   { value: 'education', label: 'Educação e carreiras em TI' },
   { value: 'marketing', label: 'Marketing digital e criação de conteúdo' },
   { value: 'other', label: 'Outra área' },
@@ -71,9 +71,9 @@ export const TOPICS = [
     text: 'Como entrar na área, crescer e escolher o próximo passo.',
   },
   {
-    slug: 'governo-digital',
-    short: 'governo digital',
-    title: 'Governo digital',
-    text: 'Serviços públicos online e tecnologia ao serviço de quem precisa deles.',
+    slug: 'governanca-digital',
+    short: 'governança digital',
+    title: 'Governança digital',
+    text: 'Regras, dados públicos e serviços online, com a tecnologia ao serviço do cidadão.',
   },
 ] as const

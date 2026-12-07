@@ -33,3 +33,12 @@ export const formatDateTime = (d?: string | null) => (d ? dateTimeFmt.format(new
 
 /** true se a data ainda não passou (avaliado no servidor, por pedido). */
 export const isFuture = (d: string) => new Date(d).getTime() > Date.now()
+
+/** "Episódio 4, publicado a 24 de novembro de 2026. Duração de 52 min." */
+export function episodeMeta(n?: number | null, date?: string | null, minutes?: number | null): string {
+  const published = date ? `publicado a ${formatDate(date)}` : ''
+  let text = n ? `Episódio ${n}${published ? `, ${published}` : ''}` : published.replace(/^p/, 'P')
+  if (text) text += '.'
+  if (minutes) text += ` Duração de ${minutes} min.`
+  return text.trim()
+}

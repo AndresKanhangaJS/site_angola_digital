@@ -56,7 +56,7 @@ export default async function EventPage({ params }: Props) {
       <header className="frame pt-14 pb-12 md:pt-24">
         <div className="lg:ml-[calc(var(--axis)-var(--margin))]">
           <p className="font-medium">
-            {formatDateTime(ev.startsAt)} · {ev.isOnline ? 'Online' : ev.location}
+            {formatDateTime(ev.startsAt)}, {ev.isOnline ? 'online' : `em ${ev.location}`}
           </p>
           <h1 className="mt-4 max-w-[20ch] text-[clamp(2.4rem,1.2rem+3.6vw,4.5rem)] leading-[0.98] tracking-[-0.03em]">{ev.title}</h1>
           <p className="t-lead mt-6 max-w-[44ch]">{ev.summary}</p>

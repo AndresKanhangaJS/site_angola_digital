@@ -21,7 +21,7 @@ const CATEGORIES = [
   'Fintech',
   'Startups e Empreendedorismo',
   'Carreiras em TI',
-  'Governo Digital',
+  'Governança Digital',
   'Soberania Digital',
 ]
 

@@ -63,7 +63,8 @@ export default async function PostPage({ params }: Props) {
       <header className="frame pt-14 pb-12 md:pt-24">
         <div className="lg:ml-[calc(var(--axis)-var(--margin))]">
           <p className="t-small text-muted">
-            {[formatDate(post.publishedAt), author?.name, `${readingMinutes(post.content)} min de leitura`].filter(Boolean).join(' · ')}
+            {post.publishedAt && `Publicado a ${formatDate(post.publishedAt)}`}
+            {author?.name && ` por ${author.name}`}. Leitura de {readingMinutes(post.content)} min.
           </p>
           <h1 className="mt-4 max-w-[20ch] text-[clamp(2.4rem,1.2rem+3.6vw,4.5rem)] leading-[0.98] tracking-[-0.03em]">{post.title}</h1>
           <p className="t-lead mt-6 max-w-[44ch] text-muted">{post.excerpt}</p>

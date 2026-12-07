@@ -39,7 +39,7 @@ export default async function EpisodesPage() {
                 </Link>
               </h2>
               <p className="mt-5 line-clamp-4">{latest.summary}</p>
-              <p className="mt-4 text-muted">Mais recente · {formatDate(latest.publishedAt)}</p>
+              <p className="mt-4 text-muted">O mais recente, publicado a {formatDate(latest.publishedAt)}.</p>
             </div>
           </article>
 

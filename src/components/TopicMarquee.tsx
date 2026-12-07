@@ -1,5 +1,7 @@
 import { TOPICS } from '@/lib/constants'
 
+import { LogoMark } from './Logo'
+
 /** Faixa em movimento com as áreas de que falamos. Pára com o rato por cima e com movimento reduzido. */
 export function TopicMarquee() {
   const items = [...TOPICS.map((t) => t.title), 'Hardware', 'Produto e UX', 'Comunidade tech']
@@ -8,7 +10,7 @@ export function TopicMarquee() {
       {items.map((t) => (
         <li key={t} className="flex items-center gap-8 whitespace-nowrap">
           <span>{t}</span>
-          <span className="inline-block h-3 w-3 rounded-full bg-ground/80" />
+          <LogoMark className="h-[0.8em] w-[0.8em] shrink-0" title="" />
         </li>
       ))}
     </ul>

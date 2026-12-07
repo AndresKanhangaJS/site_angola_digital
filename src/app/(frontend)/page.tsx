@@ -7,7 +7,7 @@ import { HeroRing } from '@/components/HeroRing'
 import { TopicMarquee } from '@/components/TopicMarquee'
 import { TOPICS } from '@/lib/constants'
 import { EpisodeShowcase, type ShowcaseEpisode } from '@/components/EpisodeShowcase'
-import { asMedia, formatDate, mediaUrl, youtubeThumb } from '@/lib/media'
+import { asMedia, episodeMeta, formatDate, mediaUrl, youtubeThumb } from '@/lib/media'
 import { getEpisodes, getPartners, getPosts, getSettings } from '@/lib/queries'
 
 // Renderizado por pedido; os dados vêm da cache (invalidada ao publicar no painel).
@@ -50,9 +50,7 @@ export default async function HomePage() {
       title: e.title,
       summary: e.summary,
       youtubeId: e.youtubeId!,
-      dateLabel: [e.episodeNumber ? `Episódio ${e.episodeNumber}` : null, formatDate(e.publishedAt)]
-        .filter(Boolean)
-        .join(' · '),
+      dateLabel: episodeMeta(e.episodeNumber, e.publishedAt),
       shortDate: shortDate(e.publishedAt),
     }))
 
@@ -258,11 +256,11 @@ export default async function HomePage() {
             se disse.
           </p>
         </div>
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-flow-dense gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {TOPICS.map((t, i) => (
             <li
               key={t.slug}
-              className={`reveal ${i === 0 || i === 4 ? 'lg:col-span-2' : ''}`}
+              className={`reveal ${i === 0 || i === 5 || i === 7 ? 'lg:col-span-2' : ''}`}
               style={{ '--i': i % 3 } as React.CSSProperties}
             >
               <Link
