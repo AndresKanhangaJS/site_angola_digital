@@ -468,7 +468,18 @@ export interface GuestApplication {
   organization?: string | null;
   location?: string | null;
   expertiseArea:
-    'ai' | 'software' | 'startups' | 'fintech' | 'security' | 'telecom' | 'gov' | 'education' | 'marketing' | 'other';
+    | 'software'
+    | 'cloud'
+    | 'security'
+    | 'ai'
+    | 'telecom'
+    | 'product'
+    | 'fintech'
+    | 'startups'
+    | 'gov'
+    | 'education'
+    | 'marketing'
+    | 'other';
   expertiseOther?: string | null;
   proposedTopic: string;
   pitch: string;

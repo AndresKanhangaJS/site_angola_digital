@@ -39,7 +39,7 @@ export const Episodes: CollectionConfig = {
   access: { read: publishedOrStaff, create: editors, update: editors, delete: editors },
   endpoints: [
     {
-      // POST /api/episodes/sync-youtube — importa vídeos novos do canal como rascunhos.
+      // POST /api/episodes/sync-youtube: importa vídeos novos do canal como rascunhos.
       path: '/sync-youtube',
       method: 'post',
       handler: async (req) => {
@@ -104,7 +104,7 @@ export const Episodes: CollectionConfig = {
             { name: 'role', label: 'Função / organização', type: 'text' },
           ],
         },
-        { name: 'link', label: 'Link (LinkedIn, site…)', type: 'text' },
+        { name: 'link', label: 'Link (LinkedIn, site, etc.)', type: 'text' },
       ],
     },
     {

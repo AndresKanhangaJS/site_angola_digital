@@ -37,7 +37,7 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
-    meta: { titleSuffix: ' — Angola Digital Admin' },
+    meta: { titleSuffix: ' | Angola Digital Admin' },
   },
   i18n: { supportedLanguages: { pt }, fallbackLanguage: 'pt' },
   collections: [

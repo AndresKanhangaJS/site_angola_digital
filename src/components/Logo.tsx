@@ -45,7 +45,7 @@ export function LogoMark({ className, title = 'Angola Digital' }: { className?: 
 export function Wordmark({ className }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className ?? ''}`}>
-      <LogoMark className="h-8 w-8 shrink-0" title="" />
+      <LogoMark className="logo-spin h-8 w-8 shrink-0" title="" />
       <span className="text-[1.0625rem] font-medium tracking-[-0.01em]">Angola Digital</span>
     </span>
   )

@@ -17,11 +17,11 @@ const SITE_URL = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Angola Digital — tecnologia sem complicar',
-    template: '%s — Angola Digital',
+    default: 'Angola Digital | Tecnologia sem complicar',
+    template: '%s | Angola Digital',
   },
   description:
-    'Podcast angolano sobre tecnologia, inteligência artificial, startups e tudo o que está a mudar a forma como vivemos e trabalhamos.',
+    'Podcast angolano de conversas sobre tecnologia: programação, cloud, cibersegurança, dados, telecomunicações, startups e carreiras em TI.',
   openGraph: { type: 'website', locale: 'pt_AO', siteName: 'Angola Digital' },
   alternates: { types: { 'application/rss+xml': '/blog/rss.xml' } },
   icons: { icon: '/icon.svg' },

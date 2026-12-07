@@ -61,5 +61,5 @@ export function summarize(description: string): string {
       .split(/\n\s*\n/)
       .map((p) => p.replace(/\s+/g, ' ').trim())
       .find((p) => p.length > 40 && !p.startsWith('#') && !/^TECNOLOGIA DIGITAL PODCAST$/i.test(p)) ?? ''
-  return para.length > 400 ? `${para.slice(0, 397).trimEnd()}…` : para
+  return para.length > 400 ? `${para.slice(0, 397).trimEnd()}...` : para
 }

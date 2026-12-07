@@ -13,11 +13,16 @@ import { syncEpisodesFromYouTube } from '../lib/syncEpisodes'
 import { slugify } from '../lib/slugify'
 
 const CATEGORIES = [
-  'Inteligência Artificial',
-  'Startups',
+  'Desenvolvimento de Software',
+  'Cloud e Infraestrutura',
+  'Cibersegurança',
+  'Dados e IA',
+  'Telecomunicações e Conectividade',
+  'Fintech',
+  'Startups e Empreendedorismo',
+  'Carreiras em TI',
+  'Governo Digital',
   'Soberania Digital',
-  'Carreiras em Tecnologia',
-  'Conectividade',
 ]
 
 const payload = await getPayload({ config })

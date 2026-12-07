@@ -1,4 +1,4 @@
-# Angola Digital — website e CMS
+# Angola Digital | website e CMS
 
 Site público e painel de administração do podcast **Angola Digital**: episódios (sincronizados do
 YouTube), blog, eventos com galeria, equipa, parceiros e formulários de sugestão de temas e de

@@ -19,7 +19,7 @@ export async function GET() {
     .join('\n')
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
-<title>Angola Digital — Blog</title>
+<title>Angola Digital | Blog</title>
 <link>${SITE}/blog</link>
 <description>Artigos do podcast Angola Digital</description>
 <language>pt-AO</language>

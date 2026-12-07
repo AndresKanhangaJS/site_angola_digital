@@ -7,7 +7,7 @@ import { getSettings } from '@/lib/queries'
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   title: 'Sobre',
-  description: 'O que é o Angola Digital: um podcast de conversas sobre tecnologia, IA e startups.',
+  description: 'Quem somos e porque fazemos o Angola Digital, um podcast de conversas sobre tecnologia.',
 }
 
 export default async function AboutPage() {

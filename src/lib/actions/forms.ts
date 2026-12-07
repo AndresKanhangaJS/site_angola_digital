@@ -37,7 +37,7 @@ async function preflight(formData: FormData, formKey: string): Promise<{ error: 
 
   // Honeypot: campo invisível que humanos não preenchem. Fingimos sucesso para não dar pistas ao bot.
   if (String(formData.get('contact_hp') ?? '').length > 0) {
-    return { error: { status: 'success', message: 'Obrigado!' }, ip }
+    return { error: { status: 'success', message: 'Obrigado pela mensagem.' }, ip }
   }
 
   const rl = rateLimit(`attempt:${formKey}:${ip}`, ATTEMPTS.limit, ATTEMPTS.windowMs)
@@ -84,8 +84,8 @@ async function confirmToSender(email: string | undefined, name: string | undefin
   try {
     await payload.sendEmail({
       to: email,
-      subject: 'Recebemos a sua mensagem — Angola Digital',
-      html: `<p>Olá${name ? ` ${escapeHtml(name)}` : ''},</p><p>Obrigado! Recebemos a sua ${escapeHtml(what)}. A equipa vai analisar e, se fizer sentido, entramos em contacto.</p><p>— Equipa Angola Digital</p>`,
+      subject: 'Recebemos a sua mensagem | Angola Digital',
+      html: `<p>Olá${name ? ` ${escapeHtml(name)}` : ''},</p><p>Obrigado pela sua ${escapeHtml(what)}. Já chegou à equipa e vamos ler com atenção. Se avançarmos, entramos em contacto consigo.</p><p>Um abraço,<br>Equipa Angola Digital</p>`,
     })
   } catch (err) {
     payload.logger.error({ err }, 'Falha ao enviar confirmação ao remetente')
@@ -134,7 +134,7 @@ export async function submitTopicSuggestion(_prev: FormState, formData: FormData
     confirmToSender(data.email, data.name, 'sugestão de tema'),
   ])
 
-  return { status: 'success', message: 'Obrigado! A sua sugestão foi enviada à equipa.' }
+  return { status: 'success', message: 'Obrigado. A sua sugestão já chegou à equipa.' }
 }
 
 export async function submitGuestApplication(_prev: FormState, formData: FormData): Promise<FormState> {
@@ -194,5 +194,5 @@ export async function submitGuestApplication(_prev: FormState, formData: FormDat
     confirmToSender(data.email, data.fullName, 'candidatura'),
   ])
 
-  return { status: 'success', message: 'Candidatura enviada! Vamos analisar e entraremos em contacto.' }
+  return { status: 'success', message: 'Candidatura recebida. Vamos ler com calma e damos notícias em breve.' }
 }

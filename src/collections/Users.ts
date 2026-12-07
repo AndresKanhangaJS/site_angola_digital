@@ -20,7 +20,7 @@ export const Users: CollectionConfig = {
     },
   },
   access: {
-    // Só administradores criam contas — não existe registo público.
+    // Só administradores criam contas. Não existe registo público.
     create: admins,
     read: adminsOrSelf,
     update: adminsOrSelf,

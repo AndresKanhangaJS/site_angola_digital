@@ -6,6 +6,8 @@ import { useId, useState } from 'react'
 
 import { youtubeThumb } from '@/lib/media'
 
+import { Arrow } from './Arrow'
+
 export type ShowcaseEpisode = {
   slug: string
   title: string
@@ -59,7 +61,11 @@ export function EpisodeShowcase({ episodes }: { episodes: ShowcaseEpisode[] }) {
                 i === active ? 'text-ink underline decoration-sun decoration-2 underline-offset-8' : 'text-muted hover:text-ink'
               }`}
             >
-              {e.shortDate}
+              <span className="inline-flex items-center gap-2">
+                {i === 0 && <span className="pulse-dot h-2 w-2 rounded-full bg-flame" aria-hidden="true" />}
+                {e.shortDate}
+                {i === 0 && <span className="sr-only"> (mais recente)</span>}
+              </span>
             </button>
           ))}
         </div>
@@ -73,9 +79,10 @@ export function EpisodeShowcase({ episodes }: { episodes: ShowcaseEpisode[] }) {
         <div className="grid grid-cols-2 gap-2">
           <Link
             href={`/episodios/${ep.slug}`}
-            className="flex min-h-[72px] items-center bg-sun px-5 font-medium text-on-sun transition-colors hover:bg-[#ffd36e]"
+            className="group flex min-h-[72px] items-center justify-between gap-3 bg-sun px-5 font-medium text-on-sun transition-colors hover:bg-[#ffd36e]"
           >
             Ver episódio
+            <Arrow />
           </Link>
           <a
             href={`https://www.youtube.com/watch?v=${ep.youtubeId}`}

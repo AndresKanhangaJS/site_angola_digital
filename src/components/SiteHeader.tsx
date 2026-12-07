@@ -14,7 +14,7 @@ export const NAV = [
 export function SiteHeader() {
   return (
     <header className="frame relative z-20 flex items-center justify-between gap-6 pt-6 pb-4 md:pt-10">
-      <Link href="/" aria-label="Angola Digital — início" className="shrink-0">
+      <Link href="/" aria-label="Angola Digital, página inicial" className="shrink-0">
         <Wordmark />
       </Link>
 

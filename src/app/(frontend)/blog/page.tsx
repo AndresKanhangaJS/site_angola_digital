@@ -100,7 +100,7 @@ export default async function BlogPage({ searchParams }: Props) {
             <nav aria-label="Paginação" className="mt-20 flex items-center justify-between gap-4">
               {page > 1 ? (
                 <Link className="btn btn-ghost" href={qs(page - 1)}>
-                  ← Mais recentes
+                  Mais recentes
                 </Link>
               ) : (
                 <span />
@@ -110,7 +110,7 @@ export default async function BlogPage({ searchParams }: Props) {
               </span>
               {page < posts.totalPages ? (
                 <Link className="btn btn-ghost" href={qs(page + 1)}>
-                  Mais antigos →
+                  Mais antigos
                 </Link>
               ) : (
                 <span />
