@@ -22,7 +22,7 @@ export default async function PartnersPage() {
 
   return (
     <>
-      <PageHeader title="Parceiros" intro="As organizações e pessoas que tornam estas conversas possíveis." />
+      <PageHeader title="Quem nos apoia" intro="As organizações e pessoas que tornam estas conversas possíveis." />
 
       {groups.length === 0 && (
         <EmptyState

@@ -25,7 +25,7 @@ export const TeamMembers: CollectionConfig = {
           fields: [
             { name: 'linkedin', type: 'text', label: 'LinkedIn' },
             { name: 'instagram', type: 'text', label: 'Instagram' },
-            { name: 'x', type: 'text', label: 'X / Twitter' },
+            { name: 'x', type: 'text', label: 'X (Twitter)' },
           ],
         },
       ],
@@ -35,7 +35,7 @@ export const TeamMembers: CollectionConfig = {
       label: 'Ordem',
       type: 'number',
       defaultValue: 0,
-      admin: { position: 'sidebar', description: 'Menor aparece primeiro.' },
+      admin: { position: 'sidebar', description: 'Os números mais baixos aparecem primeiro.' },
     },
     { name: 'active', label: 'Visível no site', type: 'checkbox', defaultValue: true, admin: { position: 'sidebar' } },
   ],

@@ -2,19 +2,42 @@ import Image from 'next/image'
 import Link from 'next/link'
 
 import { AngolaMap } from '@/components/AngolaMap'
+import { Arrow } from '@/components/Arrow'
+import { HeroRing } from '@/components/HeroRing'
+import { TopicMarquee } from '@/components/TopicMarquee'
+import { TOPICS } from '@/lib/constants'
 import { EpisodeShowcase, type ShowcaseEpisode } from '@/components/EpisodeShowcase'
-import { asMedia, formatDate, mediaUrl, youtubeThumb } from '@/lib/media'
+import { asMedia, episodeMeta, formatDate, mediaUrl, youtubeThumb } from '@/lib/media'
 import { getEpisodes, getPartners, getPosts, getSettings } from '@/lib/queries'
 
 // Renderizado por pedido; os dados vêm da cache (invalidada ao publicar no painel).
 export const dynamic = 'force-dynamic'
 
 const MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
-/** "24 nov" — curto e legível nos separadores. */
+/** Formato "24 nov", curto e legível nos separadores. */
 function shortDate(iso: string) {
   const d = new Date(new Date(iso).toLocaleString('en-US', { timeZone: 'Africa/Luanda' }))
   return `${d.getDate()} ${MONTHS[d.getMonth()]}`
 }
+
+/** Posição de cada tema na grelha de 3 colunas (computador). */
+const TOPIC_SPANS: Record<number, string> = {
+  0: 'sm:col-span-2',
+  1: 'lg:row-span-2',
+  5: 'lg:row-span-2',
+}
+
+const TOPIC_TONES = [
+  'bg-sun text-on-sun',
+  'bg-teal text-ground',
+  'bg-raise text-ink hover:bg-raise-2',
+  'bg-ember text-ground',
+  'bg-deep-teal text-ink',
+  'bg-[#4a3bd6] text-ink',
+  'bg-raise text-ink hover:bg-raise-2',
+  'bg-[#c8321f] text-ink',
+  'bg-sun text-on-sun',
+] as const
 
 const POST_TONES = ['bg-deep-teal', 'bg-[#135f61]', 'bg-[#1a7471]'] as const
 
@@ -34,46 +57,61 @@ export default async function HomePage() {
       title: e.title,
       summary: e.summary,
       youtubeId: e.youtubeId!,
-      dateLabel: [e.episodeNumber ? `Episódio ${e.episodeNumber}` : null, formatDate(e.publishedAt)]
-        .filter(Boolean)
-        .join(' · '),
+      dateLabel: episodeMeta(e.episodeNumber, e.publishedAt),
       shortDate: shortDate(e.publishedAt),
     }))
 
   const sortedAsc = [...episodes.docs].sort((a, b) => +new Date(a.publishedAt) - +new Date(b.publishedAt))
   const first = sortedAsc[0]
   const aboutEpisode = episodes.docs[1] ?? episodes.docs[0]
+  const latestEp = episodes.docs[0]
   const youtube = settings?.socials?.youtube || 'https://www.youtube.com/@ANGOLADIGITAL-y3k'
 
   return (
     <>
-      {/* 1. Abertura: vazio composto, declaração no eixo */}
-      <section className="frame flex min-h-[calc(100svh-88px)] flex-col justify-end pb-16 md:pb-[72px]">
-        <div className="axis-grid lg:items-end gap-8">
-          <p className="fade-up order-2 max-w-[32ch] text-lg text-muted lg:order-1 lg:pr-8">
-            Um podcast angolano sobre tecnologia, inteligência artificial e startups, com quem está a
-            fazer acontecer.
+      {/* 1. Abertura: título, anel animado com os temas e o episódio mais recente */}
+      <section className="frame grid min-h-[calc(100svh-88px)] grid-cols-1 items-center gap-10 pt-6 pb-16 lg:grid-cols-[1.1fr_0.9fr] lg:pb-20">
+        <div className="min-w-0">
+          <h1 className="t-display">
+            <span className="mask-line" style={{ '--i': 0 } as React.CSSProperties}>
+              <span>Tecnologia</span>
+            </span>
+            <span className="mask-line" style={{ '--i': 1 } as React.CSSProperties}>
+              <span>sem complicar.</span>
+            </span>
+          </h1>
+          <p className="fade-up mt-8 max-w-[46ch] text-xl leading-relaxed">
+            Um podcast angolano sobre tecnologia, contada por quem trabalha nela. Programação, cloud,
+            segurança, dados, startups e o que mais estiver a mexer com a área. Puxe uma cadeira.
           </p>
-          <div className="order-1 lg:order-2">
-            <h1 className="t-display">
-              <span className="mask-line" style={{ '--i': 0 } as React.CSSProperties}>
-                <span>Tecnologia</span>
-              </span>
-              <span className="mask-line" style={{ '--i': 1 } as React.CSSProperties}>
-                <span>sem complicar.</span>
-              </span>
-            </h1>
+          <div className="fade-up mt-10 flex flex-wrap items-center gap-3">
+            <Link href={showcase.length ? '#episodios' : '/episodios'} className="btn group">
+              Ver episódios
+              <Arrow />
+            </Link>
+            <Link href="/sugerir-tema" className="btn btn-ghost group">
+              Sugerir um tema
+            </Link>
           </div>
+          {latestEp && (
+            <Link
+              href={`/episodios/${latestEp.slug}`}
+              className="fade-up group mt-10 inline-flex max-w-full items-center gap-3 bg-raise py-3 pr-5 pl-4 transition-colors hover:bg-raise-2"
+            >
+              <span className="pulse-dot h-2.5 w-2.5 shrink-0 rounded-full bg-flame" aria-hidden="true" />
+              <span className="min-w-0 truncate">
+                <span className="font-medium">Novo episódio:</span> {latestEp.title}
+              </span>
+              <Arrow className="text-sun" />
+            </Link>
+          )}
         </div>
-        <div className="fade-up mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 lg:ml-[calc(var(--axis)-var(--margin))]">
-          <Link href={showcase.length ? '#episodios' : '/episodios'} className="btn">
-            Ouvir o último episódio
-          </Link>
-          <Link href="/sugerir-tema" className="link min-h-11 content-center">
-            Sugerir um tema
-          </Link>
+        <div className="fade-up max-lg:order-first max-lg:mx-auto max-lg:w-[78%] max-lg:max-w-[360px]">
+          <HeroRing />
         </div>
       </section>
+
+      <TopicMarquee />
 
       {/* 2. Episódios: o anel emoldura cada conversa */}
       {showcase.length > 0 && (
@@ -90,20 +128,31 @@ export default async function HomePage() {
             <EpisodeShowcase episodes={showcase} />
           </div>
 
-          {/* mosaico sem calhas: todos os episódios, lado a lado */}
-          <ul className="mt-20 grid grid-cols-2 md:mt-28 lg:grid-cols-4" aria-label="Todos os episódios">
+          {/* todos os episódios, em cartões separados */}
+          <ul className="mt-20 grid gap-5 sm:grid-cols-2 md:mt-28 lg:grid-cols-4" aria-label="Todos os episódios">
             {episodes.docs.slice(0, 8).map((e, i) =>
               e.youtubeId ? (
                 <li key={e.id} className="reveal" style={{ '--i': i % 4 } as React.CSSProperties}>
-                  <Link href={`/episodios/${e.slug}`} className="group relative block aspect-video overflow-hidden bg-raise">
-                    <Image
-                      src={youtubeThumb(e.youtubeId, 'hq')}
-                      alt={e.title}
-                      fill
-                      sizes="(min-width:1024px) 25vw, 50vw"
-                      className="drift object-cover"
-                    />
-                  </Link>
+                  <article className="lift group relative flex h-full flex-col overflow-hidden bg-raise ring-1 ring-white/5 hover:ring-white/15 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-sun">
+                    <div className="relative aspect-video overflow-hidden">
+                      <Image
+                        src={youtubeThumb(e.youtubeId, 'hq')}
+                        alt=""
+                        fill
+                        sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw"
+                        className="drift object-cover"
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col p-5">
+                      {e.episodeNumber ? <span className="t-small text-sun">Episódio {e.episodeNumber}</span> : null}
+                      <h3 className="mt-1 line-clamp-2 text-lg font-medium leading-snug">
+                        <Link href={`/episodios/${e.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none">
+                          {e.title}
+                        </Link>
+                      </h3>
+                      <span className="mt-auto pt-3 t-small text-muted">{formatDate(e.publishedAt)}</span>
+                    </div>
+                  </article>
                 </li>
               ) : null,
             )}
@@ -158,7 +207,7 @@ export default async function HomePage() {
                     ? new Intl.DateTimeFormat('pt-AO', { month: 'short', year: 'numeric', timeZone: 'Africa/Luanda' }).format(
                         new Date(first.publishedAt),
                       )
-                    : '—'}
+                    : 'Em breve'}
                 </dd>
               </div>
               <div>
@@ -214,6 +263,44 @@ export default async function HomePage() {
         </section>
       )}
 
+      {/* 4b. Do que falamos: todas as áreas de TI */}
+      <section aria-labelledby="h-temas" className="frame py-20 md:py-32">
+        <div className="reveal mb-12 flex flex-wrap items-end justify-between gap-6">
+          <h2 id="h-temas" className="t-head max-w-[12ch]">
+            Do que falamos
+          </h2>
+          <p className="max-w-[40ch] text-lg text-muted">
+            Cada conversa encaixa numa destas áreas, e muitas passam por várias. Escolha uma e veja o que já
+            se disse.
+          </p>
+        </div>
+        {/* ritmo sem repetição: largo + alto, dois normais, alto ao centro com normais dos lados */}
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {TOPICS.map((t, i) => (
+            <li
+              key={t.slug}
+              className={`reveal ${TOPIC_SPANS[i] ?? ''}`}
+              style={{ '--i': i % 3 } as React.CSSProperties}
+            >
+              <Link
+                href={`/blog?categoria=${t.slug}`}
+                className={`lift group flex h-full min-h-[220px] flex-col justify-between p-7 ${TOPIC_TONES[i % TOPIC_TONES.length]}`}
+              >
+                <span
+                  className={`font-display leading-[1] ${TOPIC_SPANS[i]?.includes('row-span') ? 'text-[clamp(2.2rem,1.6rem+1.8vw,3.4rem)]' : 'text-[clamp(1.8rem,1.4rem+1.2vw,2.4rem)]'}`}
+                >
+                  {t.title}
+                </span>
+                <span className="mt-6 flex items-end justify-between gap-6">
+                  <span className="max-w-[36ch]">{t.text}</span>
+                  <Arrow className="mb-1 h-6 w-6" />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {/* 5. Participar: bloco de cor inteiro */}
       <section aria-labelledby="h-participar" className="bg-sun py-20 text-on-sun md:py-32">
         <div className="frame axis-grid gap-10">
@@ -223,25 +310,29 @@ export default async function HomePage() {
           <div className="grid gap-3 sm:grid-cols-2">
             <Link
               href="/sugerir-tema"
-              className="reveal group flex min-h-[260px] flex-col justify-between bg-ground p-8 text-ink transition-transform duration-200 hover:-translate-y-1"
+              className="reveal group flex min-h-[260px] flex-col justify-between bg-ground p-8 text-ink transition-transform duration-200 hover:-translate-y-1.5"
               style={{ '--i': 1 } as React.CSSProperties}
             >
               <span className="font-display text-[2rem] leading-none">Sugira um tema</span>
               <span className="max-w-[30ch] text-muted">
                 Há um assunto que devíamos discutir? Diga-nos qual e porquê.
               </span>
-              <span className="font-medium text-sun">Sugerir tema →</span>
+              <span className="flex items-center gap-2 font-medium text-sun">
+                Sugerir tema <Arrow />
+              </span>
             </Link>
             <Link
               href="/participar"
-              className="reveal group flex min-h-[260px] flex-col justify-between bg-ground p-8 text-ink transition-transform duration-200 hover:-translate-y-1"
+              className="reveal group flex min-h-[260px] flex-col justify-between bg-ground p-8 text-ink transition-transform duration-200 hover:-translate-y-1.5"
               style={{ '--i': 2 } as React.CSSProperties}
             >
               <span className="font-display text-[2rem] leading-none">Seja convidado</span>
               <span className="max-w-[30ch] text-muted">
                 Trabalha em tecnologia e tem uma história para contar? Candidate-se.
               </span>
-              <span className="font-medium text-sun">Candidatar-me →</span>
+              <span className="flex items-center gap-2 font-medium text-sun">
+                Candidatar-me <Arrow />
+              </span>
             </Link>
           </div>
         </div>

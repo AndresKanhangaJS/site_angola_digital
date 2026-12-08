@@ -8,7 +8,7 @@ export const SUBMISSION_STATUSES = [
   { value: 'archived', label: 'Arquivada' },
 ] as const
 
-/** Campos internos de triagem — nunca expostos ao público. */
+/** Campos internos de triagem, nunca expostos ao público. */
 export const submissionWorkflowFields: Field[] = [
   {
     name: 'status',

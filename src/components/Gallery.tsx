@@ -91,14 +91,14 @@ export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
             </div>
             <div className="frame flex items-center justify-between gap-4 py-4">
               <button type="button" onClick={() => step(-1)} className="btn btn-ghost min-h-11">
-                ← Anterior
+                Anterior
               </button>
               <p className="t-small hidden text-center text-muted sm:block">
                 {current.alt}
-                {current.credit && ` · ${current.credit}`}
+                {current.credit && `. Foto de ${current.credit}`}
               </p>
               <button type="button" onClick={() => step(1)} className="btn btn-ghost min-h-11">
-                Seguinte →
+                Seguinte
               </button>
             </div>
           </div>

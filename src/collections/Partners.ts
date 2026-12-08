@@ -7,7 +7,7 @@ import { revalidateTagAfterChange, revalidateTagAfterDelete } from '../hooks/rev
 
 export const Partners: CollectionConfig = {
   slug: 'partners',
-  labels: { singular: 'Parceiro / Apoiador', plural: 'Parceiros e Apoiadores' },
+  labels: { singular: 'Parceiro', plural: 'Parceiros e apoiadores' },
   admin: { useAsTitle: 'name', defaultColumns: ['name', 'tier', 'order', 'active'], group: 'Pessoas' },
   defaultSort: 'order',
   access: { read: anyone, create: editors, update: editors, delete: editors },

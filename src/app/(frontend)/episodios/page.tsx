@@ -10,7 +10,7 @@ import { getEpisodes } from '@/lib/queries'
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   title: 'Episódios',
-  description: 'Todos os episódios do podcast Angola Digital: conversas sobre tecnologia, IA e startups.',
+  description: 'Todos os episódios do Angola Digital, conversas sobre o que se faz em tecnologia em Angola e lá fora.',
 }
 
 export default async function EpisodesPage() {
@@ -21,7 +21,7 @@ export default async function EpisodesPage() {
     <>
       <PageHeader
         title="Episódios"
-        intro={`${totalDocs} ${totalDocs === 1 ? 'conversa' : 'conversas'} sobre tecnologia, inteligência artificial e startups.`}
+        intro={`${totalDocs} ${totalDocs === 1 ? 'conversa' : 'conversas'} sobre tecnologia, do código às startups, passando pela segurança, pelas redes e pela carreira.`}
       />
       {!latest ? (
         <EmptyState title="Os episódios estão a caminho" text="Ainda não publicámos episódios aqui. Entretanto, veja o canal no YouTube." />
@@ -39,7 +39,7 @@ export default async function EpisodesPage() {
                 </Link>
               </h2>
               <p className="mt-5 line-clamp-4">{latest.summary}</p>
-              <p className="mt-4 text-muted">Mais recente · {formatDate(latest.publishedAt)}</p>
+              <p className="mt-4 text-muted">O mais recente, publicado a {formatDate(latest.publishedAt)}.</p>
             </div>
           </article>
 

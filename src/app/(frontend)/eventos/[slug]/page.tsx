@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 
 import { Gallery } from '@/components/Gallery'
 import { RichText } from '@/components/RichText'
+import { ViewTracker } from '@/components/ViewTracker'
 import { asMedia, formatDateTime, isFuture, mediaUrl } from '@/lib/media'
 import { getEventBySlug } from '@/lib/queries'
 
@@ -52,11 +53,12 @@ export default async function EventPage({ params }: Props) {
 
   return (
     <article>
+      <ViewTracker type="event" slug={ev.slug} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <header className="frame pt-14 pb-12 md:pt-24">
         <div className="lg:ml-[calc(var(--axis)-var(--margin))]">
           <p className="font-medium">
-            {formatDateTime(ev.startsAt)} · {ev.isOnline ? 'Online' : ev.location}
+            {formatDateTime(ev.startsAt)}, {ev.isOnline ? 'online' : `em ${ev.location}`}
           </p>
           <h1 className="mt-4 max-w-[20ch] text-[clamp(2.4rem,1.2rem+3.6vw,4.5rem)] leading-[0.98] tracking-[-0.03em]">{ev.title}</h1>
           <p className="t-lead mt-6 max-w-[44ch]">{ev.summary}</p>
@@ -70,7 +72,7 @@ export default async function EventPage({ params }: Props) {
 
       {cover && (
         <div className="frame">
-          <div className="relative aspect-[21/9] overflow-hidden bg-raise">
+          <div className="relative aspect-[16/9] max-h-[30rem] w-full overflow-hidden bg-raise lg:aspect-[21/9]">
             <Image src={mediaUrl(cover, 'large') || ''} alt={cover.alt} fill priority sizes="100vw" className="object-cover" />
           </div>
         </div>

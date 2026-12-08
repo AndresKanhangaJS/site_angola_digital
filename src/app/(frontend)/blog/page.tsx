@@ -1,11 +1,10 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
 
 import { EmptyState } from '@/components/EmptyState'
+import { PostCard } from '@/components/PostCard'
 import { PageHeader } from '@/components/PageHeader'
-import { asMedia, formatDate, mediaUrl } from '@/lib/media'
-import { getCategories, getPosts } from '@/lib/queries'
+import { getCategories, getMostReadPosts, getPosts } from '@/lib/queries'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
@@ -21,7 +20,8 @@ export default async function BlogPage({ searchParams }: Props) {
   const sp = await searchParams
   const categoria = typeof sp.categoria === 'string' ? sp.categoria.slice(0, 96) : undefined
   const page = Math.max(1, Math.min(500, Number.parseInt(sp.pagina ?? '1', 10) || 1))
-  const [posts, categories] = await Promise.all([getPosts(PER_PAGE, page, categoria), getCategories()])
+  const [posts, categories, mostRead] = await Promise.all([getPosts(PER_PAGE, page, categoria), getCategories(), getMostReadPosts(5)])
+  const showMostRead = !categoria && page === 1 && mostRead.length >= 3
 
   const qs = (p: number) => {
     const params = new URLSearchParams()
@@ -67,30 +67,12 @@ export default async function BlogPage({ searchParams }: Props) {
         />
       ) : (
         <div className="frame pb-28 md:pb-40">
-          <ul className="grid gap-x-6 gap-y-16 md:grid-cols-2">
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {posts.docs.map((p, i) => {
-              const cover = asMedia(p.coverImage)
+              const featured = i === 0 && page === 1
               return (
-                <li key={p.id} className={`reveal group ${i === 0 && page === 1 ? 'md:col-span-2' : ''}`}>
-                  {cover && (
-                    <Link href={`/blog/${p.slug}`} className="relative mb-6 block aspect-[16/9] overflow-hidden bg-raise">
-                      <Image
-                        src={mediaUrl(cover, i === 0 ? 'large' : 'card') || ''}
-                        alt={cover.alt}
-                        fill
-                        sizes={i === 0 ? '100vw' : '(min-width:768px) 50vw, 100vw'}
-                        className="drift object-cover"
-                        priority={i === 0}
-                      />
-                    </Link>
-                  )}
-                  <p className="t-small text-muted">{formatDate(p.publishedAt)}</p>
-                  <h2 className={`mt-2 leading-[1.02] ${i === 0 && page === 1 ? 'text-[clamp(2.2rem,1.4rem+2.4vw,3.6rem)]' : 'text-[clamp(1.7rem,1.4rem+1vw,2.2rem)]'}`}>
-                    <Link href={`/blog/${p.slug}`} className="hover:underline">
-                      {p.title}
-                    </Link>
-                  </h2>
-                  <p className="mt-4 max-w-[60ch]">{p.excerpt}</p>
+                <li key={p.id} className={`reveal ${featured ? 'sm:col-span-2 lg:col-span-3' : ''}`} style={{ '--i': i % 3 } as React.CSSProperties}>
+                  <PostCard post={p} featured={featured} priority={featured} />
                 </li>
               )
             })}
@@ -100,7 +82,7 @@ export default async function BlogPage({ searchParams }: Props) {
             <nav aria-label="Paginação" className="mt-20 flex items-center justify-between gap-4">
               {page > 1 ? (
                 <Link className="btn btn-ghost" href={qs(page - 1)}>
-                  ← Mais recentes
+                  Mais recentes
                 </Link>
               ) : (
                 <span />
@@ -110,7 +92,7 @@ export default async function BlogPage({ searchParams }: Props) {
               </span>
               {page < posts.totalPages ? (
                 <Link className="btn btn-ghost" href={qs(page + 1)}>
-                  Mais antigos →
+                  Mais antigos
                 </Link>
               ) : (
                 <span />
@@ -118,6 +100,31 @@ export default async function BlogPage({ searchParams }: Props) {
             </nav>
           )}
         </div>
+      )}
+
+      {showMostRead && (
+        <section aria-labelledby="h-mais-lidos" className="bg-ember py-20 text-ground md:py-28">
+          <div className="frame">
+            <h2 id="h-mais-lidos" className="t-head reveal">
+              Os mais lidos
+            </h2>
+            <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
+              {mostRead.map((p, i) => (
+                <li key={p.id} className="reveal" style={{ '--i': i } as React.CSSProperties}>
+                  <Link href={`/blog/${p.slug}`} className="group block">
+                    <span aria-hidden="true" className="block font-display text-[clamp(3.5rem,2.5rem+3vw,5.5rem)] leading-none">
+                      {i + 1}
+                    </span>
+                    <span className="mt-3 block text-lg font-medium leading-snug group-hover:underline">{p.title}</span>
+                    <span className="mt-2 block t-small opacity-75">
+                      {(p.views ?? 0).toLocaleString('pt-PT')} {p.views === 1 ? 'leitura' : 'leituras'}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
       )}
     </>
   )

@@ -21,6 +21,7 @@ import { Users } from './collections/Users'
 import { SiteSettings } from './globals/SiteSettings'
 import { syncEpisodesFromYouTube } from './lib/syncEpisodes'
 import { migrations } from './migrations'
+import { ptAO } from './i18n/ptAO'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -36,10 +37,15 @@ export default buildConfig({
   serverURL,
   admin: {
     user: Users.slug,
+    theme: 'dark', // o painel usa as mesmas cores escuras do site
     importMap: { baseDir: path.resolve(dirname) },
-    meta: { titleSuffix: ' — Angola Digital Admin' },
+    meta: { titleSuffix: ' | Angola Digital Admin', icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/icon.svg' }] },
+    components: {
+      graphics: { Logo: '@/components/admin/AdminLogo', Icon: '@/components/admin/AdminIcon' },
+      beforeDashboard: ['@/components/admin/Welcome'],
+    },
   },
-  i18n: { supportedLanguages: { pt }, fallbackLanguage: 'pt' },
+  i18n: { supportedLanguages: { pt }, fallbackLanguage: 'pt', translations: { pt: ptAO } },
   collections: [
     Posts,
     Categories,

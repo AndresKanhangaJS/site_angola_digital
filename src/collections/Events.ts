@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { editors, publishedOrStaff } from '../access'
 import { seoField } from '../fields/seo'
 import { slugField } from '../fields/slug'
+import { viewsField } from '../fields/views'
 import { revalidateTagAfterChange, revalidateTagAfterDelete } from '../hooks/revalidate'
 
 
@@ -11,7 +12,7 @@ export const Events: CollectionConfig = {
   labels: { singular: 'Evento', plural: 'Eventos' },
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['title', 'startsAt', 'location', '_status'],
+    defaultColumns: ['title', 'startsAt', 'location', 'views', '_status'],
     group: 'Conteúdo',
   },
   defaultSort: '-startsAt',
@@ -50,9 +51,10 @@ export const Events: CollectionConfig = {
       type: 'upload',
       relationTo: 'media',
       hasMany: true,
-      admin: { description: 'Fotos do evento (pode adicionar várias de uma vez).' },
+      admin: { description: 'Pode escolher várias fotos de uma vez.' },
     },
     seoField,
+    viewsField,
     slugField(),
   ],
   hooks: {

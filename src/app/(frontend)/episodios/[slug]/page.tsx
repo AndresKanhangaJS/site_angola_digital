@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 
 import { LiteYouTube } from '@/components/LiteYouTube'
 import { RichText } from '@/components/RichText'
-import { asMedia, formatDate, mediaUrl, youtubeThumb } from '@/lib/media'
+import { asMedia, episodeMeta, formatDate, mediaUrl, youtubeThumb } from '@/lib/media'
 import { getEpisodeBySlug, getEpisodes } from '@/lib/queries'
 
 export const dynamic = 'force-dynamic'
@@ -59,9 +59,7 @@ export default async function EpisodePage({ params }: Props) {
         <div className="lg:ml-[calc(var(--axis)-var(--margin))]">
           <h1 className="max-w-[26ch] text-[clamp(2rem,1.2rem+2.6vw,3.6rem)] leading-[1] tracking-[-0.03em]">{ep.title}</h1>
           <p className="mt-4 text-muted">
-            {[ep.episodeNumber ? `Episódio ${ep.episodeNumber}` : null, formatDate(ep.publishedAt), ep.durationMinutes ? `${ep.durationMinutes} min` : null]
-              .filter(Boolean)
-              .join(' · ')}
+            {episodeMeta(ep.episodeNumber, ep.publishedAt, ep.durationMinutes)}
           </p>
         </div>
       </header>

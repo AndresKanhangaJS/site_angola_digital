@@ -19,8 +19,9 @@ export default function ApplyPage() {
         <aside className="lg:pr-10">
           <h2 className="font-sans text-base font-medium">Quem procuramos</h2>
           <p className="mt-4">
-            Pessoas que estão a construir, a ensinar ou a decidir sobre tecnologia. Não precisa de experiência em
-            podcasts: precisa de saber do que fala.
+            Pessoas que constroem, ensinam ou tomam decisões em tecnologia, seja em programação, redes,
+            segurança, dados, produto ou negócio. Experiência em podcasts não é necessária, basta conhecer bem o
+            seu tema.
           </p>
           <h2 className="mt-10 font-sans text-base font-medium">Como funciona</h2>
           <ol className="mt-4 list-decimal space-y-3 pl-5">

@@ -4,6 +4,7 @@ import { APIError } from 'payload'
 import { editorsOrOwnAuthor, hasRole, isEditorOrAdmin, publishedOrStaff, staff } from '../access'
 import { seoField } from '../fields/seo'
 import { slugField } from '../fields/slug'
+import { viewsField } from '../fields/views'
 import { revalidateTagAfterChange, revalidateTagAfterDelete } from '../hooks/revalidate'
 
 
@@ -12,7 +13,7 @@ export const Posts: CollectionConfig = {
   labels: { singular: 'Artigo', plural: 'Artigos' },
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['title', 'author', '_status', 'publishedAt'],
+    defaultColumns: ['title', 'author', 'views', '_status', 'publishedAt'],
     group: 'Conteúdo',
   },
   versions: {
@@ -38,6 +39,7 @@ export const Posts: CollectionConfig = {
     { name: 'coverImage', label: 'Imagem de capa', type: 'upload', relationTo: 'media' },
     { name: 'content', label: 'Conteúdo', type: 'richText', required: true },
     seoField,
+    viewsField,
     slugField(),
     {
       name: 'author',
@@ -78,7 +80,7 @@ export const Posts: CollectionConfig = {
       ({ data, req }) => {
         // Autores escrevem, mas só editores/admins publicam.
         if (data._status === 'published' && hasRole(req.user, 'author') && !isEditorOrAdmin(req.user)) {
-          throw new APIError('Apenas editores podem publicar artigos. Guarde como rascunho.', 403)
+          throw new APIError('Só os editores podem publicar artigos. Guarde-o como rascunho e peça a um editor para o rever.', 403)
         }
         if (data._status === 'published' && !data.publishedAt) data.publishedAt = new Date().toISOString()
         return data

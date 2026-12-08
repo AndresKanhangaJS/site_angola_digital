@@ -127,7 +127,7 @@ export function GuestForm() {
         <Consent error={e.consent} />
         <Turnstile resetKey={state} />
         <button type="submit" className="btn w-full sm:w-auto" disabled={pending} aria-disabled={pending}>
-          {pending ? 'A enviar…' : 'Enviar candidatura'}
+          {pending ? 'A enviar' : 'Enviar candidatura'}
         </button>
       </div>
     </form>

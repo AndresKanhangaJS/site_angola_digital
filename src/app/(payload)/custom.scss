@@ -1,0 +1,409 @@
+// Tema do painel com a identidade do Angola Digital: as mesmas cores, fontes e o anel do site.
+
+@font-face {
+  font-family: 'Gambarino';
+  src: url('/fonts/Gambarino-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'General Sans';
+  src: url('/fonts/GeneralSans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'General Sans';
+  src: url('/fonts/GeneralSans-Medium.woff2') format('woff2');
+  font-weight: 500 600;
+  font-display: swap;
+}
+
+$sun: #ffc23d;
+$ember: #f2762e;
+$flame: #e5432f;
+$teal: #17b3a3;
+$deep-teal: #0f4c4f;
+$volt: #6b5cff;
+$ground: #121212;
+
+:root {
+  --font-body: 'General Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Gambarino', Georgia, serif;
+  --ad-sun: #{$sun};
+  --ad-ember: #{$ember};
+  --ad-teal: #{$teal};
+  --ad-volt: #{$volt};
+}
+
+html[data-theme='dark'] {
+  --theme-bg: #{$ground};
+  --theme-text: #f2f2ef;
+  --theme-input-bg: #1a1a1a;
+  --theme-border-color: #2c2c2c;
+  --theme-elevation-0: #{$ground};
+  --theme-elevation-50: #191919;
+  --theme-elevation-100: #202020;
+  --theme-elevation-150: #282828;
+  --theme-elevation-200: #303030;
+  --theme-elevation-250: #383838;
+  --theme-elevation-300: #424242;
+  --theme-elevation-350: #4d4c49;
+  --theme-elevation-400: #5a5853;
+  --theme-elevation-450: #68655f;
+  --theme-elevation-500: #78746c;
+  --theme-elevation-550: #88847b;
+  --theme-elevation-600: #99948a;
+  --theme-elevation-650: #a8a398;
+  --theme-elevation-700: #b9b4aa;
+  --theme-elevation-750: #c9c5bc;
+  --theme-elevation-800: #dad6ce;
+  --theme-elevation-850: #e6e3dc;
+  --theme-elevation-900: #f2f2ef;
+  --theme-elevation-950: #f8f8f5;
+  --theme-elevation-1000: #ffffff;
+  --theme-success-500: #{$teal};
+}
+
+// Títulos com a letra de display do site
+.template-default h1,
+.doc-header__title,
+.collection-list__header h1,
+.ad-welcome__title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+// Acção principal em amarelo, como no site
+.btn--style-primary {
+  --bg-color: #{$sun};
+  --color: #{$ground};
+  --hover-bg: #ffd36e;
+  --hover-color: #{$ground};
+  font-weight: 500;
+}
+
+// Navegação: indicador da página activa e ícone com rotação lenta no hover
+.nav__link-indicator {
+  background: $sun !important;
+  width: 3px !important;
+}
+.nav__link:hover {
+  color: $sun;
+}
+.nav-group__toggle {
+  font-weight: 500;
+  color: var(--theme-elevation-700);
+}
+.ad-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  overflow: visible;
+  transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+a:hover > .ad-icon,
+.step-nav__home:hover .ad-icon {
+  transform: rotate(-30deg);
+}
+
+// Cartões das colecções no painel inicial: faixa de cor que cresce no hover
+.collections__card-list > li {
+  .card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+    transition:
+      transform 240ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      box-shadow 240ms ease;
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto auto 0;
+      height: 3px;
+      width: 28%;
+      background: var(--ad-card, #{$sun});
+      transition: width 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.9);
+      &::before {
+        width: 100%;
+      }
+    }
+  }
+  &:nth-child(5n + 1) .card {
+    --ad-card: #{$sun};
+  }
+  &:nth-child(5n + 2) .card {
+    --ad-card: #{$teal};
+  }
+  &:nth-child(5n + 3) .card {
+    --ad-card: #{$ember};
+  }
+  &:nth-child(5n + 4) .card {
+    --ad-card: #{$volt};
+  }
+  &:nth-child(5n + 5) .card {
+    --ad-card: #{$flame};
+  }
+}
+.collections__label {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+}
+
+// Ecrã de entrada: o anel da marca desfocado ao fundo
+.template-minimal {
+  background:
+    radial-gradient(40rem 30rem at 85% 10%, rgba($ember, 0.16), transparent 60%),
+    radial-gradient(36rem 28rem at 10% 90%, rgba($teal, 0.16), transparent 60%),
+    var(--theme-bg);
+}
+.ad-logo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  &__mark {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    animation: ad-spin-in 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  &__name {
+    display: block;
+    font-family: var(--font-serif);
+    font-size: 2.2rem;
+    line-height: 1;
+    color: var(--theme-text);
+  }
+  &__sub {
+    display: block;
+    margin-top: 6px;
+    color: var(--theme-elevation-600);
+  }
+}
+@keyframes ad-spin-in {
+  from {
+    transform: rotate(-120deg) scale(0.7);
+    opacity: 0;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Painel de boas-vindas
+// ---------------------------------------------------------------------------
+.ad-welcome {
+  margin-bottom: 48px;
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  &__title {
+    margin: 0;
+    font-size: clamp(2.4rem, 1.8rem + 2vw, 3.6rem);
+    line-height: 1;
+  }
+  &__lead {
+    margin: 12px 0 0;
+    color: var(--theme-elevation-700);
+    font-size: 1.05rem;
+  }
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+.ad-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 4px;
+  background: var(--theme-elevation-100);
+  color: var(--theme-text);
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 200ms ease,
+    transform 200ms ease;
+  &:hover {
+    background: var(--theme-elevation-150);
+    transform: translateY(-2px);
+  }
+  &--sun {
+    background: $sun;
+    color: $ground;
+    &:hover {
+      background: #ffd36e;
+    }
+  }
+}
+
+.ad-tiles {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+.ad-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 150px;
+  padding: 22px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: transform 240ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  &:hover {
+    transform: translateY(-4px);
+  }
+  &__n {
+    font-family: var(--font-serif);
+    font-size: 3.4rem;
+    line-height: 1;
+  }
+  &__label {
+    font-weight: 500;
+    max-width: 22ch;
+  }
+  &--sun {
+    background: $sun;
+    color: $ground;
+  }
+  &--teal {
+    background: $teal;
+    color: $ground;
+  }
+  &--ember {
+    background: $ember;
+    color: $ground;
+  }
+  &--volt {
+    background: $volt;
+    color: #fff;
+  }
+}
+
+.ad-ranks {
+  margin-top: 12px;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+.ad-rank {
+  padding: 24px;
+  border-radius: 6px;
+  background: var(--theme-elevation-50);
+  border: 1px solid var(--theme-border-color);
+
+  &__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  &__title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 1.7rem;
+  }
+  &__all {
+    color: var(--theme-elevation-700);
+    &:hover {
+      color: $sun;
+    }
+  }
+  &__empty {
+    margin: 16px 0 0;
+    color: var(--theme-elevation-600);
+  }
+  &__list {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+  }
+  &__item {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 8px;
+    margin: 0 -8px;
+    border-radius: 4px;
+    color: var(--theme-text);
+    text-decoration: none;
+    &:hover {
+      background: var(--theme-elevation-100);
+    }
+  }
+  &__pos {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    color: var(--theme-elevation-600);
+  }
+  &__body {
+    min-width: 0;
+  }
+  &__name {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  &__bar {
+    display: block;
+    margin-top: 6px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--theme-elevation-150);
+    overflow: hidden;
+  }
+  &__fill {
+    display: block;
+    height: 100%;
+    border-radius: 2px;
+    animation: ad-grow 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    transform-origin: left;
+    &--sun {
+      background: $sun;
+    }
+    &--teal {
+      background: $teal;
+    }
+  }
+  &__views {
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+}
+@keyframes ad-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-logo__mark,
+  .ad-rank__fill {
+    animation: none;
+  }
+  .ad-tile,
+  .ad-btn,
+  .collections__card-list .card {
+    transition: none;
+  }
+}

@@ -66,7 +66,7 @@ export function TopicForm() {
       <Consent error={e.consent} />
       <Turnstile resetKey={state} />
       <button type="submit" className="btn w-full sm:w-auto" disabled={pending} aria-disabled={pending}>
-        {pending ? 'A enviar…' : 'Enviar sugestão'}
+        {pending ? 'A enviar' : 'Enviar sugestão'}
       </button>
     </form>
   )
