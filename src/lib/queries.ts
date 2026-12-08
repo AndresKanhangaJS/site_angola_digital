@@ -197,3 +197,22 @@ export const getPartners = cached(
   'partners',
   ['partners'],
 )
+
+/** Artigos publicados com mais visualizações (a cache dura no máximo 1h). */
+export const getMostReadPosts = cached(
+  async (limit: number = 5) => {
+    const payload = await getPayloadClient()
+    const res = await payload.find({
+      collection: 'posts',
+      where: { and: [published, { views: { greater_than: 0 } }] },
+      sort: '-views',
+      limit,
+      depth: 0,
+      overrideAccess: false,
+      select: { title: true, slug: true, views: true, publishedAt: true },
+    })
+    return res.docs
+  },
+  'posts-most-read',
+  ['posts'],
+)

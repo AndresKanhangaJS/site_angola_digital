@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 
 import { Gallery } from '@/components/Gallery'
 import { RichText } from '@/components/RichText'
+import { ViewTracker } from '@/components/ViewTracker'
 import { asMedia, formatDateTime, isFuture, mediaUrl } from '@/lib/media'
 import { getEventBySlug } from '@/lib/queries'
 
@@ -52,6 +53,7 @@ export default async function EventPage({ params }: Props) {
 
   return (
     <article>
+      <ViewTracker type="event" slug={ev.slug} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <header className="frame pt-14 pb-12 md:pt-24">
         <div className="lg:ml-[calc(var(--axis)-var(--margin))]">

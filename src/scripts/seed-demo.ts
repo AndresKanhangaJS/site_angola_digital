@@ -190,7 +190,7 @@ async function load(p: Payload) {
   const epId = (yt?: string) => (yt ? eps.docs.find((e) => e.youtubeId === yt)?.id : undefined)
 
   // Artigos
-  for (const post of DEMO_POSTS) {
+  for (const [n, post] of DEMO_POSTS.entries()) {
     const cover = photoIds[post.photo]
     if (cover) await p.update({ collection: 'media', id: cover, data: { alt: `Imagem ilustrativa do artigo: ${post.title}` }, context })
     const category = catId(post.category)
@@ -206,6 +206,7 @@ async function load(p: Payload) {
         categories: category ? [category] : [],
         relatedEpisode: epId(post.relatedEpisodeYoutubeId),
         publishedAt: daysFromNow(-post.daysAgo, 9),
+        views: 60 + ((n * 137 + 41) % 520), // visitas fictícias para ver os rankings
         _status: 'published',
       },
       overrideAccess: true,
@@ -230,7 +231,7 @@ async function load(p: Payload) {
   log(`Artigos: ${DEMO_POSTS.length} publicados e 1 rascunho`)
 
   // Eventos
-  for (const ev of DEMO_EVENTS) {
+  for (const [n, ev] of DEMO_EVENTS.entries()) {
     const gallery = ev.photos.map((idx) => photoIds[idx]).filter((x): x is number => Boolean(x))
     for (const [k, id] of gallery.entries()) {
       await p.update({ collection: 'media', id, data: { alt: `${ev.title}, fotografia ${k + 1}` }, context })
@@ -249,6 +250,7 @@ async function load(p: Payload) {
         coverImage: gallery[0],
         gallery,
         description: toLexical(ev.body),
+        views: 25 + ((n * 89 + 17) % 260),
         _status: 'published',
       },
       overrideAccess: true,

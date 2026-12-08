@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { EmptyState } from '@/components/EmptyState'
 import { PostCard } from '@/components/PostCard'
 import { PageHeader } from '@/components/PageHeader'
-import { getCategories, getPosts } from '@/lib/queries'
+import { getCategories, getMostReadPosts, getPosts } from '@/lib/queries'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
@@ -20,7 +20,8 @@ export default async function BlogPage({ searchParams }: Props) {
   const sp = await searchParams
   const categoria = typeof sp.categoria === 'string' ? sp.categoria.slice(0, 96) : undefined
   const page = Math.max(1, Math.min(500, Number.parseInt(sp.pagina ?? '1', 10) || 1))
-  const [posts, categories] = await Promise.all([getPosts(PER_PAGE, page, categoria), getCategories()])
+  const [posts, categories, mostRead] = await Promise.all([getPosts(PER_PAGE, page, categoria), getCategories(), getMostReadPosts(5)])
+  const showMostRead = !categoria && page === 1 && mostRead.length >= 3
 
   const qs = (p: number) => {
     const params = new URLSearchParams()
@@ -99,6 +100,31 @@ export default async function BlogPage({ searchParams }: Props) {
             </nav>
           )}
         </div>
+      )}
+
+      {showMostRead && (
+        <section aria-labelledby="h-mais-lidos" className="bg-ember py-20 text-ground md:py-28">
+          <div className="frame">
+            <h2 id="h-mais-lidos" className="t-head reveal">
+              Os mais lidos
+            </h2>
+            <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
+              {mostRead.map((p, i) => (
+                <li key={p.id} className="reveal" style={{ '--i': i } as React.CSSProperties}>
+                  <Link href={`/blog/${p.slug}`} className="group block">
+                    <span aria-hidden="true" className="block font-display text-[clamp(3.5rem,2.5rem+3vw,5.5rem)] leading-none">
+                      {i + 1}
+                    </span>
+                    <span className="mt-3 block text-lg font-medium leading-snug group-hover:underline">{p.title}</span>
+                    <span className="mt-2 block t-small opacity-75">
+                      {(p.views ?? 0).toLocaleString('pt-PT')} {p.views === 1 ? 'leitura' : 'leituras'}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
       )}
     </>
   )

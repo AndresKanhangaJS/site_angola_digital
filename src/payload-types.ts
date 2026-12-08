@@ -176,13 +176,17 @@ export interface Post {
     [k: string]: unknown;
   };
   /**
-   * Opcional. Se ficar vazio usamos o título, o resumo e a imagem de capa.
+   * Se ficar vazio, usamos o título, o resumo e a imagem de capa.
    */
   seo?: {
     title?: string | null;
     description?: string | null;
     image?: (number | null) | Media;
   };
+  /**
+   * Conta uma visita por pessoa em cada sessão. Robôs e motores de busca ficam de fora.
+   */
+  views?: number | null;
   /**
    * Endereço da página. Gerado automaticamente se ficar vazio.
    */
@@ -202,7 +206,7 @@ export interface Post {
 export interface Media {
   id: number;
   /**
-   * Descreva a imagem para leitores de ecrã e SEO (obrigatório).
+   * Diga em poucas palavras o que se vê na imagem. Ajuda quem usa leitor de ecrã e o Google.
    */
   alt: string;
   credit?: string | null;
@@ -319,7 +323,7 @@ export interface Episode {
     [k: string]: unknown;
   } | null;
   /**
-   * Opcional. Se vazio, usamos a miniatura do YouTube.
+   * Se ficar vazio, usamos a miniatura do YouTube.
    */
   thumbnail?: (number | null) | Media;
   guests?:
@@ -334,7 +338,7 @@ export interface Episode {
   featured?: boolean | null;
   publishedAt: string;
   /**
-   * Opcional. Se ficar vazio usamos o título, o resumo e a imagem de capa.
+   * Se ficar vazio, usamos o título, o resumo e a imagem de capa.
    */
   seo?: {
     title?: string | null;
@@ -379,17 +383,21 @@ export interface Event {
     [k: string]: unknown;
   } | null;
   /**
-   * Fotos do evento (pode adicionar várias de uma vez).
+   * Pode escolher várias fotos de uma vez.
    */
   gallery?: (number | Media)[] | null;
   /**
-   * Opcional. Se ficar vazio usamos o título, o resumo e a imagem de capa.
+   * Se ficar vazio, usamos o título, o resumo e a imagem de capa.
    */
   seo?: {
     title?: string | null;
     description?: string | null;
     image?: (number | null) | Media;
   };
+  /**
+   * Conta uma visita por pessoa em cada sessão. Robôs e motores de busca ficam de fora.
+   */
+  views?: number | null;
   /**
    * Endereço da página. Gerado automaticamente se ficar vazio.
    */
@@ -414,7 +422,7 @@ export interface TeamMember {
     x?: string | null;
   };
   /**
-   * Menor aparece primeiro.
+   * Os números mais baixos aparecem primeiro.
    */
   order?: number | null;
   active?: boolean | null;
@@ -721,6 +729,7 @@ export interface PostsSelect<T extends boolean = true> {
         description?: T;
         image?: T;
       };
+  views?: T;
   slug?: T;
   author?: T;
   categories?: T;
@@ -800,6 +809,7 @@ export interface EventsSelect<T extends boolean = true> {
         description?: T;
         image?: T;
       };
+  views?: T;
   slug?: T;
   updatedAt?: T;
   createdAt?: T;

@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation'
 import { Arrow } from '@/components/Arrow'
 import { toneFor } from '@/components/PostCard'
 import { RichText } from '@/components/RichText'
+import { ViewTracker } from '@/components/ViewTracker'
 import { asMedia, formatDate, mediaUrl } from '@/lib/media'
 import { getPostBySlug } from '@/lib/queries'
 import type { Category } from '@/payload-types'
@@ -70,6 +71,7 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <article>
+      <ViewTracker type="post" slug={post.slug} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <header className="frame axis-grid gap-10 pt-10 pb-12 md:pt-16">
         {/* ficha do artigo: ocupa a coluna da esquerda no computador e fica por cima do título no telemóvel */}

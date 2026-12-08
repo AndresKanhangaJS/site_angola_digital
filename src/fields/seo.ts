@@ -6,7 +6,7 @@ export const seoField: Field = {
   label: 'SEO',
   type: 'group',
   admin: {
-    description: 'Opcional. Se ficar vazio usamos o título, o resumo e a imagem de capa.',
+    description: 'Se ficar vazio, usamos o título, o resumo e a imagem de capa.',
   },
   fields: [
     { name: 'title', label: 'Título SEO', type: 'text', maxLength: 70 },

@@ -18,9 +18,9 @@ export const Media: CollectionConfig = {
       label: 'Texto alternativo',
       type: 'text',
       required: true,
-      admin: { description: 'Descreva a imagem para leitores de ecrã e SEO (obrigatório).' },
+      admin: { description: 'Diga em poucas palavras o que se vê na imagem. Ajuda quem usa leitor de ecrã e o Google.' },
     },
-    { name: 'credit', label: 'Crédito / fotógrafo', type: 'text' },
+    { name: 'credit', label: 'Crédito da foto', type: 'text' },
   ],
   upload: {
     // Só imagens raster (SVG excluído: pode conter scripts -> XSS). O sharp re-codifica (remove EXIF/GPS) e gera tamanhos responsivos.

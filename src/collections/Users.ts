@@ -1,6 +1,8 @@
-import type { CollectionConfig } from 'payload'
+import type { Access, CollectionConfig } from 'payload'
 
-import { adminFieldOnly, admins, adminsOrSelf, isAdmin, ROLES } from '../access'
+import { adminFieldOnly, admins, adminsOrSelf, isAdmin, isEditorOrAdmin, ROLES } from '../access'
+
+const editorsOrSelf: Access = (args) => (isEditorOrAdmin(args.req.user) ? true : adminsOrSelf(args))
 
 export const Users: CollectionConfig = {
   slug: 'users',
@@ -22,7 +24,8 @@ export const Users: CollectionConfig = {
   access: {
     // Só administradores criam contas. Não existe registo público.
     create: admins,
-    read: adminsOrSelf,
+    // Editores vêem a equipa (para saber quem escreveu cada artigo). Autores só vêem a própria conta.
+    read: editorsOrSelf,
     update: adminsOrSelf,
     delete: admins,
     admin: ({ req: { user } }) => Boolean(user),

@@ -61,9 +61,9 @@ export const Episodes: CollectionConfig = {
     {
       type: 'row',
       fields: [
-        { name: 'episodeNumber', label: 'Nº do episódio', type: 'number', min: 0 },
+        { name: 'episodeNumber', label: 'Número do episódio', type: 'number', min: 0 },
         { name: 'season', label: 'Temporada', type: 'number', min: 1, defaultValue: 1 },
-        { name: 'durationMinutes', label: 'Duração (min)', type: 'number', min: 0 },
+        { name: 'durationMinutes', label: 'Duração em minutos', type: 'number', min: 0 },
       ],
     },
     {
@@ -90,7 +90,7 @@ export const Episodes: CollectionConfig = {
       label: 'Miniatura personalizada',
       type: 'upload',
       relationTo: 'media',
-      admin: { description: 'Opcional. Se vazio, usamos a miniatura do YouTube.' },
+      admin: { description: 'Se ficar vazio, usamos a miniatura do YouTube.' },
     },
     {
       name: 'guests',
@@ -101,10 +101,10 @@ export const Episodes: CollectionConfig = {
           type: 'row',
           fields: [
             { name: 'name', label: 'Nome', type: 'text', required: true },
-            { name: 'role', label: 'Função / organização', type: 'text' },
+            { name: 'role', label: 'Função ou organização', type: 'text' },
           ],
         },
-        { name: 'link', label: 'Link (LinkedIn, site, etc.)', type: 'text' },
+        { name: 'link', label: 'Link do convidado', type: 'text' },
       ],
     },
     {

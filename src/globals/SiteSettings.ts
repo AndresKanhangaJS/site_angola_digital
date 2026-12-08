@@ -17,7 +17,7 @@ export const SiteSettings: GlobalConfig = {
     },
     {
       name: 'about',
-      label: 'Sobre (texto curto)',
+      label: 'Texto curto sobre o podcast',
       type: 'textarea',
       defaultValue:
         'O Angola Digital é um podcast onde a gente conversa sobre tecnologia, inteligência artificial, startups e tudo o que está a mudar a forma como vivemos e trabalhamos.',
