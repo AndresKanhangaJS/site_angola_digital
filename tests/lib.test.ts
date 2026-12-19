@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import { hasRole, isEditorOrAdmin } from '@/access'
+import { hasRole, isAdmin, isEditorOrAdmin, isStaff, isSuperAdmin } from '@/access'
 import { parseYouTubeId } from '@/collections/Episodes'
 import { escapeHtml } from '@/lib/escapeHtml'
 import { __resetRateLimit, rateLimit } from '@/lib/rateLimit'
@@ -73,5 +73,14 @@ describe('perfis', () => {
     expect(isEditorOrAdmin(user(['editor']))).toBe(true)
     expect(isEditorOrAdmin(user(['author']))).toBe(false)
     expect(hasRole(null, 'admin')).toBe(false)
+  })
+
+  it('o superadmin passa em todas as verificações; o admin não é superadmin', () => {
+    const root = user(['superadmin'])
+    expect(isSuperAdmin(root)).toBe(true)
+    expect(isAdmin(root) && isEditorOrAdmin(root) && isStaff(root)).toBe(true)
+    expect(isSuperAdmin(user(['admin']))).toBe(false)
+    expect(isSuperAdmin(user(['editor', 'author']))).toBe(false)
+    expect(isSuperAdmin(null)).toBe(false)
   })
 })

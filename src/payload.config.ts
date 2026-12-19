@@ -1,6 +1,5 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
-import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { s3Storage } from '@payloadcms/storage-s3'
 import path from 'path'
 import { buildConfig } from 'payload'
@@ -18,6 +17,7 @@ import { Posts } from './collections/Posts'
 import { TeamMembers } from './collections/TeamMembers'
 import { TopicSuggestions } from './collections/TopicSuggestions'
 import { Users } from './collections/Users'
+import { editor } from './fields/editor'
 import { SiteSettings } from './globals/SiteSettings'
 import { syncEpisodesFromYouTube } from './lib/syncEpisodes'
 import { migrations } from './migrations'
@@ -38,6 +38,8 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     theme: 'dark', // o painel usa as mesmas cores escuras do site
+    // Todas as datas do painel (listagens, campos): "20 de setembro de 2026, 10:00" (sem ordinal nem AM/PM).
+    dateFormat: "d 'de' MMMM 'de' yyyy, HH:mm",
     importMap: { baseDir: path.resolve(dirname) },
     meta: { titleSuffix: ' | Angola Digital Admin', icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/icon.svg' }] },
     components: {
@@ -59,7 +61,7 @@ export default buildConfig({
     Users,
   ],
   globals: [SiteSettings],
-  editor: lexicalEditor(),
+  editor,
   secret: process.env.PAYLOAD_SECRET,
   // Só o nosso domínio pode fazer pedidos autenticados à API (protecção CSRF/CORS).
   cors: [serverURL],

@@ -33,8 +33,20 @@ docker compose logs -f app    # primeira vez demora (instala dependências)
 | Endereço | O quê |
 | --- | --- |
 | http://localhost:3000 | Site |
-| http://localhost:3000/admin | Painel. O **primeiro utilizador criado fica administrador** |
+| http://localhost:3000/admin | Painel (só entra quem tiver conta; ver "Conta raiz" abaixo) |
 | http://localhost:8025 | Mailpit: todos os emails enviados em dev aparecem aqui |
+
+### Conta raiz (super administrador)
+
+Não há registo público e o ecrã "criar o primeiro utilizador" do painel está **fechado**. A primeira
+conta cria-se por linha de comandos (pede o email e a palavra-passe, com um mínimo de 12 caracteres):
+
+```bash
+docker compose exec app pnpm create-superadmin
+```
+
+Se o email já existir, a conta é promovida a super administrador (a palavra-passe não muda).
+Em produção corra o mesmo comando uma única vez, depois do primeiro arranque.
 
 Carregar conteúdo inicial (episódios reais do canal + categorias):
 
@@ -91,8 +103,10 @@ tests/               testes unitários
 
 ## Segurança
 
-- **Perfis:** admin (tudo), editor (publica e trata submissões), autor (rascunhos de artigos, não publica).
-  Não há registo público de contas. Ninguém consegue alterar os próprios perfis.
+- **Perfis:** super administrador (conta raiz: tudo, e é o único que cria contas, atribui perfis e elimina
+  utilizadores), admin (tudo no conteúdo, sem gerir contas), editor (publica e trata submissões), autor
+  (rascunhos de artigos, não publica). Não há registo público de contas. Ninguém consegue alterar os próprios
+  perfis, eliminar a própria conta, nem retirar o perfil ao último super administrador.
 - **Login:** bloqueio de 15 min após 5 tentativas falhadas, sessão de 8 h e cookies `HttpOnly`/`Secure`/`SameSite`.
   **Recomendado em produção:** proteger `/admin` também com Cloudflare Access.
 - **Formulários:**
@@ -125,6 +139,7 @@ docker compose -f docker-compose.prod.yml --env-file .env.production up -d --bui
 - [ ] Chaves reais do Turnstile, SMTP (Resend) e bucket R2
 - [ ] Revisão jurídica da página de privacidade
 - [ ] Cloudflare Access em `/admin`
+- [ ] Criar a conta raiz em produção (`pnpm create-superadmin`) com palavra-passe forte e guardada num gestor
 
 ## Dados de demonstração
 
@@ -136,6 +151,6 @@ docker compose exec app pnpm seed:demo          # carrega (apaga e recria a demo
 docker compose exec app pnpm seed:demo:limpar   # remove só o que a demonstração criou
 ```
 
-Logins de teste no `/admin`: `marta@demo.angoladigital.local` (editora) e
-`nelson@demo.angoladigital.local` (autor), palavra-passe `demo-angola-2026`
+Logins de teste no `/admin` (a demonstração não cria administradores): `marta@demo.angoladigital.local`
+(editora) e `nelson@demo.angoladigital.local` (autor), palavra-passe `demo-angola-2026`
 (ou o valor de `DEMO_PASSWORD`). O script recusa correr com `NODE_ENV=production`.
