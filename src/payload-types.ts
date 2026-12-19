@@ -255,7 +255,7 @@ export interface Media {
 export interface User {
   id: number;
   name: string;
-  roles: ('admin' | 'editor' | 'author')[];
+  roles: ('superadmin' | 'admin' | 'editor' | 'author')[];
   updatedAt: string;
   createdAt: string;
   email: string;

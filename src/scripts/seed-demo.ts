@@ -146,29 +146,20 @@ async function uploadLogo(p: Payload, name: string, color: string, shape: string
 async function load(p: Payload) {
   await clean(p) // idempotente: começa sempre do zero
 
-  // Utilizadores (editor e autor). Se ainda não houver admin, cria um de demonstração.
+  // Utilizadores (editor e autor). Nunca cria administradores: a conta raiz é criada com `pnpm create-superadmin`.
   const password = process.env.DEMO_PASSWORD || 'demo-angola-2026'
-  const { totalDocs: admins } = await p.count({ collection: 'users', where: { roles: { contains: 'admin' } } })
   const users = []
-  if (!admins) {
-    await p.create({
-      collection: 'users',
-      data: { name: 'Admin Demo', email: `admin@${DEMO_EMAIL_DOMAIN}`, password, roles: ['admin'] },
-      overrideAccess: true,
-      context,
-    })
-  }
   for (const u of DEMO_USERS) {
     users.push(
       await p.create({
         collection: 'users',
         data: { name: u.name, email: u.email, password, roles: [...u.roles] },
         overrideAccess: true,
-        context,
+        context: { ...context, bootstrap: true },
       }),
     )
   }
-  log(`Utilizadores: ${users.length + (admins ? 0 : 1)}`)
+  log(`Utilizadores: ${users.length}`)
 
   // Fotografias (descarregadas em paralelo, em pequenos lotes)
   const photoIds: (number | null)[] = []
@@ -308,7 +299,6 @@ async function load(p: Payload) {
   log(`Submissões: ${DEMO_TOPICS.length} sugestões e ${DEMO_APPLICATIONS.length} candidaturas`)
 
   log(`Login de teste no /admin: marta@${DEMO_EMAIL_DOMAIN} (editora) ou nelson@${DEMO_EMAIL_DOMAIN} (autor), palavra-passe "${password}"`)
-  if (!admins) log(`Admin de teste: admin@${DEMO_EMAIL_DOMAIN}, mesma palavra-passe`)
 }
 
 // ---------------------------------------------------------------------------

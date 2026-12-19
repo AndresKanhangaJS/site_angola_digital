@@ -2,7 +2,7 @@
  * Seed de desenvolvimento: só conteúdo REAL.
  *  - importa os episódios publicados no canal do YouTube (feed RSS público) e publica-os;
  *  - cria categorias base.
- * Não cria utilizadores: o primeiro utilizador é criado no ecrã /admin e fica administrador.
+ * Não cria utilizadores: a conta raiz é criada com `pnpm create-superadmin`.
  *
  *   docker compose exec app pnpm seed
  */

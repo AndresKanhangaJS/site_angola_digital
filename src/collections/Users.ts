@@ -1,8 +1,31 @@
-import type { Access, CollectionConfig } from 'payload'
+import { APIError, type Access, type CollectionConfig, type PayloadRequest } from 'payload'
 
-import { adminFieldOnly, admins, adminsOrSelf, isAdmin, isEditorOrAdmin, ROLES } from '../access'
+import {
+  adminsOrSelf,
+  isEditorOrAdmin,
+  isSuperAdmin,
+  ROLES,
+  superAdminFieldOnly,
+  superAdmins,
+  superAdminsOrSelf,
+} from '../access'
 
 const editorsOrSelf: Access = (args) => (isEditorOrAdmin(args.req.user) ? true : adminsOrSelf(args))
+
+const forbidden = (message: string) => new APIError(message, 403, undefined, true)
+
+/** Quantos superadmins existem (opcionalmente sem contar um id). */
+async function countSuperAdmins(req: PayloadRequest, exceptId?: number | string) {
+  const { totalDocs } = await req.payload.count({
+    collection: 'users',
+    where: {
+      and: [{ roles: { contains: 'superadmin' } }, ...(exceptId !== undefined ? [{ id: { not_equals: exceptId } }] : [])],
+    },
+    req,
+    overrideAccess: true,
+  })
+  return totalDocs
+}
 
 export const Users: CollectionConfig = {
   slug: 'users',
@@ -22,12 +45,12 @@ export const Users: CollectionConfig = {
     },
   },
   access: {
-    // Só administradores criam contas. Não existe registo público.
-    create: admins,
+    // Só o superadmin cria contas. Não existe registo público.
+    create: superAdmins,
     // Editores vêem a equipa (para saber quem escreveu cada artigo). Autores só vêem a própria conta.
     read: editorsOrSelf,
-    update: adminsOrSelf,
-    delete: admins,
+    update: superAdminsOrSelf,
+    delete: superAdmins,
     admin: ({ req: { user } }) => Boolean(user),
   },
   fields: [
@@ -42,20 +65,43 @@ export const Users: CollectionConfig = {
       saveToJWT: true,
       options: ROLES.map((r) => ({
         value: r,
-        label: { admin: 'Administrador', editor: 'Editor', author: 'Autor' }[r],
+        label: { superadmin: 'Super administrador', admin: 'Administrador', editor: 'Editor', author: 'Autor' }[r],
       })),
-      // Ninguém consegue promover-se a si próprio.
-      access: { create: adminFieldOnly, update: adminFieldOnly },
+      // Só o superadmin atribui perfis: ninguém consegue promover-se a si próprio.
+      access: { create: superAdminFieldOnly, update: superAdminFieldOnly },
     },
   ],
   hooks: {
-    beforeChange: [
-      // O primeiro utilizador criado (ecrã "create first user") torna-se administrador.
-      async ({ req, operation, data }) => {
-        if (operation !== 'create' || isAdmin(req.user)) return data
-        const { totalDocs } = await req.payload.count({ collection: 'users', req })
-        if (totalDocs === 0) data.roles = ['admin']
+    beforeValidate: [
+      // Fecha o ecrã público "criar o primeiro utilizador": sem sessão de superadmin, só o script
+      // `pnpm create-superadmin` (que passa context.bootstrap) consegue criar contas.
+      ({ req, operation, data, context }) => {
+        if (operation === 'create' && !context?.bootstrap && !isSuperAdmin(req.user)) {
+          throw forbidden('A criação de contas está desactivada. Peça ao super administrador.')
+        }
         return data
+      },
+    ],
+    beforeChange: [
+      // Nunca deixar o sistema sem superadmin: ninguém retira o perfil ao último.
+      async ({ req, operation, data, originalDoc }) => {
+        if (operation === 'update' && originalDoc?.roles?.includes('superadmin') && data.roles && !data.roles.includes('superadmin')) {
+          if ((await countSuperAdmins(req, originalDoc.id)) === 0) {
+            throw forbidden('Tem de existir pelo menos um super administrador.')
+          }
+        }
+        return data
+      },
+    ],
+    beforeDelete: [
+      async ({ req, id }) => {
+        if (req.user && String(req.user.id) === String(id)) {
+          throw forbidden('Não pode eliminar a sua própria conta.')
+        }
+        const target = await req.payload.findByID({ collection: 'users', id, depth: 0, req, overrideAccess: true })
+        if (target.roles?.includes('superadmin') && (await countSuperAdmins(req, id)) === 0) {
+          throw forbidden('Tem de existir pelo menos um super administrador.')
+        }
       },
     ],
   },
