@@ -4,27 +4,11 @@ import { editors, isEditorOrAdmin, publishedOrStaff } from '../access'
 import { seoField } from '../fields/seo'
 import { slugField } from '../fields/slug'
 import { syncEpisodesFromYouTube } from '../lib/syncEpisodes'
+import { parseYouTubeId } from '../lib/youtube'
 import { revalidateTagAfterChange, revalidateTagAfterDelete } from '../hooks/revalidate'
 
 
-/** Extrai o ID de um URL do YouTube (watch?v=, youtu.be/, /live/, /shorts/, /embed/) ou aceita o ID directo. */
-export function parseYouTubeId(input: string): string | null {
-  const trimmed = input.trim()
-  if (/^[\w-]{11}$/.test(trimmed)) return trimmed
-  try {
-    const url = new URL(trimmed)
-    if (url.hostname === 'youtu.be') return url.pathname.slice(1, 12) || null
-    if (url.hostname.endsWith('youtube.com')) {
-      const v = url.searchParams.get('v')
-      if (v) return v
-      const m = url.pathname.match(/\/(?:embed|live|shorts)\/([\w-]{11})/)
-      return m?.[1] ?? null
-    }
-  } catch {
-    /* não é URL */
-  }
-  return null
-}
+export { parseYouTubeId }
 
 export const Episodes: CollectionConfig = {
   slug: 'episodes',

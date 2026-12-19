@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import { Wordmark } from './Logo'
+import { NavLink } from './NavLink'
 
 export const NAV = [
   { href: '/episodios', label: 'Episódios' },
@@ -22,9 +23,12 @@ export function SiteHeader() {
         <ul className="flex items-center gap-7">
           {NAV.map((item) => (
             <li key={item.href}>
-              <Link href={item.href} className="link no-underline hover:underline">
+              <NavLink
+                href={item.href}
+                className="link no-underline hover:underline aria-[current=page]:text-sun aria-[current=page]:underline aria-[current=page]:decoration-sun aria-[current=page]:decoration-[3px] aria-[current=page]:underline-offset-[10px]"
+              >
                 {item.label}
-              </Link>
+              </NavLink>
             </li>
           ))}
         </ul>
@@ -47,9 +51,12 @@ export function SiteHeader() {
               {[...NAV, { href: '/sugerir-tema', label: 'Sugerir um tema' }, { href: '/participar', label: 'Quero participar' }].map(
                 (item) => (
                   <li key={item.href}>
-                    <Link href={item.href} className="block px-4 py-3 text-lg hover:bg-[#333]">
+                    <NavLink
+                      href={item.href}
+                      className="block px-4 py-3 text-lg hover:bg-[#333] aria-[current=page]:bg-sun aria-[current=page]:text-on-sun"
+                    >
                       {item.label}
-                    </Link>
+                    </NavLink>
                   </li>
                 ),
               )}

@@ -207,9 +207,17 @@ export const getMostReadPosts = cached(
       where: { and: [published, { views: { greater_than: 0 } }] },
       sort: '-views',
       limit,
-      depth: 0,
+      depth: 1, // capa e categoria populadas
       overrideAccess: false,
-      select: { title: true, slug: true, views: true, publishedAt: true },
+      select: {
+        title: true,
+        slug: true,
+        views: true,
+        publishedAt: true,
+        excerpt: true,
+        coverImage: true,
+        categories: true,
+      },
     })
     return res.docs
   },
