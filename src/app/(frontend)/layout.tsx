@@ -23,6 +23,7 @@ export const metadata: Metadata = {
   description:
     'Podcast angolano de conversas sobre tecnologia: programação, cloud, cibersegurança, dados, telecomunicações, startups e carreiras em TI.',
   openGraph: { type: 'website', locale: 'pt_AO', siteName: 'Angola Digital' },
+  twitter: { card: 'summary_large_image' },
   alternates: { types: { 'application/rss+xml': '/blog/rss.xml' } },
   icons: { icon: '/icon.svg' },
 }
