@@ -134,7 +134,8 @@ docker compose -f docker-compose.prod.yml --env-file .env.production up -d --bui
 
 ## Antes do lançamento
 
-- [ ] Logótipo original em SVG (o actual foi redesenhado a partir da imagem) e fotografias da equipa
+- [x] Logótipo oficial aplicado (kit em `brand-kit/`; ficheiros leves gerados por `scripts/build-brand-assets.mjs`)
+- [ ] Fotografias da equipa
 - [ ] Resumos de cada episódio no painel (as descrições do YouTube são genéricas)
 - [ ] Chaves reais do Turnstile, SMTP (Resend) e bucket R2
 - [ ] Revisão jurídica da página de privacidade

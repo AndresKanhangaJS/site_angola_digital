@@ -9,8 +9,9 @@ export const contentType = 'image/png'
 
 /** Imagem de partilha por defeito (redes sociais, WhatsApp). Páginas com imagem própria sobrepõem-na. */
 export default async function OpenGraphImage() {
-  const svg = await readFile(path.join(process.cwd(), 'public', 'icon.svg'))
-  const logo = `data:image/svg+xml;base64,${svg.toString('base64')}`
+  // Logótipo horizontal oficial (branco), derivado do kit por scripts/build-brand-assets.mjs.
+  const png = await readFile(path.join(process.cwd(), 'public', 'brand', 'og-logo-branco.png'))
+  const logo = `data:image/png;base64,${png.toString('base64')}`
 
   return new ImageResponse(
     (
@@ -26,10 +27,11 @@ export default async function OpenGraphImage() {
           padding: '72px 80px',
         }}
       >
-        <img src={logo} width={120} height={120} alt="" />
+        {/* 640x224 no ficheiro; mostrado a 480x168 (1,33x) para ficar nítido */}
+        <img src={logo} width={480} height={168} alt="" />
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ fontSize: 112, lineHeight: 1, letterSpacing: '-0.03em' }}>Angola Digital</div>
-          <div style={{ marginTop: 28, fontSize: 40, color: '#b9b4aa' }}>Tecnologia sem complicar</div>
+          <div style={{ fontSize: 120, lineHeight: 1, letterSpacing: '-0.03em' }}>Tecnologia sem complicar.</div>
+          <div style={{ marginTop: 28, fontSize: 38, color: '#b9b4aa' }}>Podcast angolano sobre tecnologia</div>
         </div>
         <div style={{ display: 'flex', height: 16 }}>
           <div style={{ flex: 42, background: '#ffc23d' }} />

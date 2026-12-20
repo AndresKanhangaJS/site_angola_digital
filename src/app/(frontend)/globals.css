@@ -137,6 +137,44 @@
     font-size: var(--step-lead);
     line-height: 1.35;
   }
+  /* título da abertura da página inicial: um degrau abaixo de .t-display para caber no primeiro ecrã */
+  .t-hero {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 1.3rem + 5.4vw, 5.75rem);
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+  }
+  /* título de páginas de listas (Parceiros, Equipa, Eventos): entre .t-head e .t-display */
+  .t-page {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 1.6rem + 4vw, 4.75rem);
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+  }
+  /* título de secção da página inicial: mais contido que .t-head */
+  .t-sec {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3rem);
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+  }
+  /* etiqueta pequena com um quadrado da cor da marca */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: var(--step-small);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .eyebrow::before {
+    content: '';
+    width: 0.65rem;
+    height: 0.65rem;
+    background: var(--eyebrow, var(--color-sun));
+  }
   .t-small {
     font-size: var(--step-small);
     line-height: 1.45;
@@ -377,7 +415,8 @@
       transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
     transition-delay: calc(var(--i, 0) * 80ms);
   }
-  .js .reveal.is-in {
+  .js .reveal.is-in,
+  .js.reveal-all .reveal {
     opacity: 1;
     transform: none;
   }

@@ -15,11 +15,13 @@ export type ShowcaseEpisode = {
   youtubeId: string
   dateLabel: string
   shortDate: string
+  number: number | null
 }
 
 /**
- * Vitrine de episódios: o anel da marca emoldura a imagem do episódio escolhido.
- * Os separadores (datas) trocam de episódio; sem JS, o primeiro fica visível e os links funcionam.
+ * Vitrine de episódios: o anel da marca emoldura a capa do episódio escolhido.
+ * Os cartões com miniatura são os separadores (trocam de episódio); sem JS, o primeiro fica
+ * visível e os links funcionam. Teclas ← → mudam de episódio.
  */
 export function EpisodeShowcase({ episodes }: { episodes: ShowcaseEpisode[] }) {
   const [active, setActive] = useState(0)
@@ -36,62 +38,65 @@ export function EpisodeShowcase({ episodes }: { episodes: ShowcaseEpisode[] }) {
   }
 
   return (
-    <div className="grid min-h-[88svh] items-center gap-10 lg:grid-cols-2 lg:gap-0">
-      {/* placa quadrada */}
-      <div className="lg:pr-10">
-        <div className="relative mx-auto aspect-square w-full max-w-[680px] bg-raise">
-          <RingFrame key={ep.youtubeId} id={ep.youtubeId} />
-        </div>
+    <div className="grid items-center gap-6 lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)] lg:gap-10">
+      {/* placa quadrada com o anel */}
+      <div className="relative mx-auto aspect-square w-full max-w-[25rem] bg-raise">
+        <RingFrame key={ep.youtubeId} id={ep.youtubeId} />
       </div>
 
-      {/* texto */}
-      <div className="flex h-full flex-col justify-between gap-10 lg:min-h-[680px] lg:max-h-[760px] lg:pl-10">
-        <div role="tablist" aria-label="Episódios recentes" className="flex flex-wrap gap-x-6 gap-y-2" onKeyDown={onKey}>
-          {episodes.map((e, i) => (
-            <button
-              key={e.slug}
-              id={`${uid}-tab-${i}`}
-              role="tab"
-              type="button"
-              aria-selected={i === active}
-              aria-controls={`${uid}-panel`}
-              tabIndex={i === active ? 0 : -1}
-              onClick={() => setActive(i)}
-              className={`min-h-11 cursor-pointer text-lg transition-colors ${
-                i === active ? 'text-ink underline decoration-sun decoration-2 underline-offset-8' : 'text-muted hover:text-ink'
-              }`}
-            >
-              <span className="inline-flex items-center gap-2">
-                {i === 0 && <span className="pulse-dot h-2 w-2 rounded-full bg-flame" aria-hidden="true" />}
-                {e.shortDate}
-                {i === 0 && <span className="sr-only"> (mais recente)</span>}
-              </span>
-            </button>
-          ))}
+      <div className="flex min-w-0 flex-col gap-6">
+        <div id={`${uid}-panel`} role="tabpanel" aria-labelledby={`${uid}-tab-${active}`} aria-live="polite" className="lg:min-h-[13.5rem]">
+          <p className="t-small text-sun">{ep.number ? `Episódio ${ep.number}` : 'Episódio'}</p>
+          <h3 className="mt-2 max-w-[26ch] text-[clamp(1.6rem,1.2rem+1.3vw,2.4rem)] leading-[1.02]">{ep.title}</h3>
+          <p className="mt-4 line-clamp-3 max-w-[52ch] text-ink/90">{ep.summary}</p>
+          <p className="mt-3 text-muted t-small">{ep.dateLabel}</p>
         </div>
 
-        <div id={`${uid}-panel`} role="tabpanel" aria-labelledby={`${uid}-tab-${active}`} aria-live="polite">
-          <h3 className="max-w-[24ch] text-[clamp(1.75rem,1.3rem+1.4vw,2.5rem)] leading-[1.02]">{ep.title}</h3>
-          <p className="mt-6 max-w-[38ch] text-ink">{ep.summary}</p>
-          <p className="mt-4 text-muted">{ep.dateLabel}</p>
-        </div>
-
-        <div className="grid grid-cols-2 gap-2">
-          <Link
-            href={`/episodios/${ep.slug}`}
-            className="group flex min-h-[72px] items-center justify-between gap-3 bg-sun px-5 font-medium text-on-sun transition-colors hover:bg-[#ffd36e]"
-          >
+        <div className="flex flex-wrap gap-2">
+          <Link href={`/episodios/${ep.slug}`} className="btn group">
             Ver episódio
             <Arrow />
           </Link>
-          <a
-            href={`https://www.youtube.com/watch?v=${ep.youtubeId}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex min-h-[72px] items-center bg-raise-2 px-5 font-medium transition-colors hover:bg-[#333]"
-          >
+          <a href={`https://www.youtube.com/watch?v=${ep.youtubeId}`} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
             Abrir no YouTube
           </a>
+        </div>
+
+        {/* cartões = separadores */}
+        <div role="tablist" aria-label="Episódios recentes" className="grid grid-cols-2 gap-2 sm:grid-cols-4" onKeyDown={onKey}>
+          {episodes.map((e, i) => {
+            const on = i === active
+            return (
+              <button
+                key={e.slug}
+                id={`${uid}-tab-${i}`}
+                role="tab"
+                type="button"
+                aria-selected={on}
+                aria-controls={`${uid}-panel`}
+                tabIndex={on ? 0 : -1}
+                onClick={() => setActive(i)}
+                className={`group relative cursor-pointer overflow-hidden text-left transition-colors ${on ? 'bg-raise-2' : 'bg-raise hover:bg-raise-2'}`}
+              >
+                <span className="relative block aspect-video overflow-hidden">
+                  <Image
+                    src={youtubeThumb(e.youtubeId, 'hq')}
+                    alt=""
+                    fill
+                    sizes="(min-width:1024px) 12vw, (min-width:640px) 22vw, 45vw"
+                    className={`object-cover transition-opacity duration-300 ${on ? 'opacity-100' : 'opacity-55 group-hover:opacity-90'}`}
+                  />
+                </span>
+                <span className={`flex items-center gap-2 px-3 py-2 t-small ${on ? 'text-ink' : 'text-muted'}`}>
+                  {i === 0 && <span className="pulse-dot h-2 w-2 shrink-0 rounded-full bg-flame" aria-hidden="true" />}
+                  <span className="truncate">{e.shortDate}</span>
+                  {i === 0 && <span className="sr-only"> (mais recente)</span>}
+                </span>
+                {/* barra de estado: cresce no separador activo */}
+                <span aria-hidden="true" className={`absolute inset-x-0 bottom-0 h-1 origin-left bg-sun transition-transform duration-300 ${on ? 'scale-x-100' : 'scale-x-0'}`} />
+              </button>
+            )
+          })}
         </div>
       </div>
     </div>
@@ -123,7 +128,7 @@ function RingFrame({ id }: { id: string }) {
         <rect x="78" y="46.5" width="18" height="7" rx="3.5" fill="url(#rf-pill)" />
       </svg>
       <div className="absolute top-1/2 left-1/2 aspect-video w-[80%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-md shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] ring-1 ring-white/10">
-        <Image src={youtubeThumb(id, 'max')} alt="" fill sizes="(min-width:1024px) 36vw, 80vw" className="object-cover" />
+        <Image src={youtubeThumb(id, 'max')} alt="" fill sizes="(min-width:1024px) 22vw, 80vw" className="object-cover" />
       </div>
     </div>
   )

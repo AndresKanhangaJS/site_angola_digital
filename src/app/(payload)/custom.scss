@@ -105,7 +105,7 @@ html[data-theme='dark'] {
 }
 a:hover > .ad-icon,
 .step-nav__home:hover .ad-icon {
-  transform: rotate(-30deg);
+  transform: scale(1.08);
 }
 
 // Cartões das colecções no painel inicial: faixa de cor que cresce no hover
@@ -189,7 +189,7 @@ a:hover > .ad-icon,
 }
 @keyframes ad-spin-in {
   from {
-    transform: rotate(-120deg) scale(0.7);
+    transform: scale(0.8);
     opacity: 0;
   }
 }

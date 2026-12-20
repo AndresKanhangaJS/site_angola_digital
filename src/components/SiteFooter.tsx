@@ -2,10 +2,22 @@ import Link from 'next/link'
 
 import type { SiteSetting } from '@/payload-types'
 
-import { LogoMark } from './Logo'
+import { Wordmark } from './Logo'
 import { NAV } from './SiteHeader'
 
-/** Fecho do site: chão e tinta invertidos, colunas em cima, o nome a toda a largura em baixo. */
+/** Faixa com as cores da marca, nas proporções do eixo (42 / 20 / 20 / 18). */
+function BrandBar() {
+  return (
+    <div aria-hidden="true" className="flex h-1.5">
+      <div className="flex-[42] bg-sun" />
+      <div className="flex-[20] bg-ember" />
+      <div className="flex-[20] bg-teal" />
+      <div className="flex-[18] bg-volt" />
+    </div>
+  )
+}
+
+/** Fecho do site: chão e tinta invertidos. Logótipo oficial e tagline à esquerda, três colunas de links, barra legal. */
 export function SiteFooter({ settings }: { settings: SiteSetting | null }) {
   const socials = [
     { label: 'YouTube', href: settings?.socials?.youtube },
@@ -15,18 +27,25 @@ export function SiteFooter({ settings }: { settings: SiteSetting | null }) {
     { label: 'Spotify', href: settings?.socials?.spotify },
   ].filter((s): s is { label: string; href: string } => Boolean(s.href))
 
+  const muted = 'text-[#4a4741]'
+
   return (
     <footer className="bg-ink text-ground">
-      <div className="frame grid gap-10 pt-16 pb-10 sm:grid-cols-2 lg:grid-cols-4">
+      <BrandBar />
+
+      <div className="frame grid gap-x-10 gap-y-8 py-10 sm:grid-cols-2 md:py-12 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div>
-          <p className="font-medium">Angola Digital</p>
-          <p className="mt-2 max-w-[30ch] text-[#4a4741]">
+          <Link href="/" aria-label="Angola Digital, página inicial" className="inline-block">
+            <Wordmark onLight className="h-12 md:h-14" />
+          </Link>
+          <p className={`mt-4 max-w-[30ch] ${muted}`}>
             {settings?.tagline || 'A gente conversa sobre tecnologia sem complicar.'}
           </p>
         </div>
+
         <nav aria-label="Rodapé">
           <p className="font-medium">Explorar</p>
-          <ul className="mt-2 space-y-1.5 text-[#4a4741]">
+          <ul className={`mt-3 space-y-1.5 ${muted}`}>
             {NAV.map((item) => (
               <li key={item.href}>
                 <Link className="link" href={item.href}>
@@ -41,9 +60,10 @@ export function SiteFooter({ settings }: { settings: SiteSetting | null }) {
             </li>
           </ul>
         </nav>
+
         <div>
           <p className="font-medium">Participe</p>
-          <ul className="mt-2 space-y-1.5 text-[#4a4741]">
+          <ul className={`mt-3 space-y-1.5 ${muted}`}>
             <li>
               <Link className="link" href="/sugerir-tema">
                 Sugerir um tema
@@ -63,9 +83,10 @@ export function SiteFooter({ settings }: { settings: SiteSetting | null }) {
             )}
           </ul>
         </div>
+
         <div>
           <p className="font-medium">Siga-nos</p>
-          <ul className="mt-2 space-y-1.5 text-[#4a4741]">
+          <ul className={`mt-3 space-y-1.5 ${muted}`}>
             {socials.map((s) => (
               <li key={s.label}>
                 <a className="link" href={s.href} target="_blank" rel="noopener noreferrer">
@@ -77,21 +98,18 @@ export function SiteFooter({ settings }: { settings: SiteSetting | null }) {
         </div>
       </div>
 
-      <div className="frame pb-6">
-        <div className="flex items-end gap-[2vw]">
-          <LogoMark className="h-[13vw] w-[13vw] shrink-0" title="" />
-          <p
-            aria-hidden="true"
-            className="font-display text-[11.4vw] leading-[0.8] tracking-[-0.04em] whitespace-nowrap"
-          >
-            Angola Digital
-          </p>
-        </div>
-        <div className="mt-6 flex flex-wrap justify-between gap-4 t-small text-[#4a4741]">
+      {/* barra legal, num tom mais escuro (tons em vez de linhas) */}
+      <div className="bg-[#e6e4dd]">
+        <div className={`frame flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4 t-small ${muted}`}>
           <p>© {new Date().getFullYear()} Angola Digital. Todos os direitos reservados.</p>
-          <Link className="link" href="/privacidade">
-            Política de privacidade
-          </Link>
+          <div className="flex items-center gap-6">
+            <Link className="link" href="/privacidade">
+              Política de privacidade
+            </Link>
+            <a className="link" href="#conteudo">
+              Voltar ao topo
+            </a>
+          </div>
         </div>
       </div>
     </footer>

@@ -19,7 +19,7 @@ export function HeroRing() {
   }, [words.length])
 
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[560px]" aria-hidden="true">
+    <div className="relative mx-auto aspect-square w-full max-w-[480px] lg:ml-auto" aria-hidden="true">
       {/* brilho suave com as cores da marca */}
       <div className="absolute inset-[12%] rounded-full bg-[radial-gradient(circle_at_30%_30%,rgba(255,194,61,0.28),transparent_60%),radial-gradient(circle_at_75%_70%,rgba(23,179,163,0.25),transparent_60%)] blur-2xl" />
 
