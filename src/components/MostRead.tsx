@@ -4,7 +4,6 @@ import Link from 'next/link'
 import type { Category, Post } from '@/payload-types'
 import { asMedia, formatDate, mediaUrl } from '@/lib/media'
 
-import { Arrow } from './Arrow'
 import { toneFor } from './PostCard'
 
 type Item = Pick<Post, 'id' | 'slug' | 'title' | 'excerpt' | 'publishedAt' | 'coverImage' | 'categories' | 'views'>
@@ -46,16 +45,16 @@ export function MostRead({ posts }: { posts: Item[] }) {
     'has-[a:focus-visible]:outline has-[a:focus-visible]:outline-[3px] has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ground'
 
   return (
-    <section aria-labelledby="h-mais-lidos" className="bg-ember py-20 text-ground md:py-28">
+    <section aria-labelledby="h-mais-lidos" className="bg-ember py-12 text-ground md:py-16">
       <div className="frame">
-        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
           <h2 id="h-mais-lidos" className="t-head reveal">
             Os mais lidos
           </h2>
-          <p className="max-w-[34ch] text-lg">Os artigos que mais leitores abriram no Angola Digital.</p>
+          <p className="max-w-[34ch]">Os artigos que mais leitores abriram no Angola Digital.</p>
         </div>
 
-        <ol className="mt-12 grid gap-4 lg:grid-cols-[5fr_7fr] lg:gap-x-6">
+        <ol className="mt-8 grid gap-3 md:grid-cols-2 md:gap-4">
           {posts.map((p, i) => {
             const views = p.views ?? 0
             if (i === 0) {
@@ -63,37 +62,34 @@ export function MostRead({ posts }: { posts: Item[] }) {
               return (
                 <li
                   key={p.id}
-                  className={`reveal group relative flex flex-col overflow-hidden bg-ground text-ink lg:row-span-4 lg:row-start-1 ${focus}`}
+                  className={`reveal group relative flex flex-col overflow-hidden bg-ground text-ink md:col-span-2 md:flex-row ${focus}`}
                 >
                   {cover && (
-                    <div className="relative aspect-[16/10] overflow-hidden">
+                    <div className="relative aspect-[16/9] shrink-0 overflow-hidden md:aspect-auto md:w-[34%]">
                       <Image
                         src={mediaUrl(cover, 'card') || ''}
                         alt=""
                         fill
-                        sizes="(min-width:1024px) 40vw, 100vw"
+                        sizes="(min-width:768px) 30vw, 100vw"
                         className="drift object-cover"
                       />
                     </div>
                   )}
-                  <div className="flex flex-1 flex-col p-6 md:p-8">
-                    <span aria-hidden="true" className="font-display text-[clamp(4.5rem,3rem+5vw,8rem)] leading-[0.8] text-ember">
+                  <div className="flex min-w-0 flex-1 gap-5 p-5 md:p-6">
+                    <span aria-hidden="true" className="font-display text-[clamp(3.5rem,2.5rem+3vw,5.5rem)] leading-[0.8] text-ember">
                       1
                     </span>
-                    <div className="mt-5 text-ink">
+                    <div className="flex min-w-0 flex-1 flex-col">
                       <Tag post={p} />
-                    </div>
-                    <h3 className="mt-4 text-[clamp(1.6rem,1.3rem+1.2vw,2.4rem)] leading-[1.05]">
-                      <Link href={`/blog/${p.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none">
-                        {p.title}
-                      </Link>
-                    </h3>
-                    <p className="mt-3 line-clamp-3 text-muted">{p.excerpt}</p>
-                    <div className="mt-auto pt-6 text-ink">
-                      <ReadsBar views={views} max={max} />
-                      <span className="mt-4 flex items-center gap-2 font-medium text-sun">
-                        Ler artigo <Arrow />
-                      </span>
+                      <h3 className="mt-2 text-[clamp(1.4rem,1.2rem+0.9vw,2rem)] leading-[1.05]">
+                        <Link href={`/blog/${p.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none">
+                          {p.title}
+                        </Link>
+                      </h3>
+                      <p className="mt-2 line-clamp-2 text-muted">{p.excerpt}</p>
+                      <div className="mt-auto pt-4">
+                        <ReadsBar views={views} max={max} />
+                      </div>
                     </div>
                   </div>
                 </li>
@@ -102,20 +98,20 @@ export function MostRead({ posts }: { posts: Item[] }) {
             return (
               <li
                 key={p.id}
-                className={`reveal group relative grid grid-cols-[auto_1fr] items-center gap-x-5 bg-ground/10 p-5 transition-colors hover:bg-ground/20 md:p-6 lg:col-start-2 ${focus}`}
+                className={`reveal group relative grid grid-cols-[auto_1fr] items-center gap-x-4 bg-ground/10 p-4 transition-colors hover:bg-ground/20 md:p-5 ${focus}`}
                 style={{ '--i': i } as React.CSSProperties}
               >
-                <span aria-hidden="true" className="font-display text-[clamp(2.75rem,2rem+2vw,4rem)] leading-none">
+                <span aria-hidden="true" className="font-display text-[clamp(2.25rem,1.8rem+1.5vw,3rem)] leading-none">
                   {i + 1}
                 </span>
                 <div className="min-w-0">
                   <Tag post={p} />
-                  <h3 className="mt-2 text-[clamp(1.2rem,1.1rem+0.5vw,1.55rem)] leading-[1.1]">
+                  <h3 className="mt-1.5 text-[clamp(1.1rem,1rem+0.4vw,1.3rem)] leading-[1.1]">
                     <Link href={`/blog/${p.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none group-hover:underline">
                       {p.title}
                     </Link>
                   </h3>
-                  <div className="mt-3">
+                  <div className="mt-2">
                     <ReadsBar views={views} max={max} />
                   </div>
                 </div>

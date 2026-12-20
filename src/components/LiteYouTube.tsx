@@ -9,7 +9,18 @@ import { youtubeThumb } from '@/lib/media'
  * Leitor leve: mostra só a miniatura (≈30 KB) e carrega o iframe do YouTube (≈1 MB)
  * apenas quando o visitante carrega em "Ver". Usa youtube-nocookie.com.
  */
-export function LiteYouTube({ id, title, priority }: { id: string; title: string; priority?: boolean }) {
+export function LiteYouTube({
+  id,
+  title,
+  priority,
+  kind = 'episódio',
+}: {
+  id: string
+  title: string
+  priority?: boolean
+  /** O que o visitante vai ver: "episódio" na página do episódio, "vídeo" num vídeo dentro de um artigo. */
+  kind?: 'episódio' | 'vídeo'
+}) {
   const [playing, setPlaying] = useState(false)
   return (
     <div className="relative aspect-video w-full overflow-hidden bg-raise">
@@ -26,7 +37,7 @@ export function LiteYouTube({ id, title, priority }: { id: string; title: string
           type="button"
           onClick={() => setPlaying(true)}
           className="group absolute inset-0 h-full w-full cursor-pointer"
-          aria-label={`Ver o episódio: ${title}`}
+          aria-label={`Ver o ${kind}: ${title}`}
         >
           <Image
             src={youtubeThumb(id, 'max')}
@@ -40,7 +51,7 @@ export function LiteYouTube({ id, title, priority }: { id: string; title: string
             <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
               <path d="M7 4.5v15l13-7.5z" fill="currentColor" />
             </svg>
-            Ver episódio
+            Ver {kind}
           </span>
         </button>
       )}

@@ -81,7 +81,7 @@ const converters: JSXConvertersFunction<Node> = ({ defaultConverters }) => ({
       if (!id) return null
       return (
         <figure className="prose-figure">
-          <LiteYouTube id={id} title={caption || 'Vídeo do YouTube'} />
+          <LiteYouTube id={id} title={caption || 'Vídeo do YouTube'} kind="vídeo" />
           {caption && <figcaption>{caption}</figcaption>}
         </figure>
       )
