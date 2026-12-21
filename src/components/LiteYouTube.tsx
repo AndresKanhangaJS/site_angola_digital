@@ -41,6 +41,7 @@ export function LiteYouTube({
         >
           <Image
             src={youtubeThumb(id, 'max')}
+            unoptimized
             alt=""
             fill
             sizes="(min-width: 1024px) 60vw, 100vw"

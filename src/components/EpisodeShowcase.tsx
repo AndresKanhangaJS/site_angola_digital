@@ -81,6 +81,7 @@ export function EpisodeShowcase({ episodes }: { episodes: ShowcaseEpisode[] }) {
                 <span className="relative block aspect-video overflow-hidden">
                   <Image
                     src={youtubeThumb(e.youtubeId, 'hq')}
+                    unoptimized
                     alt=""
                     fill
                     sizes="(min-width:1024px) 12vw, (min-width:640px) 22vw, 45vw"
@@ -128,7 +129,7 @@ function RingFrame({ id }: { id: string }) {
         <rect x="78" y="46.5" width="18" height="7" rx="3.5" fill="url(#rf-pill)" />
       </svg>
       <div className="absolute top-1/2 left-1/2 aspect-video w-[80%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-md shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] ring-1 ring-white/10">
-        <Image src={youtubeThumb(id, 'max')} alt="" fill sizes="(min-width:1024px) 22vw, 80vw" className="object-cover" />
+        <Image src={youtubeThumb(id, 'max')} unoptimized alt="" fill sizes="(min-width:1024px) 22vw, 80vw" className="object-cover" />
       </div>
     </div>
   )

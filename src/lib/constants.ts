@@ -77,3 +77,6 @@ export const TOPICS = [
     text: 'Regras, dados públicos e serviços online, com a tecnologia ao serviço do cidadão.',
   },
 ] as const
+
+/** Ano de lançamento do podcast (primeiro episódio: setembro de 2026). Usado no direito de autor do rodapé. */
+export const LAUNCH_YEAR = 2026

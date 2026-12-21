@@ -407,3 +407,57 @@ a:hover > .ad-icon,
     transition: none;
   }
 }
+
+/* --- botão "Sincronizar com o YouTube" (lista de Episódios) --- */
+.ad-sync {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+.ad-sync__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 0;
+  background: #ffc23d;
+  color: #121212;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+.ad-sync__btn:hover:not(:disabled) {
+  background: #ffd36e;
+}
+.ad-sync__btn:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+.ad-sync__btn svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.ad-sync__spin {
+  animation: ad-sync-spin 900ms linear infinite;
+}
+.ad-sync__hint {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--theme-elevation-500);
+}
+.ad-sync__hint[data-kind='done'] {
+  color: #5fd3c6;
+}
+.ad-sync__hint[data-kind='error'] {
+  color: #ff8a7a;
+}
+@keyframes ad-sync-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

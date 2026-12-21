@@ -33,6 +33,7 @@ export const ptAO = {
     saveChanges: 'Guardar alterações',
   },
   general: {
+    noLabel: '—',
     backToDashboard: 'Voltar ao painel',
     createNew: 'Criar novo',
     dashboard: 'Painel',

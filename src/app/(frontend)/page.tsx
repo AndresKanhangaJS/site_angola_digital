@@ -188,6 +188,7 @@ export default async function HomePage() {
               {aboutEpisode?.youtubeId && (
                 <Image
                   src={youtubeThumb(aboutEpisode.youtubeId, 'max')}
+                  unoptimized
                   alt={`Imagem do episódio “${aboutEpisode.title}”`}
                   fill
                   sizes="(min-width:1024px) 58vw, 100vw"
