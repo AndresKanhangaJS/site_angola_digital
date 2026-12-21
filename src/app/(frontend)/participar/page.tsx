@@ -5,6 +5,7 @@ import { Arrow } from '@/components/Arrow'
 import { Steps } from '@/components/forms/FormAside'
 import { GuestForm } from '@/components/forms/GuestForm'
 import { PageHeader } from '@/components/PageHeader'
+import { turnstileSiteKey } from '@/lib/turnstile'
 
 export const metadata: Metadata = {
   title: 'Quero participar',
@@ -47,7 +48,7 @@ export default function ApplyPage() {
         </aside>
         <div className="max-w-[46rem] border-t-4 border-teal pt-8 sm:pt-10">
           <p className="mb-8 text-muted">Os campos sem a indicação «opcional» são obrigatórios.</p>
-          <GuestForm />
+          <GuestForm turnstileSiteKey={turnstileSiteKey()} />
         </div>
       </div>
     </>

@@ -1,5 +1,7 @@
 import { APIError, type Access, type CollectionConfig, type PayloadRequest } from 'payload'
 
+import { clientIpFrom } from '../lib/clientIp'
+import { rateLimit, resetRateLimit } from '../lib/rateLimit'
 import {
   adminsOrSelf,
   isEditorOrAdmin,
@@ -11,6 +13,10 @@ import {
 } from '../access'
 
 const editorsOrSelf: Access = (args) => (isEditorOrAdmin(args.req.user) ? true : adminsOrSelf(args))
+
+/** Tentativas de login por IP e janela: tem de ficar abaixo de `maxLoginAttempts` (5) da conta. */
+const LOGIN_ATTEMPTS_PER_IP = 4
+const LOGIN_WINDOW_MS = 15 * 60 * 1000
 
 const forbidden = (message: string) => new APIError(message, 403, undefined, true)
 
@@ -72,6 +78,25 @@ export const Users: CollectionConfig = {
     },
   ],
   hooks: {
+    // A conta bloqueia após 5 tentativas falhadas. Sem um limite por IP, qualquer pessoa que soubesse o email do
+    // superadmin conseguia mantê-lo bloqueado. Com 4 tentativas por IP e janela, um único IP nunca chega às 5.
+    // Contra ataques de muitos IPs, a defesa é o Cloudflare (regra de limite em /api/users/login + Access em /admin).
+    beforeOperation: [
+      ({ args, operation, req }) => {
+        if (operation === 'login') {
+          const ip = clientIpFrom((name) => req.headers.get(name))
+          if (!rateLimit(`login:${ip}`, LOGIN_ATTEMPTS_PER_IP, LOGIN_WINDOW_MS).ok) {
+            throw new APIError('Demasiadas tentativas de entrada. Tente novamente dentro de 15 minutos.', 429, undefined, true)
+          }
+        }
+        return args
+      },
+    ],
+    afterLogin: [
+      ({ req }) => {
+        resetRateLimit(`login:${clientIpFrom((name) => req.headers.get(name))}`)
+      },
+    ],
     beforeValidate: [
       // Fecha o ecrã público "criar o primeiro utilizador": sem sessão de superadmin, só o script
       // `pnpm create-superadmin` (que passa context.bootstrap) consegue criar contas.

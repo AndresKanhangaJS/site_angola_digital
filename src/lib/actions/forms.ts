@@ -2,6 +2,7 @@
 
 import { headers } from 'next/headers'
 
+import { clientIpFrom } from '../clientIp'
 import { escapeHtml } from '../escapeHtml'
 import {
   echoValues,
@@ -12,6 +13,7 @@ import {
 } from '../formSchemas'
 import { getPayloadClient } from '../payload'
 import { rateLimit } from '../rateLimit'
+import { siteUrl } from '../site'
 import { verifyTurnstile } from '../turnstile'
 
 const HOUR = 60 * 60 * 1000
@@ -19,16 +21,13 @@ const HOUR = 60 * 60 * 1000
 // para não bloquear quem se engana mas travar quem tenta inundar a base de dados.
 const ATTEMPTS = { limit: 20, windowMs: HOUR }
 const SAVES = { limit: 5, windowMs: HOUR }
+// Teto global por formulário, independente do IP: se alguém conseguir falsificar o IP, não consegue
+// inundar a base de dados nem a caixa de email da equipa.
+const GLOBAL_SAVES = { limit: 100, windowMs: HOUR }
 
 async function clientIp(): Promise<string> {
   const h = await headers()
-  // Atrás do Cloudflare, CF-Connecting-IP é o IP real do visitante.
-  return (
-    h.get('cf-connecting-ip') ||
-    h.get('x-forwarded-for')?.split(',')[0]?.trim() ||
-    h.get('x-real-ip') ||
-    'unknown'
-  )
+  return clientIpFrom((name) => h.get(name))
 }
 
 /** Verificações baratas primeiro (honeypot + limite de tentativas). Devolve erro ou null. */
@@ -63,6 +62,10 @@ function tooMany(retryAfterMs: number): FormState {
   }
 }
 
+function busy(): FormState {
+  return { status: 'error', message: 'Estamos a receber muitos envios neste momento. Tente novamente daqui a pouco.' }
+}
+
 async function notifyTeam(subject: string, rows: [string, unknown][]) {
   const to = (process.env.NOTIFY_EMAILS || '').split(',').map((s) => s.trim()).filter(Boolean)
   if (!to.length) return
@@ -70,7 +73,7 @@ async function notifyTeam(subject: string, rows: [string, unknown][]) {
   const html = `<h2>${escapeHtml(subject)}</h2><table cellpadding="6">${rows
     .filter(([, v]) => v !== undefined && v !== '' && v !== null)
     .map(([k, v]) => `<tr><th align="left" valign="top">${escapeHtml(k)}</th><td>${escapeHtml(v).replace(/\n/g, '<br>')}</td></tr>`)
-    .join('')}</table><p><a href="${escapeHtml(process.env.NEXT_PUBLIC_SERVER_URL)}/admin">Abrir o painel</a></p>`
+    .join('')}</table><p><a href="${escapeHtml(siteUrl())}/admin">Abrir o painel</a></p>`
   try {
     await payload.sendEmail({ to, subject: `[Angola Digital] ${subject}`, html })
   } catch (err) {
@@ -110,6 +113,7 @@ export async function submitTopicSuggestion(_prev: FormState, formData: FormData
   if (notHuman) return { ...notHuman, values: echoValues(formData) }
   const saves = rateLimit(`save:topic:${ip}`, SAVES.limit, SAVES.windowMs)
   if (!saves.ok) return { ...tooMany(saves.retryAfterMs), values: echoValues(formData) }
+  if (!rateLimit('save:topic:all', GLOBAL_SAVES.limit, GLOBAL_SAVES.windowMs).ok) return { ...busy(), values: echoValues(formData) }
 
   const payload = await getPayloadClient()
   try {
@@ -160,6 +164,7 @@ export async function submitGuestApplication(_prev: FormState, formData: FormDat
   if (notHuman) return { ...notHuman, values: echoValues(formData) }
   const saves = rateLimit(`save:guest:${ip}`, SAVES.limit, SAVES.windowMs)
   if (!saves.ok) return { ...tooMany(saves.retryAfterMs), values: echoValues(formData) }
+  if (!rateLimit('save:guest:all', GLOBAL_SAVES.limit, GLOBAL_SAVES.windowMs).ok) return { ...busy(), values: echoValues(formData) }
 
   const payload = await getPayloadClient()
   try {

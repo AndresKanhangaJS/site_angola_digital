@@ -6,6 +6,7 @@ import { LiteYouTube } from '@/components/LiteYouTube'
 import { RichText } from '@/components/RichText'
 import { asMedia, episodeMeta, formatDate, mediaUrl, youtubeThumb } from '@/lib/media'
 import { getEpisodeBySlug, getEpisodes } from '@/lib/queries'
+import { siteUrl } from '@/lib/site'
 
 export const dynamic = 'force-dynamic'
 
@@ -30,7 +31,7 @@ export default async function EpisodePage({ params }: Props) {
 
   const { docs } = await getEpisodes(12, 1)
   const others = docs.filter((d) => d.id !== ep.id).slice(0, 3)
-  const SITE = process.env.NEXT_PUBLIC_SERVER_URL || ''
+  const SITE = siteUrl()
 
   const jsonLd = {
     '@context': 'https://schema.org',

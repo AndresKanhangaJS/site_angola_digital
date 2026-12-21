@@ -6,6 +6,7 @@ import { Chips, Steps } from '@/components/forms/FormAside'
 import { TopicForm } from '@/components/forms/TopicForm'
 import { PageHeader } from '@/components/PageHeader'
 import { TOPICS } from '@/lib/constants'
+import { turnstileSiteKey } from '@/lib/turnstile'
 
 export const metadata: Metadata = {
   title: 'Sugerir um tema',
@@ -38,7 +39,7 @@ export default function SuggestTopicPage() {
           </div>
         </aside>
         <div className="max-w-[46rem] border-t-4 border-sun pt-8 sm:pt-10">
-          <TopicForm />
+          <TopicForm turnstileSiteKey={turnstileSiteKey()} />
         </div>
       </div>
     </>

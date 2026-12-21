@@ -9,6 +9,7 @@ import { RichText } from '@/components/RichText'
 import { ViewTracker } from '@/components/ViewTracker'
 import { asMedia, formatDate, mediaUrl, youtubeThumb } from '@/lib/media'
 import { getPostBySlug, getPosts } from '@/lib/queries'
+import { siteUrl } from '@/lib/site'
 import type { Category } from '@/payload-types'
 
 export const dynamic = 'force-dynamic'
@@ -61,7 +62,7 @@ export default async function PostPage({ params }: Props) {
   const cover = asMedia(post.coverImage)
   const categories = (post.categories ?? []).filter((c): c is Category => typeof c === 'object' && c !== null)
   const episode = post.relatedEpisode && typeof post.relatedEpisode === 'object' ? post.relatedEpisode : null
-  const SITE = process.env.NEXT_PUBLIC_SERVER_URL || ''
+  const SITE = siteUrl()
   const url = encodeURIComponent(`${SITE}/blog/${post.slug}`)
   const text = encodeURIComponent(post.title)
   const share = [

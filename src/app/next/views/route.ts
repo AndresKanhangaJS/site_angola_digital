@@ -1,6 +1,8 @@
 import { z } from 'zod'
 
+import { clientIpFrom } from '@/lib/clientIp'
 import { rateLimit } from '@/lib/rateLimit'
+import { siteUrl } from '@/lib/site'
 import { addView, isBot } from '@/lib/views'
 
 export const dynamic = 'force-dynamic'
@@ -22,15 +24,13 @@ export async function POST(req: Request) {
 
   // Só aceitamos pedidos do próprio site.
   const origin = req.headers.get('origin')
-  const site = process.env.NEXT_PUBLIC_SERVER_URL
-  if (origin && site && origin !== new URL(site).origin) return new Response(null, { status: 403 })
+  if (origin && origin !== new URL(siteUrl()).origin) return new Response(null, { status: 403 })
 
   const parsed = Body.safeParse(await req.json().catch(() => null))
   if (!parsed.success) return new Response(null, { status: 400 })
   const { type, slug } = parsed.data
 
-  const ip =
-    req.headers.get('cf-connecting-ip') || req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown'
+  const ip = clientIpFrom((name) => req.headers.get(name))
   // Muitos visitantes partilham o mesmo IP (redes móveis), por isso a chave inclui o navegador.
   const visitor = `${ip}|${ua}`
   if (!rateLimit(`views:${visitor}`, 120, HOUR).ok) return new Response(null, { status: 429 })

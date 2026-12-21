@@ -7,6 +7,9 @@ services:
     build:
       context: .
       target: runner
+      args:
+        # Fixado no build (CSP e origens das imagens, lidos pelo next.config.ts). O resto lê-se em runtime.
+        S3_PUBLIC_URL: ${S3_PUBLIC_URL:-}
     restart: unless-stopped
     env_file: .env.production
     environment:

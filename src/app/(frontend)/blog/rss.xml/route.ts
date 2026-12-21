@@ -1,10 +1,11 @@
 import { getPosts } from '@/lib/queries'
+import { siteUrl } from '@/lib/site'
 import { escapeHtml } from '@/lib/escapeHtml'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET() {
-  const SITE = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
+  const SITE = siteUrl()
   const { docs } = await getPosts(30, 1)
   const items = docs
     .map(

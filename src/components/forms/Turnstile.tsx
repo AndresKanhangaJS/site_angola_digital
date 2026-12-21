@@ -13,9 +13,11 @@ declare global {
  * Widget Cloudflare Turnstile (anti-bot sem puzzles). Injecta o campo
  * "cf-turnstile-response" no formulário; a verificação real é feita no servidor.
  * Os tokens são de uso único: \`resetKey\` muda a cada resposta do servidor e pede um token novo.
+ *
+ * A chave pública chega por propriedade, lida no servidor em runtime (ver turnstileSiteKey). Lê-la aqui com
+ * process.env.NEXT_PUBLIC_* fixava no build o valor do momento, e a imagem de produção ficava sem chave.
  */
-export function Turnstile({ resetKey }: { resetKey?: unknown }) {
-  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
+export function Turnstile({ siteKey, resetKey }: { siteKey?: string; resetKey?: unknown }) {
   useEffect(() => {
     if (resetKey) window.turnstile?.reset()
   }, [resetKey])

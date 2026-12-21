@@ -5,6 +5,7 @@ import { RevealObserver } from '@/components/RevealObserver'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
 import { getSettings } from '@/lib/queries'
+import { siteUrl } from '@/lib/site'
 
 import './globals.css'
 
@@ -12,7 +13,7 @@ import './globals.css'
 // o build não depende da base de dados e nada fica "congelado" com dados vazios.
 export const dynamic = 'force-dynamic'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
+const SITE_URL = siteUrl()
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

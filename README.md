@@ -107,8 +107,13 @@ tests/               testes unitários
   utilizadores), admin (tudo no conteúdo, sem gerir contas), editor (publica e trata submissões), autor
   (rascunhos de artigos, não publica). Não há registo público de contas. Ninguém consegue alterar os próprios
   perfis, eliminar a própria conta, nem retirar o perfil ao último super administrador.
-- **Login:** bloqueio de 15 min após 5 tentativas falhadas, sessão de 8 h e cookies `HttpOnly`/`Secure`/`SameSite`.
-  **Recomendado em produção:** proteger `/admin` também com Cloudflare Access.
+- **Login:** a conta bloqueia 15 min após 5 tentativas falhadas, sessão de 8 h e cookies `HttpOnly`/`Secure`/`SameSite`.
+  Cada IP só pode fazer 4 tentativas de entrada por 15 min (devolve 429), por isso uma só pessoa não consegue manter
+  uma conta bloqueada. Contra ataques vindos de muitos IPs, a defesa é o Cloudflare: **recomendado em produção**
+  proteger `/admin` com Cloudflare Access e criar uma regra de limite de pedidos para `/api/users/login`.
+- **IP do visitante:** lê-se `CF-Connecting-IP` (o Cloudflare escreve-o sempre) e, na falta dele, o ÚLTIMO valor de
+  `X-Forwarded-For` (o que o nosso proxy acrescentou). Só é de confiança se a app **só aceitar tráfego do Cloudflare/proxy**
+  (a porta fica em `127.0.0.1`; não a abra à internet). Além do limite por IP há um teto global por formulário.
 - **Formulários:**
   - Nunca criam dados pela API REST pública (`create: nobody`). Passam por server actions que fazem,
     por esta ordem: honeypot, limite de tentativas, validação Zod, Turnstile (o token é de uso único, por
@@ -126,6 +131,15 @@ tests/               testes unitários
 cp .env.example .env.production   # preencher TODOS os valores (S3/R2, SMTP, Turnstile reais, URLs)
 docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
 ```
+
+- **Verificação no arranque:** em produção a app **recusa arrancar** se `SITE_URL` não for um endereço `https` público,
+  se o `PAYLOAD_SECRET`/`REVALIDATE_SECRET` forem curtos, se faltarem as chaves do Turnstile ou se forem as chaves de
+  TESTE do `.env.example`. A mensagem diz o que corrigir. Para experimentar a imagem de produção em localhost, use
+  `ALLOW_INSECURE_ENV=1`.
+- **O que é lido quando:** `SITE_URL` e `TURNSTILE_SITE_KEY` lêem-se em **runtime** (basta mudar o `.env.production` e reiniciar).
+  Já `S3_PUBLIC_URL` entra na CSP e nas origens das imagens, que o Next fixa no **build**; o `docker-compose.prod.yml`
+  passa-o como argumento, por isso mude-o e reconstrua com `--build`.
+- Não use variáveis `NEXT_PUBLIC_*` para valores de produção: o Next substitui-as pelo valor que tinham no build.
 
 - A imagem `runner` corre como utilizador sem privilégios, com sistema de ficheiros só de leitura e healthcheck em `/healthz`.
 - As migrações correm automaticamente no arranque (`prodMigrations`).

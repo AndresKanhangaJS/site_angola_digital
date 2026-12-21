@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 
 import { getEpisodes, getEvents, getPosts } from '@/lib/queries'
+import { siteUrl } from '@/lib/site'
 
 export const dynamic = 'force-dynamic'
 
@@ -9,7 +10,7 @@ const latest = (docs: { updatedAt: string }[]) =>
   docs.reduce<string | undefined>((max, d) => (!max || d.updatedAt > max ? d.updatedAt : max), undefined)
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const SITE = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
+  const SITE = siteUrl()
   const [episodes, posts, events] = await Promise.all([getEpisodes(500, 1), getPosts(500, 1), getEvents()])
   const allEvents = [...events.upcoming, ...events.past]
 

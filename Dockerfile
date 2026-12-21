@@ -52,6 +52,11 @@ COPY . .
 ENV PAYLOAD_SECRET=build-time-placeholder \
     DATABASE_URL=postgres://build:build@localhost:5432/build \
     NEXT_BUILD=1
+# ATENÇÃO: o que é lido pelo next.config.ts (cabeçalhos CSP e origens das imagens) fica fixado no build.
+# S3_PUBLIC_URL tem de ser passado aqui (docker-compose.prod.yml já o faz). O endereço do site e a chave do
+# Turnstile NÃO precisam: são lidos em runtime (SITE_URL e TURNSTILE_SITE_KEY).
+ARG S3_PUBLIC_URL=""
+ENV S3_PUBLIC_URL=${S3_PUBLIC_URL}
 RUN pnpm run build
 
 # ---------------------------------------------------------------------------

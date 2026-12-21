@@ -28,6 +28,11 @@ export function rateLimit(key: string, limit: number, windowMs: number, now = Da
   return { ok: true as const, remaining: limit - bucket.hits.length }
 }
 
+/** Apaga o contador de uma chave (ex.: depois de um login bem-sucedido). */
+export function resetRateLimit(key: string) {
+  buckets.delete(key)
+}
+
 export function __resetRateLimit() {
   buckets.clear()
 }

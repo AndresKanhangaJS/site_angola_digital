@@ -14,7 +14,7 @@ import { Turnstile } from './Turnstile'
 
 const initial: FormState = { status: 'idle' }
 
-export function GuestForm() {
+export function GuestForm({ turnstileSiteKey }: { turnstileSiteKey?: string }) {
   const [state, action, pending] = useActionState(submitGuestApplication, initial)
   const e = state.fieldErrors ?? {}
   const v = state.values ?? {}
@@ -147,7 +147,7 @@ export function GuestForm() {
 
       <div className="space-y-7">
         <Consent error={e.consent} />
-        <Turnstile resetKey={state} />
+        <Turnstile siteKey={turnstileSiteKey} resetKey={state} />
         <button type="submit" className="btn group w-full sm:w-auto" disabled={pending} aria-disabled={pending}>
           {pending ? 'A enviar' : <>Enviar candidatura <Arrow /></>}
         </button>

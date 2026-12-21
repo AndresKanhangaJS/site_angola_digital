@@ -12,7 +12,7 @@ import { Turnstile } from './Turnstile'
 
 const initial: FormState = { status: 'idle' }
 
-export function TopicForm() {
+export function TopicForm({ turnstileSiteKey }: { turnstileSiteKey?: string }) {
   const [state, action, pending] = useActionState(submitTopicSuggestion, initial)
   const e = state.fieldErrors ?? {}
   const v = state.values ?? {}
@@ -64,7 +64,7 @@ export function TopicForm() {
         />
       </div>
       <Consent error={e.consent} />
-      <Turnstile resetKey={state} />
+      <Turnstile siteKey={turnstileSiteKey} resetKey={state} />
       <button type="submit" className="btn group w-full sm:w-auto" disabled={pending} aria-disabled={pending}>
         {pending ? 'A enviar' : <>Enviar sugestão <Arrow /></>}
       </button>

@@ -67,6 +67,11 @@
       "esbuild",
       "unrs-resolver",
       "@tailwindcss/oxide"
-    ]
+    ],
+    "overrides": {
+      "happy-dom": ">=21.0.4",
+      "dompurify": ">=3.5.0",
+      "@esbuild-kit/core-utils>esbuild": "0.25.12"
+    }
   }
 }
