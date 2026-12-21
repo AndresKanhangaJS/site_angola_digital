@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useActionState, useState } from 'react'
 
 import { submitGuestApplication } from '@/lib/actions/forms'
@@ -7,7 +8,8 @@ import { EXPERTISE_AREAS } from '@/lib/constants'
 import type { FormState } from '@/lib/formSchemas'
 
 import { Consent, Field, Honeypot } from './Field'
-import { FormStatus } from './FormStatus'
+import { Arrow } from '../Arrow'
+import { FormStatus, FormSuccess } from './FormStatus'
 import { Turnstile } from './Turnstile'
 
 const initial: FormState = { status: 'idle' }
@@ -21,16 +23,27 @@ export function GuestForm() {
   const [links, setLinks] = useState<string[]>(initialLinks)
 
   if (state.status === 'success') {
-    return <FormStatus state={state} />
+    return (
+      <FormSuccess message={state.message}>
+        <Link href="/" className="link font-medium">
+          Voltar ao início
+        </Link>
+      </FormSuccess>
+    )
   }
 
   return (
-    <form action={action} className="relative space-y-12" noValidate>
+    <form action={action} className="relative space-y-10" noValidate>
       <FormStatus state={state} />
       <Honeypot />
 
       <fieldset className="space-y-7">
-        <legend className="mb-6 font-display text-[1.9rem] leading-none">Quem é</legend>
+        <legend className="mb-6 p-0">
+          <span className="flex items-center gap-3 font-display text-[1.9rem] leading-none">
+            <span aria-hidden="true" className="grid h-9 w-9 place-items-center bg-sun text-xl text-on-sun">1</span>
+            Quem é
+          </span>
+        </legend>
         <Field name="fullName" label="Nome completo" required autoComplete="name" maxLength={120} defaultValue={v.fullName} error={e.fullName} />
         <div className="grid gap-7 sm:grid-cols-2">
           <Field name="email" type="email" label="Email" required autoComplete="email" maxLength={254} defaultValue={v.email} error={e.email} />
@@ -43,8 +56,15 @@ export function GuestForm() {
         <Field name="location" label="Cidade e país" maxLength={120} defaultValue={v.location} error={e.location} />
       </fieldset>
 
+      <div aria-hidden="true" className="border-t border-white/10" />
+
       <fieldset className="space-y-7">
-        <legend className="mb-6 font-display text-[1.9rem] leading-none">O que traz à conversa</legend>
+        <legend className="mb-6 p-0">
+          <span className="flex items-center gap-3 font-display text-[1.9rem] leading-none">
+            <span aria-hidden="true" className="grid h-9 w-9 place-items-center bg-teal text-xl text-ground">2</span>
+            O que traz à conversa
+          </span>
+        </legend>
         <div className="field">
           <label htmlFor="expertiseArea">Área de actuação</label>
           <select
@@ -123,11 +143,13 @@ export function GuestForm() {
         </label>
       </fieldset>
 
+      <div aria-hidden="true" className="border-t border-white/10" />
+
       <div className="space-y-7">
         <Consent error={e.consent} />
         <Turnstile resetKey={state} />
-        <button type="submit" className="btn w-full sm:w-auto" disabled={pending} aria-disabled={pending}>
-          {pending ? 'A enviar' : 'Enviar candidatura'}
+        <button type="submit" className="btn group w-full sm:w-auto" disabled={pending} aria-disabled={pending}>
+          {pending ? 'A enviar' : <>Enviar candidatura <Arrow /></>}
         </button>
       </div>
     </form>

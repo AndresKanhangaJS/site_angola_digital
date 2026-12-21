@@ -6,7 +6,8 @@ import { submitTopicSuggestion } from '@/lib/actions/forms'
 import type { FormState } from '@/lib/formSchemas'
 
 import { Consent, Field, Honeypot } from './Field'
-import { FormStatus } from './FormStatus'
+import { Arrow } from '../Arrow'
+import { FormStatus, FormSuccess } from './FormStatus'
 import { Turnstile } from './Turnstile'
 
 const initial: FormState = { status: 'idle' }
@@ -18,12 +19,11 @@ export function TopicForm() {
 
   if (state.status === 'success') {
     return (
-      <div className="space-y-6">
-        <FormStatus state={state} />
-        <a href="/sugerir-tema" className="link">
+      <FormSuccess message={state.message}>
+        <a href="/sugerir-tema" className="link font-medium">
           Sugerir outro tema
         </a>
-      </div>
+      </FormSuccess>
     )
   }
 
@@ -38,7 +38,7 @@ export function TopicForm() {
         label="Porquê este tema?"
         required
         maxLength={2000}
-        hint="O que gostaria de ouvir, que perguntas fazer, porque importa para Angola."
+        hint="O que gostaria de ver discutido, que perguntas fazer, porque importa para Angola."
         defaultValue={v.description}
         error={e.description}
       />
@@ -65,8 +65,8 @@ export function TopicForm() {
       </div>
       <Consent error={e.consent} />
       <Turnstile resetKey={state} />
-      <button type="submit" className="btn w-full sm:w-auto" disabled={pending} aria-disabled={pending}>
-        {pending ? 'A enviar' : 'Enviar sugestão'}
+      <button type="submit" className="btn group w-full sm:w-auto" disabled={pending} aria-disabled={pending}>
+        {pending ? 'A enviar' : <>Enviar sugestão <Arrow /></>}
       </button>
     </form>
   )
