@@ -19,6 +19,8 @@ import { TopicSuggestions } from './collections/TopicSuggestions'
 import { Users } from './collections/Users'
 import { editor } from './fields/editor'
 import { SiteSettings } from './globals/SiteSettings'
+import { assertProductionEnv } from './lib/env'
+import { siteUrl } from './lib/site'
 import { syncEpisodesFromYouTube } from './lib/syncEpisodes'
 import { migrations } from './migrations'
 import { ptAO } from './i18n/ptAO'
@@ -26,12 +28,15 @@ import { ptAO } from './i18n/ptAO'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
-const serverURL = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
+const serverURL = siteUrl()
 const useS3 = Boolean(process.env.S3_BUCKET)
 
 if (!process.env.PAYLOAD_SECRET) {
   throw new Error('PAYLOAD_SECRET não está definido. Veja .env.example.')
 }
+
+// Em produção, recusa arrancar com segredos fracos, endereço de teste ou anti-spam desligado.
+assertProductionEnv()
 
 export default buildConfig({
   serverURL,

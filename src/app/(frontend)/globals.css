@@ -137,6 +137,44 @@
     font-size: var(--step-lead);
     line-height: 1.35;
   }
+  /* título da abertura da página inicial: um degrau abaixo de .t-display para caber no primeiro ecrã */
+  .t-hero {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 1.3rem + 5.4vw, 5.75rem);
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+  }
+  /* título de páginas de listas (Parceiros, Equipa, Eventos): entre .t-head e .t-display */
+  .t-page {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 1.6rem + 4vw, 4.75rem);
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+  }
+  /* título de secção da página inicial: mais contido que .t-head */
+  .t-sec {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 1.3rem + 2.2vw, 3rem);
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+  }
+  /* etiqueta pequena com um quadrado da cor da marca */
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: var(--step-small);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  .eyebrow::before {
+    content: '';
+    width: 0.65rem;
+    height: 0.65rem;
+    background: var(--eyebrow, var(--color-sun));
+  }
   .t-small {
     font-size: var(--step-small);
     line-height: 1.45;
@@ -234,6 +272,54 @@
   /* texto rico (artigos / notas) */
   .prose-ad {
     max-width: 40rem;
+  }
+  /* texto do artigo: um pouco maior e com mais ar, para ler com calma */
+  .prose-ad.prose-article {
+    max-width: 42rem;
+    font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+    line-height: 1.65;
+  }
+  .prose-ad.prose-article > * + * {
+    margin-top: 1.25em;
+  }
+  .prose-ad.prose-article h2 {
+    margin-top: 2.2em;
+    line-height: 1.02;
+  }
+  .prose-ad.prose-article h2::before {
+    content: '';
+    display: block;
+    width: 2.5rem;
+    height: 4px;
+    margin-bottom: 0.7em;
+    background: var(--color-sun);
+  }
+  .prose-ad.prose-article > h2:first-child {
+    margin-top: 0;
+  }
+
+  /* barra de progresso da leitura, ligada ao scroll da página */
+  .read-progress {
+    display: none;
+  }
+  @supports (animation-timeline: scroll()) {
+    .read-progress {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 60;
+      height: 3px;
+      background: var(--color-sun);
+      transform-origin: left;
+      transform: scaleX(0);
+      animation: read-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .read-progress {
+        display: none;
+      }
+    }
   }
   .prose-ad > * + * {
     margin-top: 1.1em;
@@ -377,7 +463,8 @@
       transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
     transition-delay: calc(var(--i, 0) * 80ms);
   }
-  .js .reveal.is-in {
+  .js .reveal.is-in,
+  .js.reveal-all .reveal {
     opacity: 1;
     transform: none;
   }
@@ -426,8 +513,14 @@
 }
 
 /* --- faixa de temas --- */
+.marquee {
+  /* as pontas esbatem-se em vez de cortar a seco */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
 .marquee-track {
-  animation: marquee 45s linear infinite;
+  animation: marquee 55s linear infinite;
+  will-change: transform;
 }
 .marquee:hover .marquee-track,
 .marquee:focus-within .marquee-track {
@@ -559,5 +652,11 @@ a:focus-visible .logo-spin {
   .lift:hover,
   .lift:focus-visible {
     transform: none;
+  }
+}
+
+@keyframes read-progress {
+  to {
+    transform: scaleX(1);
   }
 }

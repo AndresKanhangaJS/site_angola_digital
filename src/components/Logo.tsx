@@ -1,52 +1,37 @@
-import { useId } from 'react'
+import Image from 'next/image'
 
 /**
- * Marca do Angola Digital (o anel), redesenhada em SVG a partir do logótipo.
- * Substituir pelo ficheiro original assim que estiver disponível.
+ * Marca do Angola Digital em uma só cor (herda `color`), com a geometria do ficheiro oficial
+ * (kit de marca, logo-icone-*.svg): branca em fundo escuro, preta em fundo claro ou amarelo.
+ * O viewBox é a área útil do desenho (709 x 660), sem a margem do ficheiro original.
+ * A versão a cores não se usa aqui: o arco inferior termina quase preto e desaparece em fundo escuro.
  */
 export function LogoMark({ className, title = 'Angola Digital' }: { className?: string; title?: string }) {
-  const id = useId().replace(/:/g, '')
   return (
-    <svg viewBox="0 0 100 100" className={className} role="img" aria-label={title}>
-      <defs>
-        <linearGradient id={`${id}-warm`} x1="15" y1="0" x2="85" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#FFC93C" />
-          <stop offset="0.55" stopColor="#F7931E" />
-          <stop offset="1" stopColor="#E5352B" />
-        </linearGradient>
-        <linearGradient id={`${id}-teal`} x1="20" y1="60" x2="70" y2="80" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#1CC8B4" />
-          <stop offset="1" stopColor="#0B2F38" />
-        </linearGradient>
-        <linearGradient id={`${id}-pill`} x1="70" y1="0" x2="94" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#9B3BE0" />
-          <stop offset="1" stopColor="#3D9BFF" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M20.1 52.6 A30 30 0 1 1 80 50"
-        fill="none"
-        stroke={`url(#${id}-warm)`}
-        strokeWidth="13"
-        strokeLinecap="round"
-      />
-      <path
-        d="M25.4 67.2 A30 30 0 0 0 65 76"
-        fill="none"
-        stroke={`url(#${id}-teal)`}
-        strokeWidth="13"
-        strokeLinecap="round"
-      />
-      <rect x="70" y="44" width="24" height="12" rx="6" fill={`url(#${id}-pill)`} />
+    <svg viewBox="71 70 709 660" className={className} role="img" aria-label={title} aria-hidden={title ? undefined : true}>
+      <path d="M141 377.3A260 260 0 0 1 644.3 311.1" fill="none" stroke="currentColor" strokeWidth="140" strokeLinecap="round" />
+      <path d="M644.3 488.9A260 260 0 0 1 187 549.1" fill="none" stroke="currentColor" strokeWidth="140" strokeLinecap="round" />
+      <rect x="558" y="345" width="222" height="110" rx="55" fill="currentColor" />
     </svg>
   )
 }
 
-export function Wordmark({ className }: { className?: string }) {
+/**
+ * Logótipo horizontal oficial. `onLight` escolhe a versão a cores (fundo claro); por omissão a branca
+ * (fundo escuro). Ficheiros derivados do kit por scripts/build-brand-assets.mjs (cerca de 6 KB, 342x120,
+ * para ecrãs 3x). O texto "ANGOLA DIGITAL" do SVG do kit é texto (Poppins), não curvas; por isso usa-se a
+ * imagem e não o SVG, para o desenho não mudar em aparelhos sem essa letra.
+ */
+export function Wordmark({ className, onLight = false }: { className?: string; onLight?: boolean }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className ?? ''}`}>
-      <LogoMark className="logo-spin h-8 w-8 shrink-0" title="" />
-      <span className="text-[1.0625rem] font-medium tracking-[-0.01em]">Angola Digital</span>
-    </span>
+    <Image
+      src={onLight ? '/brand/logo-horizontal-cor.webp' : '/brand/logo-horizontal-branco.webp'}
+      alt=""
+      width={342}
+      height={120}
+      priority={!onLight}
+      unoptimized
+      className={`w-auto ${className ?? 'h-10 md:h-12'}`}
+    />
   )
 }

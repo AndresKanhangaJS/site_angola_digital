@@ -1,5 +1,10 @@
 import 'server-only'
 
+/** Chave pública do Turnstile, lida em runtime (o servidor entrega-a ao formulário por propriedade). */
+export function turnstileSiteKey(): string {
+  return process.env.TURNSTILE_SITE_KEY || process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || ''
+}
+
 /** Valida o token do Cloudflare Turnstile no servidor. */
 export async function verifyTurnstile(token: string | null | undefined, ip?: string): Promise<boolean> {
   const secret = process.env.TURNSTILE_SECRET_KEY

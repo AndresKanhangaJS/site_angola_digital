@@ -7,6 +7,7 @@ import { RichText } from '@/components/RichText'
 import { ViewTracker } from '@/components/ViewTracker'
 import { asMedia, formatDateTime, isFuture, mediaUrl } from '@/lib/media'
 import { getEventBySlug } from '@/lib/queries'
+import { siteUrl } from '@/lib/site'
 
 export const dynamic = 'force-dynamic'
 
@@ -32,7 +33,7 @@ export default async function EventPage({ params }: Props) {
   const cover = asMedia(ev.coverImage)
   const photos = (ev.gallery ?? []).map(asMedia).filter((m): m is NonNullable<typeof m> => Boolean(m))
   const upcoming = isFuture(ev.startsAt)
-  const SITE = process.env.NEXT_PUBLIC_SERVER_URL || ''
+  const SITE = siteUrl()
 
   const jsonLd = {
     '@context': 'https://schema.org',

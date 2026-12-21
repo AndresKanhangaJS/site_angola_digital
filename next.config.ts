@@ -59,6 +59,12 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },
+      // Marca e tipos de letra são ficheiros estáticos que quase nunca mudam: o navegador guarda-os uma
+      // semana (e serve a cópia antiga enquanto confirma a nova), em vez de os rever a cada visita.
+      ...['/brand/:path*', '/fonts/:path*', '/icon.svg'].map((source) => ({
+        source,
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }],
+      })),
       // CSP apenas no site público; o painel /admin do Payload tem requisitos próprios.
       { source: '/((?!admin|api).*)', headers: [{ key: 'Content-Security-Policy', value: csp }] },
     ]

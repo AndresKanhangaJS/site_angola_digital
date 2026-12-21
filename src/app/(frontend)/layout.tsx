@@ -5,6 +5,7 @@ import { RevealObserver } from '@/components/RevealObserver'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SiteHeader } from '@/components/SiteHeader'
 import { getSettings } from '@/lib/queries'
+import { siteUrl } from '@/lib/site'
 
 import './globals.css'
 
@@ -12,7 +13,7 @@ import './globals.css'
 // o build não depende da base de dados e nada fica "congelado" com dados vazios.
 export const dynamic = 'force-dynamic'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
+const SITE_URL = siteUrl()
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -25,7 +26,15 @@ export const metadata: Metadata = {
   openGraph: { type: 'website', locale: 'pt_AO', siteName: 'Angola Digital' },
   twitter: { card: 'summary_large_image' },
   alternates: { types: { 'application/rss+xml': '/blog/rss.xml' } },
-  icons: { icon: '/icon.svg' },
+  // SVG para navegadores modernos; PNG para os que não o aceitam; ícone do ecrã inicial do iOS.
+  icons: {
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/brand/favicon-32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/brand/favicon-48.png', sizes: '48x48', type: 'image/png' },
+    ],
+    apple: [{ url: '/brand/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
 }
 
 export const viewport: Viewport = { themeColor: '#121212', colorScheme: 'dark' }
@@ -35,9 +44,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="pt-AO" suppressHydrationWarning>
       <head>
-        {/* Marca o documento como "com JS" antes da pintura, para as entradas animadas. */}
+        {/* Marca o documento como "com JS" antes da pintura, para as entradas animadas.
+            Salvaguarda: se o JS demorar mais de 2,5 s a arrancar (rede lenta, telemóvel fraco, modo de
+            desenvolvimento), o RevealObserver ainda não correu e o conteúdo abaixo do ecrã ficaria
+            invisível. Passado esse tempo mostra-se tudo (só muda a classe do <html>). */}
         <script
-          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.classList.add('js');setTimeout(function(){window.__revealReady||document.documentElement.classList.add('reveal-all')},2500)",
+          }}
         />
       </head>
       <body className="flex min-h-svh flex-col">

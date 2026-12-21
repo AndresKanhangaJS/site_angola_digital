@@ -15,8 +15,9 @@ export const Episodes: CollectionConfig = {
   labels: { singular: 'Episódio', plural: 'Episódios' },
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['episodeNumber', 'title', '_status', 'publishedAt'],
+    defaultColumns: ['title', 'episodeNumber', '_status', 'publishedAt'],
     group: 'Podcast',
+    components: { beforeListTable: ['@/components/admin/SyncYouTube'] },
   },
   defaultSort: '-publishedAt',
   versions: { drafts: true, maxPerDoc: 20 },
