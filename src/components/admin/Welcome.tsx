@@ -91,7 +91,7 @@ export default async function Welcome(props: Props) {
       {pendingDeletion > 0 && (
         <p className="ad-notice" role="status">
           <strong>
-            {pendingDeletion === 1 ? '1 registo vai' : `${fmt(pendingDeletion)} registos vão`} ser apagados
+            {pendingDeletion === 1 ? '1 registo vai ser apagado' : `${fmt(pendingDeletion)} registos vão ser apagados`}
           </strong>{' '}
           dentro de {retention.warnDays} dias (limpeza automática de dados).{' '}
           <Link href={`${ADMIN}/topic-suggestions?where[retentionWarnedAt][exists]=true`}>Ver sugestões</Link> ·{' '}

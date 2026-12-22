@@ -41,7 +41,7 @@ export const submissionWorkflowFields: Field[] = [
     // Só informativo: diz o que vai acontecer a este registo, conforme as Definições do site.
     name: 'retentionInfo',
     label: 'Conservação dos dados',
-    type: 'text',
+    type: 'textarea',
     virtual: true,
     admin: { position: 'sidebar', readOnly: true },
     hooks: {
