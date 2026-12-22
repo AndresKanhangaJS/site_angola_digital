@@ -6,6 +6,7 @@ import { submitTopicSuggestion } from '@/lib/actions/forms'
 import type { FormState } from '@/lib/formSchemas'
 
 import { Consent, Field, Honeypot } from './Field'
+import { FocusOnError } from './FocusOnError'
 import { Arrow } from '../Arrow'
 import { FormStatus, FormSuccess } from './FormStatus'
 import { Turnstile } from './Turnstile'
@@ -30,6 +31,7 @@ export function TopicForm({ turnstileSiteKey }: { turnstileSiteKey?: string }) {
   return (
     <form action={action} className="relative space-y-7" noValidate>
       <FormStatus state={state} />
+      <FocusOnError state={state} />
       <Honeypot />
       <Field name="topic" label="Que tema devíamos discutir?" required maxLength={160} defaultValue={v.topic} error={e.topic} />
       <Field

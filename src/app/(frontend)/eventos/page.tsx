@@ -48,21 +48,21 @@ export default async function EventsPage() {
                   <article className="grid h-full grid-cols-[auto_1fr] gap-x-5 bg-ink p-5">
                     {/* bloco de data: dia grande, mês por baixo */}
                     <time dateTime={e.startsAt} className="flex h-[4.75rem] w-[4.75rem] flex-col items-center justify-center bg-ground leading-none text-ink">
-                      <span className="font-display text-[2rem]">{dayOf(e.startsAt)}</span>
+                      <span className="font-display text-num">{dayOf(e.startsAt)}</span>
                       <span className="mt-1 text-xs font-medium tracking-wider uppercase">{monthOf(e.startsAt)}</span>
                     </time>
                     <div className="min-w-0">
                       <p className="t-small font-medium">
                         {timeOf(e.startsAt)} · {e.isOnline ? 'Online' : e.location || 'Local a anunciar'}
                       </p>
-                      <h3 className="mt-1 text-[clamp(1.35rem,1.2rem+0.6vw,1.7rem)] leading-[1.05]">
+                      <h3 className="mt-1 text-card-lg leading-[1.05]">
                         <Link href={`/eventos/${e.slug}`} className="hover:underline">
                           {e.title}
                         </Link>
                       </h3>
-                      <p className="mt-2 line-clamp-2 text-[0.95rem] leading-snug text-[#4a4741]">{e.summary}</p>
+                      <p className="mt-2 line-clamp-2 text-body-sm leading-snug text-paper-muted">{e.summary}</p>
                       {e.registrationUrl && (
-                        <a className="btn mt-4 min-h-10 bg-ground px-4 text-ink hover:bg-[#2a2a2a]" href={e.registrationUrl} target="_blank" rel="noopener noreferrer">
+                        <a className="btn btn-dark btn-sm mt-4" href={e.registrationUrl} target="_blank" rel="noopener noreferrer">
                           Inscrever-me
                         </a>
                       )}
@@ -94,7 +94,7 @@ function PastEvent({ event, i }: { event: Event; i: number }) {
   const photos = event.gallery?.length ?? 0
   return (
     <li className="reveal" style={{ '--i': i % 4 } as React.CSSProperties}>
-      <article className="lift group relative flex h-full flex-col overflow-hidden bg-raise has-[a:focus-visible]:outline has-[a:focus-visible]:outline-[3px] has-[a:focus-visible]:outline-sun">
+      <article className="lift group relative flex h-full flex-col overflow-hidden bg-raise card-focus">
         <div className="relative aspect-[16/9] overflow-hidden bg-raise-2">
           {cover && (
             <Image src={mediaUrl(cover, 'card') || ''} alt={cover.alt} fill sizes="(min-width:1024px) 25vw, (min-width:640px) 50vw, 100vw" className="drift object-cover" />
@@ -108,12 +108,12 @@ function PastEvent({ event, i }: { event: Event; i: number }) {
             {formatDate(event.startsAt)}
             {event.location && !event.isOnline ? `, em ${event.location}` : ''}
           </p>
-          <h3 className="mt-1.5 line-clamp-2 text-[clamp(1.2rem,1.1rem+0.4vw,1.4rem)] leading-[1.08]">
+          <h3 className="mt-1.5 line-clamp-2 text-card leading-[1.08]">
             <Link href={`/eventos/${event.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none">
               {event.title}
             </Link>
           </h3>
-          <span className="mt-auto flex items-center gap-2 pt-4 text-[0.95rem] font-medium text-sun">
+          <span className="mt-auto flex items-center gap-2 pt-4 text-body-sm font-medium text-sun">
             Ver galeria <Arrow />
           </span>
         </div>

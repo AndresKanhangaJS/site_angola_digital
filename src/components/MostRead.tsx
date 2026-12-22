@@ -29,7 +29,7 @@ function Tag({ post }: { post: Item }) {
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
       {category && <span className={`px-2 py-0.5 text-sm font-medium ${tone.tag}`}>{category.title}</span>}
-      <span className="t-small opacity-80">{formatDate(post.publishedAt)}</span>
+      <span className="t-small opacity-90">{formatDate(post.publishedAt)}</span>
     </div>
   )
 }
@@ -41,8 +41,7 @@ function Tag({ post }: { post: Item }) {
 export function MostRead({ posts }: { posts: Item[] }) {
   if (posts.length === 0) return null
   const max = Math.max(1, ...posts.map((p) => p.views ?? 0))
-  const focus =
-    'has-[a:focus-visible]:outline has-[a:focus-visible]:outline-[3px] has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ground'
+  const focus = 'card-focus-dark'
 
   return (
     <section aria-labelledby="h-mais-lidos" className="bg-ember py-12 text-ground md:py-16">
@@ -81,7 +80,7 @@ export function MostRead({ posts }: { posts: Item[] }) {
                     </span>
                     <div className="flex min-w-0 flex-1 flex-col">
                       <Tag post={p} />
-                      <h3 className="mt-2 text-[clamp(1.4rem,1.2rem+0.9vw,2rem)] leading-[1.05]">
+                      <h3 className="mt-2 text-card-lg leading-[1.05]">
                         <Link href={`/blog/${p.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none">
                           {p.title}
                         </Link>
@@ -106,7 +105,7 @@ export function MostRead({ posts }: { posts: Item[] }) {
                 </span>
                 <div className="min-w-0">
                   <Tag post={p} />
-                  <h3 className="mt-1.5 text-[clamp(1.1rem,1rem+0.4vw,1.3rem)] leading-[1.1]">
+                  <h3 className="mt-1.5 text-card leading-[1.1]">
                     <Link href={`/blog/${p.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none group-hover:underline">
                       {p.title}
                     </Link>

@@ -39,14 +39,14 @@ export default async function EpisodesPage() {
               <p className="eyebrow" style={{ '--eyebrow': 'var(--color-flame)' } as React.CSSProperties}>
                 Mais recente{latest.episodeNumber ? ` · episódio ${latest.episodeNumber}` : ''}
               </p>
-              <h2 className="text-[clamp(1.6rem,1.2rem+1.3vw,2.4rem)] leading-[1.05]">
+              <h2 className="text-feature leading-[1.05]">
                 <Link href={`/episodios/${latest.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none">
                   {latest.title}
                 </Link>
               </h2>
               <p className="line-clamp-3 max-w-[56ch] text-muted">{latest.summary}</p>
               <p className="t-small text-muted">{formatDate(latest.publishedAt)}</p>
-              <span className="btn mt-2 self-start group-hover:bg-[#ffd36e]">
+              <span className="btn mt-2 self-start group-hover:bg-sun-hi">
                 Ver episódio <Arrow />
               </span>
             </div>
@@ -56,7 +56,7 @@ export default async function EpisodesPage() {
             <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {rest.map((ep, i) => (
                 <li key={ep.id} className="reveal" style={{ '--i': i % 4 } as React.CSSProperties}>
-                  <article className="lift group relative flex h-full flex-col bg-raise has-[a:focus-visible]:outline has-[a:focus-visible]:outline-[3px] has-[a:focus-visible]:outline-sun">
+                  <article className="lift group relative flex h-full flex-col bg-raise card-focus">
                     <div className="relative aspect-video overflow-hidden bg-raise-2">
                       <EpisodeImage ep={ep} sizes="(min-width:1280px) 25vw, (min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" />
                       {ep.episodeNumber ? (
@@ -87,8 +87,8 @@ export default async function EpisodesPage() {
                 </svg>
               </span>
               <div>
-                <p className="font-display text-[1.5rem] leading-none">Há mais episódios no nosso canal do YouTube</p>
-                <p className="mt-1.5 text-[0.95rem] text-muted">Veja a lista completa, os cortes e subscreva para não perder o próximo.</p>
+                <p className="font-display text-card leading-none">Há mais episódios no nosso canal do YouTube</p>
+                <p className="mt-1.5 text-body-sm text-muted">Veja a lista completa, os cortes e subscreva para não perder o próximo.</p>
               </div>
             </div>
             <a href={youtube} target="_blank" rel="noopener noreferrer" className="btn btn-ghost group shrink-0">

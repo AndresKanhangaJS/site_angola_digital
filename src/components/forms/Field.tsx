@@ -88,14 +88,14 @@ export function Consent({ error }: { error?: string }) {
         />
         <span>
           Aceito que o Angola Digital guarde estes dados para analisar o meu pedido, conforme a{' '}
-          <a href="/privacidade" className="link" target="_blank">
-            política de privacidade
+          <a href="/privacidade" className="link" target="_blank" rel="noopener noreferrer">
+            política de privacidade<span className="sr-only"> (abre num novo separador)</span>
           </a>
           .
         </span>
       </label>
       {error && (
-        <p id={`${id}-err`} className="mt-2 text-sm text-[#ff8a75]">
+        <p id={`${id}-err`} className="mt-2 text-sm text-error">
           {error}
         </p>
       )}

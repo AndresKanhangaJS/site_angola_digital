@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { admins, editors, nobody } from '../access'
 import { submissionWorkflowFields } from '../fields/submissionWorkflow'
+import { resetWarningWhenHoldRemoved } from '../lib/retention'
 import { EXPERTISE_AREAS } from '../lib/constants'
 
 /** Candidaturas de oradores / convidados para participar no podcast. */
@@ -53,4 +54,7 @@ export const GuestApplications: CollectionConfig = {
     { name: 'previousExperience', label: 'Já participou em podcasts ou palestras', type: 'checkbox' },
     ...submissionWorkflowFields,
   ],
+  hooks: {
+    beforeChange: [({ data, originalDoc }) => resetWarningWhenHoldRemoved(data, originalDoc)],
+  },
 }

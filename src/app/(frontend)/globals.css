@@ -46,6 +46,29 @@
 
   /* tinta sobre blocos claros */
   --color-on-sun: #121212;
+
+  /* variações usadas em blocos e estados: nomeadas aqui para não haver hexadecimais soltos nas páginas */
+  --color-raise-3: #333; /* estado :hover sobre --raise-2 */
+  --color-sun-hi: #ffd36e; /* estado :hover do botão principal */
+  --color-teal-mid: #135f61; /* blocos secundários, entre teal e deep-teal */
+  --color-teal-mid-2: #1a7471;
+  --color-volt-deep: #4a3bd6; /* volt com contraste AA para texto claro */
+  --color-flame-deep: #c8321f; /* flame com contraste AA para texto claro */
+  --color-paper: #e6e4dd; /* barra legal do rodapé */
+  --color-paper-muted: #4a4741; /* texto secundário sobre fundo claro */
+  --color-line: #3a3a3a; /* contorno de campos */
+  --color-line-hi: #5a5a5a;
+  --color-error: #ff8a75;
+  --color-error-bg: #3a1410;
+  --color-error-ink: #ffc2b6;
+
+  /* escala de texto fluida para títulos de cartões e números (usada como text-card, text-card-lg, ...) */
+  --text-body-sm: 0.95rem;
+  --text-card: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem); /* título de cartão pequeno */
+  --text-card-lg: clamp(1.45rem, 1.25rem + 0.8vw, 1.9rem); /* cartão de destaque numa grelha */
+  --text-feature: clamp(1.6rem, 1.2rem + 1.3vw, 2.4rem); /* cartão principal de uma página */
+  --text-card-xl: clamp(2rem, 1.3rem + 2vw, 3.2rem); /* cartão de destaque de largura total */
+  --text-num: 1.75rem; /* números e etiquetas grandes (passos, datas) */
 }
 
 @layer base {
@@ -151,6 +174,13 @@
     letter-spacing: -0.035em;
     line-height: 0.95;
   }
+  /* título das páginas de detalhe (artigo, episódio, evento) */
+  .t-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 1.2rem + 3.4vw, 4.25rem);
+    letter-spacing: -0.03em;
+    line-height: 0.98;
+  }
   /* título de secção da página inicial: mais contido que .t-head */
   .t-sec {
     font-family: var(--font-display);
@@ -196,7 +226,7 @@
       background-color 160ms ease;
   }
   .btn:hover {
-    background: #ffd36e;
+    background: var(--color-sun-hi);
   }
   .btn:active {
     transform: translateY(1px) scale(0.99);
@@ -206,7 +236,40 @@
     color: var(--color-ink);
   }
   .btn-ghost:hover {
-    background: #333;
+    background: var(--color-raise-3);
+  }
+  /* sobre blocos de cor clara (amarelo, branco): botão escuro */
+  .btn-dark {
+    background: var(--color-ground);
+    color: var(--color-ink);
+  }
+  .btn-dark:hover {
+    background: var(--color-raise-3);
+  }
+  /* sobre blocos de cor escura: botão claro */
+  .btn-light {
+    background: var(--color-ink);
+    color: var(--color-ground);
+  }
+  .btn-light:hover {
+    background: #fff;
+  }
+  .btn-sm {
+    min-height: 2.5rem;
+    padding-inline: 1rem;
+  }
+  .btn-lg {
+    min-height: 3.5rem;
+  }
+
+  /* cartão inteiro clicável: contorno quando o seu link recebe foco do teclado */
+  .card-focus:has(a:focus-visible) {
+    outline: 3px solid var(--color-sun);
+    outline-offset: 2px;
+  }
+  .card-focus-dark:has(a:focus-visible) {
+    outline: 3px solid var(--color-ground);
+    outline-offset: 2px;
   }
 
   .link {
@@ -235,7 +298,7 @@
     padding: 0.8rem 1rem;
     background: var(--color-raise);
     color: var(--color-ink);
-    border: 1px solid #3a3a3a;
+    border: 1px solid var(--color-line);
     border-radius: 0;
     font-size: 1.0625rem;
     transition: border-color 160ms ease;
@@ -247,7 +310,7 @@
   .field input:hover,
   .field textarea:hover,
   .field select:hover {
-    border-color: #5a5a5a;
+    border-color: var(--color-line-hi);
   }
   .field input:focus-visible,
   .field textarea:focus-visible,
@@ -264,7 +327,7 @@
     margin-top: 0.35rem;
   }
   .field .error {
-    color: #ff8a75;
+    color: var(--color-error);
     font-size: var(--step-small);
     margin-top: 0.35rem;
   }
@@ -523,7 +586,7 @@
   will-change: transform;
 }
 .marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track {
+.marquee-wrap[data-paused] .marquee-track {
   animation-play-state: paused;
 }
 

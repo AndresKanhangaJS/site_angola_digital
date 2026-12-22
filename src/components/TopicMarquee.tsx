@@ -1,5 +1,7 @@
 import { TOPICS } from '@/lib/constants'
 
+import { MarqueePause } from './MarqueePause'
+
 /** Formas e cores da marca que separam os temas (em vez de repetir o símbolo, que em ponto pequeno parecia um ícone de "recarregar"). */
 const SEPARATORS = [
   { shape: 'square', color: 'text-ground' },
@@ -40,12 +42,15 @@ export function TopicMarquee() {
     </ul>
   )
   return (
-    <div className="marquee overflow-hidden bg-sun py-5 text-on-sun md:py-6">
-      <p className="sr-only">Temas: {items.join(', ')}.</p>
-      <div className="marquee-track flex w-max font-display text-[clamp(1.6rem,1.2rem+1.6vw,2.6rem)] leading-none">
-        {row(false)}
-        {row(true)}
+    <div className="marquee-wrap relative bg-sun text-on-sun">
+      <div className="marquee overflow-hidden py-5 md:py-6">
+        <p className="sr-only">Temas: {items.join(', ')}.</p>
+        <div className="marquee-track flex w-max font-display text-[clamp(1.6rem,1.2rem+1.6vw,2.6rem)] leading-none">
+          {row(false)}
+          {row(true)}
+        </div>
       </div>
+      <MarqueePause />
     </div>
   )
 }

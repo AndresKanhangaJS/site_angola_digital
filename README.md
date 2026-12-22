@@ -107,6 +107,23 @@ tests/               testes unitários
 - **Leitor de vídeo leve.** Só carrega o iframe do YouTube (~1 MB) quando o visitante carrega em "Ver".
   Até lá mostra a miniatura (~30 KB). Usa `youtube-nocookie.com`.
 
+## Sistema de design
+
+Tudo vive em `src/app/(frontend)/globals.css` (tokens) e em poucos componentes. Ao criar uma página, **não escreva
+hexadecimais nem tamanhos soltos**: use o que já existe.
+
+- **Cores:** `bg-sun`, `bg-teal`, `bg-ember`, `bg-volt`, `bg-flame`, `bg-deep-teal`, `bg-raise`… e as variações nomeadas
+  (`volt-deep`, `flame-deep`, `teal-mid`, `paper`, `paper-muted`, `error`…). Pares fundo + tinta já testados em `src/lib/tones.ts`.
+- **Texto:** títulos `.t-display`, `.t-page` (listas), `.t-title` (detalhe), `.t-sec` (secções); cartões `text-card`,
+  `text-card-lg`, `text-card-xl`, `text-feature`; corpo pequeno `text-body-sm`; números `text-num`.
+- **Botões:** `.btn` (principal), `.btn-ghost`, `.btn-dark` (sobre fundo claro), `.btn-light` (sobre fundo escuro),
+  com `.btn-sm` e `.btn-lg`.
+- **Cartão inteiro clicável:** `.card-focus` (`.card-focus-dark` sobre fundo claro) dá o contorno de foco do teclado.
+- **Acessibilidade:** os pares de cor de `tones.ts` têm de passar 4,5:1 (`tests/contrast.test.ts` falha se algum não passar).
+  Conteúdo que se move tem botão de pausa (`MarqueePause`); o menu do telemóvel fecha com Esc, ao clicar fora e ao navegar;
+  os formulários levam o foco ao primeiro erro e à confirmação.
+- **Faixa de chamada:** `<CtaBand>` (home, artigos, parceiros). **Cabeçalhos:** `PageHeader` (páginas) e `SectionHead` (secções).
+
 ## Segurança
 
 - **Perfis:** super administrador (conta raiz: tudo, e é o único que cria contas, atribui perfis e elimina
@@ -120,6 +137,11 @@ tests/               testes unitários
 - **IP do visitante:** lê-se `CF-Connecting-IP` (o Cloudflare escreve-o sempre) e, na falta dele, o ÚLTIMO valor de
   `X-Forwarded-For` (o que o nosso proxy acrescentou). Só é de confiança se a app **só aceitar tráfego do Cloudflare/proxy**
   (a porta fica em `127.0.0.1`; não a abra à internet). Além do limite por IP há um teto global por formulário.
+- **Retenção de dados:** em *Definições do site → Retenção de dados* (só administradores) liga-se a limpeza automática de
+  sugestões e candidaturas antigas (desligada por omissão; 12 meses). Nada é apagado sem aviso: uma tarefa diária
+  (`dataRetention`) envia primeiro um email a `NOTIFY_EMAILS` e mostra o aviso no painel inicial; só passados os dias
+  de aviso (30 por omissão) apaga, no máximo 100 por dia. Em cada registo, "Manter" tira-o da limpeza e o estado
+  "Aprovada" nunca é apagado. Se o email falhar, não se apaga nada. A página de privacidade acompanha esta definição.
 - **Formulários:**
   - Nunca criam dados pela API REST pública (`create: nobody`). Passam por server actions que fazem,
     por esta ordem: honeypot, limite de tentativas, validação Zod, Turnstile (o token é de uso único, por
@@ -164,7 +186,10 @@ docker compose -f docker-compose.prod.yml --env-file .env.production up -d --bui
 - [ ] Fotografias da equipa
 - [ ] Resumos de cada episódio no painel (as descrições do YouTube são genéricas)
 - [ ] Chaves reais do Turnstile, SMTP (Resend) e bucket R2
-- [ ] Revisão jurídica da página de privacidade
+- [ ] Preencher o *Email de contacto público* nas Definições do site (a privacidade e os Parceiros dependem dele)
+- [ ] Decidir se se liga a limpeza automática de dados (Definições do site → Retenção de dados)
+- [ ] Teste de ponta a ponta em produção: sugestão de tema (chega o email?), envio de uma imagem para o R2
+- [ ] Revisão jurídica da página de privacidade (identificar o responsável, citar Cloudflare, Resend e YouTube, e a saída de dados de Angola)
 - [ ] Cloudflare Access em `/admin`
 - [ ] Criar a conta raiz em produção (`pnpm create-superadmin`) com palavra-passe forte e guardada num gestor
 

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { Arrow } from '@/components/Arrow'
+import { CtaBand } from '@/components/CtaBand'
 import { PostCard, toneFor } from '@/components/PostCard'
 import { RichText } from '@/components/RichText'
 import { ViewTracker } from '@/components/ViewTracker'
@@ -123,7 +124,7 @@ export default async function PostPage({ params }: Props) {
         </div>
 
         <div>
-          <h1 className="max-w-[20ch] text-[clamp(2.4rem,1.2rem+3.6vw,4.5rem)] leading-[0.98] tracking-[-0.03em]">{post.title}</h1>
+          <h1 className="t-title max-w-[20ch]">{post.title}</h1>
           <p className="t-lead mt-6 max-w-[44ch] text-muted">{post.excerpt}</p>
         </div>
       </header>
@@ -253,19 +254,14 @@ export default async function PostPage({ params }: Props) {
         </section>
       )}
 
-      <section aria-labelledby="h-ideia" className="bg-sun py-12 text-on-sun md:py-16">
-        <div className="frame axis-grid gap-8">
-          <h2 id="h-ideia" className="t-sec max-w-[14ch]">
-            Falta aqui um tema?
-          </h2>
-          <div className="flex flex-col items-start justify-center gap-5">
-            <p className="t-lead max-w-[34ch]">Diga-nos o que gostaria de ler ou de ver discutido no próximo episódio.</p>
-            <Link href="/sugerir-tema" className="group inline-flex items-center gap-2 bg-ground px-6 py-3.5 font-medium text-ink transition-transform duration-200 hover:-translate-y-1">
-              Sugerir um tema <Arrow />
-            </Link>
-          </div>
+      <CtaBand id="h-ideia" title="Falta aqui um tema?">
+        <div className="flex flex-col items-start justify-center gap-5">
+          <p className="t-lead max-w-[34ch]">Diga-nos o que gostaria de ler ou de ver discutido no próximo episódio.</p>
+          <Link href="/sugerir-tema" className="btn btn-dark group">
+            Sugerir um tema <Arrow />
+          </Link>
         </div>
-      </section>
+      </CtaBand>
     </article>
   )
 }

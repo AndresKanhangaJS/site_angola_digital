@@ -3,6 +3,7 @@ import { sql } from '@payloadcms/db-postgres'
 import type { Payload, TypedUser } from 'payload'
 
 import { getPayloadClient } from '@/lib/payload'
+import { countPendingDeletion, readRetentionSettings } from '@/lib/retention'
 
 type Props = { payload?: Payload; user?: TypedUser | null }
 
@@ -26,7 +27,8 @@ export default async function Welcome(props: Props) {
   const count = (collection: 'topic-suggestions' | 'guest-applications' | 'posts' | 'events', where: object) =>
     payload.count({ collection, where: where as never, overrideAccess: true }).then((r) => r.totalDocs)
 
-  const [topics, guests, drafts, topPosts, topEvents] = await Promise.all([
+  const retention = readRetentionSettings(await payload.findGlobal({ slug: 'site-settings', depth: 0, overrideAccess: true }))
+  const [topics, guests, drafts, topPosts, topEvents, pendingDeletion] = await Promise.all([
     count('topic-suggestions', { status: { equals: 'new' } }),
     count('guest-applications', { status: { equals: 'new' } }),
     count('posts', { _status: { equals: 'draft' } }),
@@ -48,6 +50,7 @@ export default async function Welcome(props: Props) {
       overrideAccess: true,
       select: { title: true, views: true },
     }),
+    countPendingDeletion(payload, retention),
   ])
 
   const totals = (await payload.db.drizzle.execute(
@@ -84,6 +87,18 @@ export default async function Welcome(props: Props) {
           </Link>
         </div>
       </div>
+
+      {pendingDeletion > 0 && (
+        <p className="ad-notice" role="status">
+          <strong>
+            {pendingDeletion === 1 ? '1 registo vai ser apagado' : `${fmt(pendingDeletion)} registos vão ser apagados`}
+          </strong>{' '}
+          dentro de {retention.warnDays} dias (limpeza automática de dados).{' '}
+          <Link href={`${ADMIN}/topic-suggestions?where[retentionWarnedAt][exists]=true`}>Ver sugestões</Link> ·{' '}
+          <Link href={`${ADMIN}/guest-applications?where[retentionWarnedAt][exists]=true`}>Ver candidaturas</Link>. Marque
+          &ldquo;Manter&rdquo; nos que quer guardar.
+        </p>
+      )}
 
       <ul className="ad-tiles">
         {tiles.map((t) => (

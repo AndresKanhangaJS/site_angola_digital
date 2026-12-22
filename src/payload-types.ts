@@ -121,6 +121,7 @@ export interface Config {
   jobs: {
     tasks: {
       syncYouTube: TaskSyncYouTube;
+      dataRetention: TaskDataRetention;
       schedulePublish: TaskSchedulePublish;
       inline: {
         input: unknown;
@@ -459,6 +460,12 @@ export interface TopicSuggestion {
   status: 'new' | 'reviewing' | 'approved' | 'rejected' | 'archived';
   assignedTo?: (number | null) | User;
   internalNotes?: string | null;
+  /**
+   * Marque para este registo ficar de fora da limpeza automática de dados.
+   */
+  retentionHold?: boolean | null;
+  retentionInfo?: string | null;
+  retentionWarnedAt?: string | null;
   consentAt?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -502,6 +509,12 @@ export interface GuestApplication {
   status: 'new' | 'reviewing' | 'approved' | 'rejected' | 'archived';
   assignedTo?: (number | null) | User;
   internalNotes?: string | null;
+  /**
+   * Marque para este registo ficar de fora da limpeza automática de dados.
+   */
+  retentionHold?: boolean | null;
+  retentionInfo?: string | null;
+  retentionWarnedAt?: string | null;
   consentAt?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -575,7 +588,7 @@ export interface PayloadJob {
     | {
         executedAt: string;
         completedAt: string;
-        taskSlug: 'inline' | 'syncYouTube' | 'schedulePublish';
+        taskSlug: 'inline' | 'syncYouTube' | 'dataRetention' | 'schedulePublish';
         taskID: string;
         input?:
           | {
@@ -608,7 +621,7 @@ export interface PayloadJob {
         id?: string | null;
       }[]
     | null;
-  taskSlug?: ('inline' | 'syncYouTube' | 'schedulePublish') | null;
+  taskSlug?: ('inline' | 'syncYouTube' | 'dataRetention' | 'schedulePublish') | null;
   queue?: string | null;
   waitUntil?: string | null;
   processing?: boolean | null;
@@ -917,6 +930,9 @@ export interface TopicSuggestionsSelect<T extends boolean = true> {
   status?: T;
   assignedTo?: T;
   internalNotes?: T;
+  retentionHold?: T;
+  retentionInfo?: T;
+  retentionWarnedAt?: T;
   consentAt?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -947,6 +963,9 @@ export interface GuestApplicationsSelect<T extends boolean = true> {
   status?: T;
   assignedTo?: T;
   internalNotes?: T;
+  retentionHold?: T;
+  retentionInfo?: T;
+  retentionWarnedAt?: T;
   consentAt?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1064,6 +1083,20 @@ export interface SiteSetting {
     spotify?: string | null;
   };
   contactEmail?: string | null;
+  /**
+   * Apagar automaticamente sugestões de temas e candidaturas antigas que ninguém aproveitou. A equipa é avisada por email antes de se apagar o que quer que seja, e pode marcar "Manter" em cada registo. A página de privacidade acompanha esta escolha.
+   */
+  retention?: {
+    /**
+     * Desligado: os registos ficam guardados até alguém os apagar à mão.
+     */
+    enabled?: boolean | null;
+    months?: number | null;
+    /**
+     * Nada é apagado antes de passar este tempo desde o aviso.
+     */
+    warnDays?: number | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1102,6 +1135,13 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         spotify?: T;
       };
   contactEmail?: T;
+  retention?:
+    | T
+    | {
+        enabled?: T;
+        months?: T;
+        warnDays?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -1131,6 +1171,14 @@ export interface CollectionsWidget {
  * via the `definition` "TaskSyncYouTube".
  */
 export interface TaskSyncYouTube {
+  input?: unknown;
+  output?: unknown;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskDataRetention".
+ */
+export interface TaskDataRetention {
   input?: unknown;
   output?: unknown;
 }

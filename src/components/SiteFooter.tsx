@@ -67,7 +67,7 @@ export function SiteFooter({ settings }: { settings: SiteSetting | null }) {
     { label: 'Spotify', href: settings?.socials?.spotify },
   ].filter((s): s is { label: string; href: string } => Boolean(s.href))
 
-  const muted = 'text-[#4a4741]'
+  const muted = 'text-paper-muted'
   // ano de lançamento fixo e ano corrente; no próprio ano de lançamento aparece só um
   const now = new Date().getFullYear()
   const copyright = now > LAUNCH_YEAR ? `${LAUNCH_YEAR}–${now}` : `${LAUNCH_YEAR}`
@@ -150,13 +150,13 @@ export function SiteFooter({ settings }: { settings: SiteSetting | null }) {
       </div>
 
       {/* barra legal, num tom mais escuro (tons em vez de linhas) */}
-      <div className="bg-[#e6e4dd]">
+      <div className="bg-paper">
         <div className={`frame flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3 t-small ${muted}`}>
           <p>
             © {copyright} Angola Digital. Todos os direitos reservados.
           </p>
           <div className="flex flex-wrap items-center gap-2">
-            <Link className="btn group min-h-10 bg-ground px-4 text-sm text-ink hover:bg-[#2a2a2a]" href="/privacidade">
+            <Link className="btn btn-dark btn-sm group text-sm" href="/privacidade">
               <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4 shrink-0 text-sun">
                 <path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
                 <path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

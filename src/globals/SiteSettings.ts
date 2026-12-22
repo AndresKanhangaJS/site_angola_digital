@@ -1,6 +1,6 @@
 import type { GlobalConfig } from 'payload'
 
-import { anyone, editors } from '../access'
+import { adminFieldOnly, anyone, editors } from '../access'
 import { revalidateGlobal } from '../hooks/revalidate'
 
 export const SiteSettings: GlobalConfig = {
@@ -35,6 +35,49 @@ export const SiteSettings: GlobalConfig = {
       ],
     },
     { name: 'contactEmail', label: 'Email de contacto público', type: 'email' },
+    {
+      name: 'retention',
+      label: 'Retenção de dados',
+      type: 'group',
+      // Só administradores alteram: decide o que acontece aos dados pessoais das pessoas que escreveram.
+      access: { update: adminFieldOnly },
+      admin: {
+        description:
+          'Apagar automaticamente sugestões de temas e candidaturas antigas que ninguém aproveitou. A equipa é avisada por email antes de se apagar o que quer que seja, e pode marcar "Manter" em cada registo. A página de privacidade acompanha esta escolha.',
+      },
+      fields: [
+        {
+          name: 'enabled',
+          label: 'Apagar automaticamente registos antigos',
+          type: 'checkbox',
+          defaultValue: false,
+          admin: { description: 'Desligado: os registos ficam guardados até alguém os apagar à mão.' },
+        },
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'months',
+              label: 'Apagar passados (meses)',
+              type: 'number',
+              defaultValue: 12,
+              min: 1,
+              max: 60,
+              admin: { width: '50%' },
+            },
+            {
+              name: 'warnDays',
+              label: 'Avisar a equipa com (dias de antecedência)',
+              type: 'number',
+              defaultValue: 30,
+              min: 1,
+              max: 180,
+              admin: { width: '50%', description: 'Nada é apagado antes de passar este tempo desde o aviso.' },
+            },
+          ],
+        },
+      ],
+    },
   ],
   hooks: { afterChange: [revalidateGlobal('settings')] },
 }

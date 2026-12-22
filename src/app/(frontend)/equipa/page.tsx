@@ -6,6 +6,7 @@ import { EmptyState } from '@/components/EmptyState'
 import { PageHeader } from '@/components/PageHeader'
 import { asMedia, mediaUrl } from '@/lib/media'
 import { getTeam } from '@/lib/queries'
+import { CYCLE } from '@/lib/tones'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
@@ -13,7 +14,6 @@ export const metadata: Metadata = {
   description: 'As pessoas por trás do podcast Angola Digital.',
 }
 
-const TONES = ['bg-sun text-on-sun', 'bg-teal text-ground', 'bg-ember text-ground', 'bg-volt text-ink'] as const
 
 export default async function TeamPage() {
   const team = await getTeam()
@@ -36,7 +36,7 @@ export default async function TeamPage() {
                 <li key={m.id} className="reveal" style={{ '--i': i % 4 } as React.CSSProperties}>
                   <article className="flex h-full flex-col bg-raise">
                     {/* retrato 5:4; sem fotografia, as iniciais num bloco de cor da marca */}
-                    <div className={`relative flex aspect-[5/4] items-end overflow-hidden ${photo ? 'bg-raise-2' : TONES[i % TONES.length]}`}>
+                    <div className={`relative flex aspect-[5/4] items-end overflow-hidden ${photo ? 'bg-raise-2' : CYCLE[i % CYCLE.length]}`}>
                       {photo ? (
                         <Image
                           src={mediaUrl(photo, 'card') || ''}
@@ -56,9 +56,9 @@ export default async function TeamPage() {
                       )}
                     </div>
                     <div className="flex flex-1 flex-col p-4">
-                      <h2 className="text-[1.5rem] leading-none">{m.name}</h2>
-                      <p className="mt-1.5 text-[0.95rem] font-medium text-sun">{m.role}</p>
-                      {m.bio && <p className="mt-2.5 line-clamp-4 text-[0.95rem] leading-snug text-muted">{m.bio}</p>}
+                      <h2 className="text-card leading-none">{m.name}</h2>
+                      <p className="mt-1.5 text-body-sm font-medium text-sun">{m.role}</p>
+                      {m.bio && <p className="mt-2.5 line-clamp-4 text-body-sm leading-snug text-muted">{m.bio}</p>}
                       {links.length > 0 && (
                         <ul className="mt-auto flex gap-4 pt-3 t-small">
                           {links.map((l) => (

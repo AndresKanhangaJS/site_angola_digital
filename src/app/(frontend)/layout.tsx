@@ -63,7 +63,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           Saltar para o conteúdo
         </a>
         <SiteHeader />
-        <main id="conteudo" className="flex-1">
+        <main id="conteudo" tabIndex={-1} className="flex-1 focus:outline-none">
           {children}
         </main>
         <SiteFooter settings={settings} />

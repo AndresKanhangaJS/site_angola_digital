@@ -8,6 +8,7 @@ import { EXPERTISE_AREAS } from '@/lib/constants'
 import type { FormState } from '@/lib/formSchemas'
 
 import { Consent, Field, Honeypot } from './Field'
+import { FocusOnError } from './FocusOnError'
 import { Arrow } from '../Arrow'
 import { FormStatus, FormSuccess } from './FormStatus'
 import { Turnstile } from './Turnstile'
@@ -35,11 +36,12 @@ export function GuestForm({ turnstileSiteKey }: { turnstileSiteKey?: string }) {
   return (
     <form action={action} className="relative space-y-10" noValidate>
       <FormStatus state={state} />
+      <FocusOnError state={state} />
       <Honeypot />
 
       <fieldset className="space-y-7">
         <legend className="mb-6 p-0">
-          <span className="flex items-center gap-3 font-display text-[1.9rem] leading-none">
+          <span className="flex items-center gap-3 font-display text-num leading-none">
             <span aria-hidden="true" className="grid h-9 w-9 place-items-center bg-sun text-xl text-on-sun">1</span>
             Quem é
           </span>
@@ -60,7 +62,7 @@ export function GuestForm({ turnstileSiteKey }: { turnstileSiteKey?: string }) {
 
       <fieldset className="space-y-7">
         <legend className="mb-6 p-0">
-          <span className="flex items-center gap-3 font-display text-[1.9rem] leading-none">
+          <span className="flex items-center gap-3 font-display text-num leading-none">
             <span aria-hidden="true" className="grid h-9 w-9 place-items-center bg-teal text-xl text-ground">2</span>
             O que traz à conversa
           </span>

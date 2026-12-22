@@ -61,7 +61,7 @@ export default async function EventPage({ params }: Props) {
           <p className="font-medium">
             {formatDateTime(ev.startsAt)}, {ev.isOnline ? 'online' : `em ${ev.location}`}
           </p>
-          <h1 className="mt-4 max-w-[20ch] text-[clamp(2.4rem,1.2rem+3.6vw,4.5rem)] leading-[0.98] tracking-[-0.03em]">{ev.title}</h1>
+          <h1 className="t-title mt-4 max-w-[20ch]">{ev.title}</h1>
           <p className="t-lead mt-6 max-w-[44ch]">{ev.summary}</p>
           {upcoming && ev.registrationUrl && (
             <a className="btn mt-8" href={ev.registrationUrl} target="_blank" rel="noopener noreferrer">
