@@ -461,3 +461,17 @@ a:hover > .ad-icon,
     transform: rotate(360deg);
   }
 }
+
+/* aviso de limpeza automática de dados no painel inicial */
+.ad-notice {
+  margin: 0 0 1.25rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--theme-elevation-100, #1c1c1c);
+  border-left: 4px solid #ffc23d;
+  line-height: 1.45;
+
+  a {
+    color: #ffc23d;
+    text-decoration: underline;
+  }
+}

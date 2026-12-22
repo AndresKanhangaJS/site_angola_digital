@@ -20,6 +20,7 @@ import { Users } from './collections/Users'
 import { editor } from './fields/editor'
 import { SiteSettings } from './globals/SiteSettings'
 import { assertProductionEnv } from './lib/env'
+import { runRetention } from './lib/retention'
 import { siteUrl } from './lib/site'
 import { syncEpisodesFromYouTube } from './lib/syncEpisodes'
 import { migrations } from './migrations'
@@ -105,6 +106,13 @@ export default buildConfig({
           const output = await syncEpisodesFromYouTube(req.payload)
           return { output }
         },
+      },
+      {
+        // Todos os dias: avisa a equipa e apaga dados antigos, se a limpeza estiver ligada nas Definições do site.
+        slug: 'dataRetention',
+        retries: 1,
+        schedule: [{ cron: '0 30 6 * * *', queue: 'hourly' }],
+        handler: async ({ req }) => ({ output: { ...(await runRetention(req.payload)) } }),
       },
     ],
     // Corre a fila a cada 5 min (adequado a servidor dedicado; não usar em serverless).

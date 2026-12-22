@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { admins, editors, nobody } from '../access'
 import { submissionWorkflowFields } from '../fields/submissionWorkflow'
+import { resetWarningWhenHoldRemoved } from '../lib/retention'
 
 /**
  * Sugestões de temas enviadas por visitantes.
@@ -31,4 +32,7 @@ export const TopicSuggestions: CollectionConfig = {
     },
     ...submissionWorkflowFields,
   ],
+  hooks: {
+    beforeChange: [({ data, originalDoc }) => resetWarningWhenHoldRemoved(data, originalDoc)],
+  },
 }
