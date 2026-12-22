@@ -58,7 +58,7 @@ export default async function EpisodePage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <header className="frame pt-14 pb-10 md:pt-24">
         <div className="lg:ml-[calc(var(--axis)-var(--margin))]">
-          <h1 className="max-w-[26ch] text-[clamp(2rem,1.2rem+2.6vw,3.6rem)] leading-[1] tracking-[-0.03em]">{ep.title}</h1>
+          <h1 className="t-title max-w-[26ch]">{ep.title}</h1>
           <p className="mt-4 text-muted">
             {episodeMeta(ep.episodeNumber, ep.publishedAt, ep.durationMinutes)}
           </p>

@@ -107,6 +107,20 @@ tests/               testes unitários
 - **Leitor de vídeo leve.** Só carrega o iframe do YouTube (~1 MB) quando o visitante carrega em "Ver".
   Até lá mostra a miniatura (~30 KB). Usa `youtube-nocookie.com`.
 
+## Sistema de design
+
+Tudo vive em `src/app/(frontend)/globals.css` (tokens) e em poucos componentes. Ao criar uma página, **não escreva
+hexadecimais nem tamanhos soltos**: use o que já existe.
+
+- **Cores:** `bg-sun`, `bg-teal`, `bg-ember`, `bg-volt`, `bg-flame`, `bg-deep-teal`, `bg-raise`… e as variações nomeadas
+  (`volt-deep`, `flame-deep`, `teal-mid`, `paper`, `paper-muted`, `error`…). Pares fundo + tinta já testados em `src/lib/tones.ts`.
+- **Texto:** títulos `.t-display`, `.t-page` (listas), `.t-title` (detalhe), `.t-sec` (secções); cartões `text-card`,
+  `text-card-lg`, `text-card-xl`, `text-feature`; corpo pequeno `text-body-sm`; números `text-num`.
+- **Botões:** `.btn` (principal), `.btn-ghost`, `.btn-dark` (sobre fundo claro), `.btn-light` (sobre fundo escuro),
+  com `.btn-sm` e `.btn-lg`.
+- **Cartão inteiro clicável:** `.card-focus` (`.card-focus-dark` sobre fundo claro) dá o contorno de foco do teclado.
+- **Faixa de chamada:** `<CtaBand>` (home, artigos, parceiros). **Cabeçalhos:** `PageHeader` (páginas) e `SectionHead` (secções).
+
 ## Segurança
 
 - **Perfis:** super administrador (conta raiz: tudo, e é o único que cria contas, atribui perfis e elimina

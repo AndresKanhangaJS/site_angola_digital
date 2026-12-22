@@ -95,7 +95,7 @@ export function Consent({ error }: { error?: string }) {
         </span>
       </label>
       {error && (
-        <p id={`${id}-err`} className="mt-2 text-sm text-[#ff8a75]">
+        <p id={`${id}-err`} className="mt-2 text-sm text-error">
           {error}
         </p>
       )}

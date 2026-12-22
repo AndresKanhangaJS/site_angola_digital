@@ -47,7 +47,7 @@ export function EpisodeShowcase({ episodes }: { episodes: ShowcaseEpisode[] }) {
       <div className="flex min-w-0 flex-col gap-6">
         <div id={`${uid}-panel`} role="tabpanel" aria-labelledby={`${uid}-tab-${active}`} aria-live="polite" className="lg:min-h-[13.5rem]">
           <p className="t-small text-sun">{ep.number ? `Episódio ${ep.number}` : 'Episódio'}</p>
-          <h3 className="mt-2 max-w-[26ch] text-[clamp(1.6rem,1.2rem+1.3vw,2.4rem)] leading-[1.02]">{ep.title}</h3>
+          <h3 className="mt-2 max-w-[26ch] text-feature leading-[1.02]">{ep.title}</h3>
           <p className="mt-4 line-clamp-3 max-w-[52ch] text-ink/90">{ep.summary}</p>
           <p className="mt-3 text-muted t-small">{ep.dateLabel}</p>
         </div>

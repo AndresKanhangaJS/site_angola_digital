@@ -53,7 +53,7 @@ export function SiteHeader() {
                   <li key={item.href}>
                     <NavLink
                       href={item.href}
-                      className="block px-4 py-3 text-lg hover:bg-[#333] aria-[current=page]:bg-sun aria-[current=page]:text-on-sun"
+                      className="block px-4 py-3 text-lg hover:bg-raise-3 aria-[current=page]:bg-sun aria-[current=page]:text-on-sun"
                     >
                       {item.label}
                     </NavLink>

@@ -3,17 +3,12 @@ import Link from 'next/link'
 
 import type { Category, Post } from '@/payload-types'
 import { asMedia, formatDate, mediaUrl } from '@/lib/media'
+import { BAR, BLOCK } from '@/lib/tones'
 
 import { Arrow } from './Arrow'
 
 /** Cada categoria fica sempre com a mesma cor da marca. */
-const TONES = [
-  { tag: 'bg-sun text-on-sun', bar: 'bg-sun' },
-  { tag: 'bg-teal text-ground', bar: 'bg-teal' },
-  { tag: 'bg-ember text-ground', bar: 'bg-ember' },
-  { tag: 'bg-volt text-ink', bar: 'bg-volt' },
-  { tag: 'bg-flame text-ink', bar: 'bg-flame' },
-] as const
+const TONES = (['sun', 'teal', 'ember', 'volt', 'flame'] as const).map((t) => ({ tag: BLOCK[t], bar: BAR[t] }))
 
 export function toneFor(slug = '') {
   let h = 0
@@ -30,7 +25,7 @@ export function PostCard({ post, featured = false, priority = false }: Props) {
 
   return (
     <article
-      className={`lift group relative flex h-full flex-col overflow-hidden bg-raise ring-1 ring-white/5 transition-shadow duration-300 hover:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)] hover:ring-white/15 has-[a:focus-visible]:ring-2 has-[a:focus-visible]:ring-sun ${
+      className={`lift group relative flex h-full flex-col overflow-hidden bg-raise ring-1 ring-white/5 transition-shadow duration-300 hover:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)] hover:ring-white/15 card-focus ${
         featured ? 'lg:grid lg:grid-cols-[7fr_5fr]' : ''
       }`}
     >
@@ -58,7 +53,7 @@ export function PostCard({ post, featured = false, priority = false }: Props) {
 
         <h2
           className={`mt-4 leading-[1.05] ${
-            featured ? 'text-[clamp(2rem,1.3rem+2vw,3.2rem)]' : 'text-[clamp(1.45rem,1.25rem+0.6vw,1.8rem)]'
+            featured ? 'text-card-xl' : 'text-card-lg'
           }`}
         >
           {/* o link cobre o cartão inteiro */}

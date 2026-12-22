@@ -39,7 +39,7 @@ export function GuestForm({ turnstileSiteKey }: { turnstileSiteKey?: string }) {
 
       <fieldset className="space-y-7">
         <legend className="mb-6 p-0">
-          <span className="flex items-center gap-3 font-display text-[1.9rem] leading-none">
+          <span className="flex items-center gap-3 font-display text-num leading-none">
             <span aria-hidden="true" className="grid h-9 w-9 place-items-center bg-sun text-xl text-on-sun">1</span>
             Quem é
           </span>
@@ -60,7 +60,7 @@ export function GuestForm({ turnstileSiteKey }: { turnstileSiteKey?: string }) {
 
       <fieldset className="space-y-7">
         <legend className="mb-6 p-0">
-          <span className="flex items-center gap-3 font-display text-[1.9rem] leading-none">
+          <span className="flex items-center gap-3 font-display text-num leading-none">
             <span aria-hidden="true" className="grid h-9 w-9 place-items-center bg-teal text-xl text-ground">2</span>
             O que traz à conversa
           </span>

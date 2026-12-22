@@ -1,4 +1,4 @@
-const TONES = ['bg-sun text-on-sun', 'bg-teal text-ground', 'bg-ember text-ground', 'bg-volt text-ink'] as const
+import { CYCLE } from '@/lib/tones'
 
 /** Passos numerados, cada um com um quadrado da cor da marca. */
 export function Steps({ title, items }: { title: string; items: string[] }) {
@@ -8,7 +8,7 @@ export function Steps({ title, items }: { title: string; items: string[] }) {
       <ol className="mt-5 space-y-5">
         {items.map((text, i) => (
           <li key={text} className="flex gap-4">
-            <span aria-hidden="true" className={`grid h-9 w-9 shrink-0 place-items-center font-display text-xl ${TONES[i % TONES.length]}`}>
+            <span aria-hidden="true" className={`grid h-9 w-9 shrink-0 place-items-center font-display text-xl ${CYCLE[i % CYCLE.length]}`}>
               {i + 1}
             </span>
             <span className="pt-1">{text}</span>

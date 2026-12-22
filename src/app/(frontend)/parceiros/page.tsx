@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 
 import { Arrow } from '@/components/Arrow'
+import { CtaBand } from '@/components/CtaBand'
 import { EmptyState } from '@/components/EmptyState'
 import { PageHeader } from '@/components/PageHeader'
 import { PARTNER_TIERS } from '@/lib/constants'
@@ -50,7 +51,7 @@ function PartnerCard({ p, variant }: { p: Partner; variant: Variant }) {
   const arrow = p.website && <Arrow className="absolute top-4 right-4 h-4 w-4 -rotate-45 text-sun" />
 
   const base = `group relative h-full bg-raise transition-colors ${
-    p.website ? 'hover:bg-raise-2 has-[a:focus-visible]:outline has-[a:focus-visible]:outline-[3px] has-[a:focus-visible]:outline-sun' : ''
+    p.website ? 'hover:bg-raise-2 card-focus' : ''
   }`
 
   if (variant === 'feature') {
@@ -82,7 +83,7 @@ function PartnerCard({ p, variant }: { p: Partner; variant: Variant }) {
       <div className="flex aspect-[3/2] items-center justify-center bg-ground/60 p-3">{image}</div>
       <div className="min-w-0 pr-5">
         <h3 className="font-sans text-lg leading-tight font-medium tracking-normal">{name}</h3>
-        {p.description && <p className="mt-1 line-clamp-2 text-[0.95rem] leading-snug text-muted">{p.description}</p>}
+        {p.description && <p className="mt-1 line-clamp-2 text-body-sm leading-snug text-muted">{p.description}</p>}
       </div>
       {arrow}
     </article>
@@ -133,23 +134,18 @@ export default async function PartnersPage() {
         )
       })}
 
-      <section aria-labelledby="h-apoiar" className="mt-4 bg-deep-teal py-10 text-ink md:py-12">
-        <div className="frame axis-grid gap-6 lg:items-center">
-          <h2 id="h-apoiar" className="t-sec max-w-[14ch]">
-            Quer apoiar o podcast?
-          </h2>
-          <div className="flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between md:gap-10">
-            <p className="max-w-[44ch] text-lg">
-              Apoios ajudam-nos a gravar mais episódios, levar a conversa a eventos e convidar mais vozes.
-            </p>
-            {contact && (
-              <a className="btn shrink-0 bg-ink text-ground hover:bg-white" href={`mailto:${contact}?subject=${encodeURIComponent('Parceria com o Angola Digital')}`}>
-                Falar sobre parceria
-              </a>
-            )}
-          </div>
+      <CtaBand id="h-apoiar" tone="deep-teal" title="Quer apoiar o podcast?" className="mt-4">
+        <div className="flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between md:gap-10">
+          <p className="max-w-[44ch] text-lg">
+            Apoios ajudam-nos a gravar mais episódios, levar a conversa a eventos e convidar mais vozes.
+          </p>
+          {contact && (
+            <a className="btn btn-light shrink-0" href={`mailto:${contact}?subject=${encodeURIComponent('Parceria com o Angola Digital')}`}>
+              Falar sobre parceria
+            </a>
+          )}
         </div>
-      </section>
+      </CtaBand>
     </>
   )
 }

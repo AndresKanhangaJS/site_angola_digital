@@ -3,11 +3,13 @@ import Link from 'next/link'
 
 import { AngolaMap } from '@/components/AngolaMap'
 import { Arrow } from '@/components/Arrow'
+import { CtaBand } from '@/components/CtaBand'
 import { HeroRing } from '@/components/HeroRing'
 import { toneFor } from '@/components/PostCard'
 import { SectionHead } from '@/components/SectionHead'
 import { TopicMarquee } from '@/components/TopicMarquee'
 import { TOPICS } from '@/lib/constants'
+import { BLOCK } from '@/lib/tones'
 import { EpisodeShowcase, type ShowcaseEpisode } from '@/components/EpisodeShowcase'
 import { asMedia, episodeMeta, formatDate, mediaUrl, youtubeThumb } from '@/lib/media'
 import { getEpisodes, getPartners, getPosts, getSettings } from '@/lib/queries'
@@ -24,21 +26,18 @@ function shortDate(iso: string) {
 }
 
 const TOPIC_TONES = [
-  'bg-sun text-on-sun',
-  'bg-teal text-ground',
-  'bg-raise text-ink hover:bg-raise-2',
-  'bg-ember text-ground',
-  'bg-deep-teal text-ink',
-  'bg-[#4a3bd6] text-ink',
-  'bg-raise text-ink hover:bg-raise-2',
-  'bg-[#c8321f] text-ink',
-  'bg-sun text-on-sun',
+  BLOCK.sun,
+  BLOCK.teal,
+  BLOCK.raise,
+  BLOCK.ember,
+  BLOCK['deep-teal'],
+  'bg-volt-deep text-ink',
+  BLOCK.raise,
+  'bg-flame-deep text-ink',
+  BLOCK.sun,
 ] as const
 
-const SIDE_TONES = ['bg-[#135f61]', 'bg-[#1a7471]'] as const
-
-/** Contorno de foco no cartão inteiro quando o único link do cartão recebe foco. */
-const CARD_FOCUS = 'has-[a:focus-visible]:outline has-[a:focus-visible]:outline-[3px] has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-sun'
+const SIDE_TONES = ['bg-teal-mid', 'bg-teal-mid-2'] as const
 
 export default async function HomePage() {
   const [episodes, posts, partners, settings] = await Promise.all([
@@ -197,7 +196,7 @@ export default async function HomePage() {
               )}
             </div>
             {/* em ecrãs pequenos fica por baixo da imagem; a partir de sm sobrepõe o canto */}
-            <figcaption className="relative bg-ink p-4 text-[0.95rem] leading-snug text-ground sm:absolute sm:right-0 sm:bottom-0 sm:max-w-[22rem]">
+            <figcaption className="relative bg-ink p-4 text-body-sm leading-snug text-ground sm:absolute sm:right-0 sm:bottom-0 sm:max-w-[22rem]">
               Trazemos pessoas que estão a fazer coisas na área, ouvimos as histórias delas e tentamos perceber o que
               isso quer dizer para nós, aqui.
             </figcaption>
@@ -216,7 +215,7 @@ export default async function HomePage() {
 
           <div className={`grid gap-3 ${sidePosts.length ? 'lg:grid-cols-[1.35fr_1fr]' : ''}`}>
             <article
-              className={`reveal lift group relative flex flex-col overflow-hidden bg-deep-teal sm:flex-row ${CARD_FOCUS}`}
+              className="reveal lift card-focus group relative flex flex-col overflow-hidden bg-deep-teal sm:flex-row"
               style={{ '--i': 0 } as React.CSSProperties}
             >
               {leadCover && (
@@ -240,7 +239,7 @@ export default async function HomePage() {
                     )}
                     <span className="t-small opacity-80">{formatDate(leadPost.publishedAt)}</span>
                   </div>
-                  <h3 className="mt-3 text-[clamp(1.5rem,1.25rem+0.9vw,2.05rem)] leading-[1.05]">
+                  <h3 className="mt-3 text-card-lg leading-[1.05]">
                     <Link href={`/blog/${leadPost.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none group-hover:underline">
                       {leadPost.title}
                     </Link>
@@ -258,10 +257,10 @@ export default async function HomePage() {
                 {sidePosts.map((p, i) => (
                   <article
                     key={p.id}
-                    className={`reveal lift group relative flex flex-col justify-between gap-4 p-5 ${SIDE_TONES[i % 2]} ${CARD_FOCUS}`}
+                    className={`reveal lift card-focus group relative flex flex-col justify-between gap-4 p-5 ${SIDE_TONES[i % 2]}`}
                     style={{ '--i': i + 1 } as React.CSSProperties}
                   >
-                    <h3 className="text-[clamp(1.2rem,1.1rem+0.5vw,1.5rem)] leading-[1.1]">
+                    <h3 className="text-card leading-[1.1]">
                       <Link href={`/blog/${p.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none group-hover:underline">
                         {p.title}
                       </Link>
@@ -297,9 +296,9 @@ export default async function HomePage() {
                 <span aria-hidden="true" className="absolute top-3 right-4 font-display text-3xl leading-none opacity-25">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <span className="max-w-[16ch] pr-10 font-display text-[clamp(1.5rem,1.2rem+0.8vw,1.95rem)] leading-[1]">{t.title}</span>
+                <span className="max-w-[16ch] pr-10 font-display text-card-lg leading-[1]">{t.title}</span>
                 <span className="flex items-end justify-between gap-4">
-                  <span className="line-clamp-2 max-w-[36ch] text-[0.95rem] leading-snug">{t.text}</span>
+                  <span className="line-clamp-2 max-w-[36ch] text-body-sm leading-snug">{t.text}</span>
                   <Arrow className="h-5 w-5 shrink-0" />
                 </span>
               </Link>
@@ -309,37 +308,32 @@ export default async function HomePage() {
       </section>
 
       {/* 6. Participar: bloco de cor inteiro */}
-      <section aria-labelledby="h-participar" className="bg-sun py-12 text-on-sun md:py-16">
-        <div className="frame axis-grid gap-8">
-          <h2 id="h-participar" className="reveal t-sec max-w-[13ch]">
-            A conversa também é sua.
-          </h2>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Link
-              href="/sugerir-tema"
-              className="reveal group flex min-h-[11rem] flex-col justify-between gap-4 bg-ground p-6 text-ink transition-transform duration-200 hover:-translate-y-1.5"
-              style={{ '--i': 1 } as React.CSSProperties}
-            >
-              <span className="font-display text-[1.75rem] leading-none">Sugira um tema</span>
-              <span className="max-w-[30ch] text-muted">Há um assunto que devíamos discutir? Diga-nos qual e porquê.</span>
-              <span className="flex items-center gap-2 font-medium text-sun">
-                Sugerir tema <Arrow />
-              </span>
-            </Link>
-            <Link
-              href="/participar"
-              className="reveal group flex min-h-[11rem] flex-col justify-between gap-4 bg-ground p-6 text-ink transition-transform duration-200 hover:-translate-y-1.5"
-              style={{ '--i': 2 } as React.CSSProperties}
-            >
-              <span className="font-display text-[1.75rem] leading-none">Seja convidado</span>
-              <span className="max-w-[30ch] text-muted">Trabalha em tecnologia e tem uma história para contar? Candidate-se.</span>
-              <span className="flex items-center gap-2 font-medium text-sun">
-                Candidatar-me <Arrow />
-              </span>
-            </Link>
-          </div>
+      <CtaBand id="h-participar" title="A conversa também é sua." titleWidth={13}>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Link
+            href="/sugerir-tema"
+            className="reveal group flex min-h-[11rem] flex-col justify-between gap-4 bg-ground p-6 text-ink transition-transform duration-200 hover:-translate-y-1.5"
+            style={{ '--i': 1 } as React.CSSProperties}
+          >
+            <span className="font-display text-num leading-none">Sugira um tema</span>
+            <span className="max-w-[30ch] text-muted">Há um assunto que devíamos discutir? Diga-nos qual e porquê.</span>
+            <span className="flex items-center gap-2 font-medium text-sun">
+              Sugerir tema <Arrow />
+            </span>
+          </Link>
+          <Link
+            href="/participar"
+            className="reveal group flex min-h-[11rem] flex-col justify-between gap-4 bg-ground p-6 text-ink transition-transform duration-200 hover:-translate-y-1.5"
+            style={{ '--i': 2 } as React.CSSProperties}
+          >
+            <span className="font-display text-num leading-none">Seja convidado</span>
+            <span className="max-w-[30ch] text-muted">Trabalha em tecnologia e tem uma história para contar? Candidate-se.</span>
+            <span className="flex items-center gap-2 font-medium text-sun">
+              Candidatar-me <Arrow />
+            </span>
+          </Link>
         </div>
-      </section>
+      </CtaBand>
 
       {/* 7. Parceiros (só aparece quando existirem) */}
       {partners.length > 0 && (
@@ -378,7 +372,7 @@ export default async function HomePage() {
           </h2>
           <div className="flex flex-col items-start gap-5">
             <p className="max-w-[40ch] text-lg">Subscreva o canal e diga-nos nos comentários que tema quer ver a seguir.</p>
-            <a href={youtube} target="_blank" rel="noopener noreferrer" className="btn min-h-14 bg-ground text-ink hover:bg-[#2a2a2a] max-md:w-full">
+            <a href={youtube} target="_blank" rel="noopener noreferrer" className="btn btn-dark btn-lg max-md:w-full">
               Subscrever no YouTube
             </a>
           </div>
