@@ -95,6 +95,12 @@ tests/               testes unitários
   do Next (`unstable_cache`). Ao publicar no painel, os hooks invalidam só as tags afectadas, e o
   conteúdo novo aparece no pedido seguinte. O build não precisa de base de dados.
   Scripts que mudam dados fora do Next chamam `POST /next/revalidate` (protegido por `REVALIDATE_SECRET`).
+- **Cache do HTML na CDN.** As páginas públicas saem com `Cache-Control: public, max-age=0, s-maxage=300,
+  stale-while-revalidate=600` (definido em `next.config.ts`): o navegador revalida sempre, mas o Cloudflare
+  guarda o HTML 5 min. Assim, picos de visitas não chegam à app nem à base de dados. Ficam de fora `/admin`, `/api`,
+  `/sugerir-tema` e `/participar` (as ações do servidor mudam a cada versão). Ao publicar no painel, e a cada arranque
+  da app, `lib/cdn.ts` purga o Cloudflare (no máximo uma vez a cada 10 s). Por omissão o Cloudflare **não** guarda HTML:
+  crie a regra descrita em "Produção". Sem a purga configurada o conteúdo novo só aparece ao fim dos 5 min.
 - **Episódios vêm do YouTube.** Uma tarefa agendada do Payload lê de hora a hora o feed RSS público
   do canal (sem chave de API) e cria os vídeos novos como **rascunhos**. A equipa completa o resumo,
   os convidados e os temas, e depois publica. Também há o botão/endpoint `POST /api/episodes/sync-youtube`.
@@ -144,6 +150,12 @@ docker compose -f docker-compose.prod.yml --env-file .env.production up -d --bui
 - A imagem `runner` corre como utilizador sem privilégios, com sistema de ficheiros só de leitura e healthcheck em `/healthz`.
 - As migrações correm automaticamente no arranque (`prodMigrations`).
 - Coloque o Cloudflare à frente (DNS com proxy), com o modo SSL "Full (strict)".
+- **Cache do HTML (Cloudflare → Caching → Cache Rules):** criar uma regra "Eligible for cache" para o hostname do site,
+  com *Edge TTL: Use cache-control header if present* e *Browser TTL: Respect origin*, e excluir `/admin*` e `/api*`.
+  Sem esta regra o Cloudflare ignora o `s-maxage` e não guarda as páginas.
+- **Purga automática:** em `.env.production` definir `CLOUDFLARE_ZONE_ID` (Overview da zona) e `CLOUDFLARE_API_TOKEN`
+  (token criado só com a permissão *Zone → Cache Purge → Purge*, limitado a esta zona).
+  Sem eles a app avisa no arranque e a purga não acontece.
 - Cópias de segurança: `pg_dump` diário cifrado para o R2 (a configurar no servidor). Teste o restauro.
 
 ## Antes do lançamento

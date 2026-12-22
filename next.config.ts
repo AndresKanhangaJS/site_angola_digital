@@ -8,6 +8,8 @@ const dirname = path.dirname(__filename)
 
 const isProd = process.env.NODE_ENV === 'production'
 
+const PAGE_CACHE = 'public, max-age=0, s-maxage=300, stale-while-revalidate=600'
+
 /** Cabeçalhos de segurança aplicados a todas as respostas. */
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -65,6 +67,16 @@ const nextConfig: NextConfig = {
         source,
         headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }],
       })),
+      // HTML público: o Cloudflare (ou outra CDN) pode guardá-lo 5 min e servir a cópia antiga mais 10 min
+      // enquanto vai buscar a nova. O navegador revalida sempre (max-age=0). Ao publicar no painel a app
+      // purga a CDN (lib/cdn.ts), por isso o prazo só é a rede de segurança. Ficam de fora o painel, a API,
+      // os ficheiros com extensão (têm a sua política) e os formulários, cujas ações do servidor mudam a cada versão.
+      ...[
+        '/((?!admin|api|_next|next/|healthz|sugerir-tema|participar|brand|fonts|.*\\..*).*)',
+        '/sitemap.xml',
+        '/robots.txt',
+        '/blog/rss.xml',
+      ].map((source) => ({ source, headers: [{ key: 'Cache-Control', value: PAGE_CACHE }] })),
       // CSP apenas no site público; o painel /admin do Payload tem requisitos próprios.
       { source: '/((?!admin|api).*)', headers: [{ key: 'Content-Security-Policy', value: csp }] },
     ]

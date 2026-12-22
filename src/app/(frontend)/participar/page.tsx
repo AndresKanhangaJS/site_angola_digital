@@ -21,7 +21,7 @@ export default function ApplyPage() {
         intro="Trabalha em tecnologia, inovação ou empreendedorismo e tem uma história para contar? Candidate-se."
       />
       <div className="frame axis-grid gap-12 pb-24 md:pb-36">
-        <aside className="lg:pr-10">
+        <aside className="max-lg:order-last lg:pr-10">
           <div className="space-y-10 lg:sticky lg:top-8">
             <div>
               <h2 className="eyebrow font-sans">Quem procuramos</h2>

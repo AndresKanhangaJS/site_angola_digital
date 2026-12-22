@@ -35,6 +35,8 @@ export function productionEnvProblems(env: Env): { errors: string[]; warnings: s
 
   if (!env.S3_BUCKET) warnings.push('S3_BUCKET não está definido: o contentor é só de leitura e os uploads vão falhar.')
   if (!env.SMTP_HOST || /localhost|mailpit/.test(env.SMTP_HOST)) warnings.push('SMTP_HOST aponta para um servidor local: os emails não vão sair.')
+  if (!env.CLOUDFLARE_ZONE_ID || !env.CLOUDFLARE_API_TOKEN)
+    warnings.push('CLOUDFLARE_ZONE_ID/CLOUDFLARE_API_TOKEN não estão definidos: o Cloudflare só mostra conteúdo novo ao fim de 5 minutos (sem purga ao publicar).')
   if (!env.NOTIFY_EMAILS) warnings.push('NOTIFY_EMAILS não está definido: a equipa não recebe aviso das submissões.')
 
   return { errors, warnings }

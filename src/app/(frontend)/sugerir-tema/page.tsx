@@ -19,7 +19,7 @@ export default function SuggestTopicPage() {
       <PageHeader compact title="Sugira um tema" intro="Há um assunto que devíamos discutir? Diga-nos qual e porquê. Lemos todas as sugestões." />
       <div className="frame axis-grid gap-12 pb-24 md:pb-36">
         {/* a coluna fica fixa ao descer o formulário, para não ficar vazia */}
-        <aside className="lg:pr-10">
+        <aside className="max-lg:order-last lg:pr-10">
           <div className="space-y-10 lg:sticky lg:top-8">
             <Steps
               title="O que acontece a seguir"

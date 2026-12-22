@@ -40,6 +40,8 @@ describe('verificação do ambiente de produção', () => {
     S3_BUCKET: 'bucket',
     SMTP_HOST: 'smtp.resend.com',
     NOTIFY_EMAILS: 'equipa@angoladigital.ao',
+    CLOUDFLARE_ZONE_ID: 'zona',
+    CLOUDFLARE_API_TOKEN: 'token',
   }
 
   it('reconhece as chaves de teste do Turnstile', () => {
