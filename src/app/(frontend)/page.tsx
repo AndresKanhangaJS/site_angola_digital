@@ -237,7 +237,7 @@ export default async function HomePage() {
                         {leadCategory.title}
                       </span>
                     )}
-                    <span className="t-small opacity-80">{formatDate(leadPost.publishedAt)}</span>
+                    <span className="t-small opacity-90">{formatDate(leadPost.publishedAt)}</span>
                   </div>
                   <h3 className="mt-3 text-card-lg leading-[1.05]">
                     <Link href={`/blog/${leadPost.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none group-hover:underline">
@@ -266,7 +266,7 @@ export default async function HomePage() {
                       </Link>
                     </h3>
                     <div className="flex items-center justify-between gap-4 t-small">
-                      <span className="opacity-80">{formatDate(p.publishedAt)}</span>
+                      <span>{formatDate(p.publishedAt)}</span>
                       <span className="flex items-center gap-2 font-medium text-sun" aria-hidden="true">
                         Ler <Arrow />
                       </span>

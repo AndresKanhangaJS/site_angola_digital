@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { youtubeThumb } from '@/lib/media'
 
@@ -22,10 +22,16 @@ export function LiteYouTube({
   kind?: 'episódio' | 'vídeo'
 }) {
   const [playing, setPlaying] = useState(false)
+  const frame = useRef<HTMLIFrameElement>(null)
+  // O botão desaparece ao carregar nele: leva o foco para o leitor, em vez de o perder.
+  useEffect(() => {
+    if (playing) frame.current?.focus()
+  }, [playing])
   return (
     <div className="relative aspect-video w-full overflow-hidden bg-raise">
       {playing ? (
         <iframe
+          ref={frame}
           className="absolute inset-0 h-full w-full"
           src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
           title={title}

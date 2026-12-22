@@ -8,6 +8,7 @@ import { EXPERTISE_AREAS } from '@/lib/constants'
 import type { FormState } from '@/lib/formSchemas'
 
 import { Consent, Field, Honeypot } from './Field'
+import { FocusOnError } from './FocusOnError'
 import { Arrow } from '../Arrow'
 import { FormStatus, FormSuccess } from './FormStatus'
 import { Turnstile } from './Turnstile'
@@ -35,6 +36,7 @@ export function GuestForm({ turnstileSiteKey }: { turnstileSiteKey?: string }) {
   return (
     <form action={action} className="relative space-y-10" noValidate>
       <FormStatus state={state} />
+      <FocusOnError state={state} />
       <Honeypot />
 
       <fieldset className="space-y-7">

@@ -586,7 +586,7 @@
   will-change: transform;
 }
 .marquee:hover .marquee-track,
-.marquee:focus-within .marquee-track {
+.marquee-wrap[data-paused] .marquee-track {
   animation-play-state: paused;
 }
 

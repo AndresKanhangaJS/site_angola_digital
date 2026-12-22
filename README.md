@@ -119,6 +119,9 @@ hexadecimais nem tamanhos soltos**: use o que já existe.
 - **Botões:** `.btn` (principal), `.btn-ghost`, `.btn-dark` (sobre fundo claro), `.btn-light` (sobre fundo escuro),
   com `.btn-sm` e `.btn-lg`.
 - **Cartão inteiro clicável:** `.card-focus` (`.card-focus-dark` sobre fundo claro) dá o contorno de foco do teclado.
+- **Acessibilidade:** os pares de cor de `tones.ts` têm de passar 4,5:1 (`tests/contrast.test.ts` falha se algum não passar).
+  Conteúdo que se move tem botão de pausa (`MarqueePause`); o menu do telemóvel fecha com Esc, ao clicar fora e ao navegar;
+  os formulários levam o foco ao primeiro erro e à confirmação.
 - **Faixa de chamada:** `<CtaBand>` (home, artigos, parceiros). **Cabeçalhos:** `PageHeader` (páginas) e `SectionHead` (secções).
 
 ## Segurança

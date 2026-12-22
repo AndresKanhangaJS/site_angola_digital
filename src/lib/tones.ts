@@ -7,8 +7,8 @@ export const BLOCK = {
   sun: 'bg-sun text-on-sun',
   teal: 'bg-teal text-ground',
   ember: 'bg-ember text-ground',
-  volt: 'bg-volt text-ink',
-  flame: 'bg-flame text-ink',
+  volt: 'bg-volt-deep text-ink', // volt puro com texto claro só dá 4,1:1; esta variação dá 6,5:1
+  flame: 'bg-flame text-ground', // com texto claro dava 3,6:1
   'deep-teal': 'bg-deep-teal text-ink',
   raise: 'bg-raise text-ink hover:bg-raise-2',
 } as const

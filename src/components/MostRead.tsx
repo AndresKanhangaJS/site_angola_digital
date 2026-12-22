@@ -29,7 +29,7 @@ function Tag({ post }: { post: Item }) {
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
       {category && <span className={`px-2 py-0.5 text-sm font-medium ${tone.tag}`}>{category.title}</span>}
-      <span className="t-small opacity-80">{formatDate(post.publishedAt)}</span>
+      <span className="t-small opacity-90">{formatDate(post.publishedAt)}</span>
     </div>
   )
 }
